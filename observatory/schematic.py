@@ -34,7 +34,7 @@ def _packed_spd_cholesky(cov):
 
 @ui.kernel
 def safety_ellipsoid_cholesky(cov):
-    return _packed_spd_cholesky(cov)
+    return 0.50 * _packed_spd_cholesky(cov)
 
 
 @ui.kernel
@@ -161,7 +161,7 @@ def build(mc_pairs: int = 6) -> ui.Schematic:
             color=ui.color(249, 115, 22, 230),
             scale=0.65,
             body_frame=False,
-            show_name=True,
+            show_name=False,
             thickness=0.04,
         ),
         ui.vector_arrow(
@@ -171,7 +171,7 @@ def build(mc_pairs: int = 6) -> ui.Schematic:
             color=ui.color(16, 185, 129, 240),
             scale=0.35,
             body_frame=False,
-            show_name=True,
+            show_name=False,
             thickness=0.04,
         ),
         # UZH-FPV Leica Ground Truth vs Gen0 vs Champion MEKF (offset at y = -8 m so worlds never overlap)

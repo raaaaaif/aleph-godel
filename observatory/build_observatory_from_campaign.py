@@ -54,7 +54,8 @@ def _build_kernel_for(candidate_id: str) -> None:
     src = ARCHIVE_DIR / candidate_id / "evolved.rs"
     if not src.exists():
         raise FileNotFoundError(f"Missing archived evolved.rs for {candidate_id}")
-    shutil.copy2(src, MUTABLE_OBJECT_FILE)
+    # Write fresh bytes so mtime advances to NOW and Cargo always recompiles!
+    MUTABLE_OBJECT_FILE.write_bytes(src.read_bytes())
     subprocess.run(
         ["cargo", "build", "--release", "-p", "aleph-ffi", "-p", "aleph-bbl"],
         cwd=REPO_ROOT,

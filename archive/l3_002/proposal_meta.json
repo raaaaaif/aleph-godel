@@ -1,0 +1,34 @@
+{
+  "candidate_id": "l3_002",
+  "parent_id": "l3_001",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v0",
+  "mode": "clonal",
+  "target_focus": "overall_composite",
+  "hypothesis": "Shortening plant-residual calibration should let actuator faults become detectable sooner, while heartbeat-gap scoring and immediate escalation for severe timing or plant evidence should improve freeze, overload, and compound-fault response. The recovery path remains unchanged to preserve nominal behavior; the MEKF\u2019s fixed-step behavior is also retained to avoid introducing unvalidated estimation ",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "legacy_line_length_advisory": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "legacy_line_length_advisory"
+    ],
+    "version": "v0_basic_syntax"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 5937,
+      "completion_tokens": 6707,
+      "cost_usd": 0.003947
+    }
+  ]
+}

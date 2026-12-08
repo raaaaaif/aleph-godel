@@ -1,0 +1,20 @@
+{
+  "provenance": "elodin_foundry_live_recorded_session",
+  "workspace_id": "aleph_godel_live_foundry",
+  "prompt": "I'm testing a recovery controller I evolved in aleph-godel for a 1.1 kg quadcopter cruising at 2.0 m/s and hit by a 520 ms companion stall and a 1.85 N crosswind gust inside a +-1.25 m corridor (half-width 1.25 m, 2.5 m total gate width). Build and run an Elodin simulation comparing the baseline stale outer-loop response against live lateral centering with a 30 deg tilt cap, plot the lateral drift comparison, and verify that recovery keeps |y| < 1.25 m while leaving zero-stall nominal cruise bit-for-bit untouched.",
+  "completed": true,
+  "elapsed_s": 48.91,
+  "frames_recorded": 13,
+  "final_ui_state": {
+    "running": false,
+    "needsClarify": false,
+    "btnDisabled": false,
+    "vBadge": "VERIFY \u00b7 FAIL (2/3) \u00b7 sha256:4add34348449",
+    "spent": "$0.0232",
+    "runLbl": "repair-run_97d43b",
+    "steps": "30 events",
+    "chatLen": 3550
+  },
+  "hero_screenshot": "docs/media/foundry_live_validation.png",
+  "frames_dir": "mcp_captures/foundry_live/frames"
+}

@@ -18,4 +18,5 @@ saved_dbs/
 media/*.mp4
 media/frames/
 mcp_captures/
+.elodin-schematic-*.kdl
 .DS_Store

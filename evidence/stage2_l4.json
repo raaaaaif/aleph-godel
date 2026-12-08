@@ -1,0 +1,199 @@
+{
+  "stage_prefix": "l4",
+  "meta_version": "meta_v1",
+  "start_candidate_id": "gen_000",
+  "sgm_champion_id": "gen_000",
+  "sgm_champion_pareto": {
+    "silicon_eff": 0.514893,
+    "bbl_utility": 0.714286,
+    "mekf_utility": 0.251243,
+    "sitl_utility": 0.654704,
+    "composite_score": 0.54455,
+    "pareto_hypervolume": 0.088994
+  },
+  "greedy_champion_id": "gen_000",
+  "greedy_champion_pareto": {
+    "silicon_eff": 0.514893,
+    "bbl_utility": 0.714286,
+    "mekf_utility": 0.251243,
+    "sitl_utility": 0.654704,
+    "composite_score": 0.54455,
+    "pareto_hypervolume": 0.088994
+  },
+  "n_steps": 4,
+  "sgm_accepts": 0,
+  "greedy_accepts": 0,
+  "preflight_catches": 1,
+  "compile_or_silicon_fails": 7,
+  "preflight_rule_totals": {
+    "required_struct_and_methods": 0,
+    "balanced_braces": 1,
+    "ban_unsafe_and_unwrap": 0,
+    "ban_std_in_no_std": 0,
+    "require_nominal_passthrough_guard": 1,
+    "ban_dynamic_f32_clamp": 0,
+    "require_genome_tag": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "candidate_id": "l4_001",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "reaction_norm",
+      "hypothesis": "The kernel will separate timing/heartbeat evidence from actuator-plant evidence, while using capture-time SO(3) propagation and down-weighted gravity corrections to limit the effect of stale or high-G MEKF updates. Recovery will preserve the exact disengaged command and add wall-aware lateral restoring, velocity damping, and forward braking; `no_std` remains a crate-root attribute because Rust rej",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.0,
+        "bbl_utility": 0.0,
+        "mekf_utility": 0.0,
+        "sitl_utility": 0.0,
+        "composite_score": 0.0,
+        "pareto_hypervolume": 0.0
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6028,
+          "completion_tokens": 9248,
+          "cost_usd": 0.005227,
+          "meta_version": "meta_v1"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6228,
+          "completion_tokens": 9780,
+          "cost_usd": 0.005513,
+          "meta_version": "meta_v1"
+        }
+      ],
+      "elapsed_s": 0.01
+    },
+    {
+      "step": 2,
+      "candidate_id": "l4_002",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "The MEKF\u2019s largest error source is likely the skipped-sample early return: it discards elapsed gyro motion and leaves covariance inconsistent with the actual capture interval, while high-G acceleration can pull attitude toward a false gravity direction. The changes below integrate SO(3) motion across capture-time gaps, make measurement corrections less influential under high-G or stale conditions,",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.0,
+        "bbl_utility": 0.0,
+        "mekf_utility": 0.0,
+        "sitl_utility": 0.0,
+        "composite_score": 0.0,
+        "pareto_hypervolume": 0.0
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6043,
+          "completion_tokens": 9484,
+          "cost_usd": 0.005346,
+          "meta_version": "meta_v1"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6249,
+          "completion_tokens": 8784,
+          "cost_usd": 0.005017,
+          "meta_version": "meta_v1"
+        }
+      ],
+      "elapsed_s": 0.01
+    },
+    {
+      "step": 3,
+      "candidate_id": "l4_003",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "I hypothesize that separating timing and heartbeat evidence from motor/plant evidence, while requiring corroboration for fast plant alarms, will improve fault classification without making ordinary overloads look like actuator faults. For the MEKF, integrating each capture-time interval on SO(3), scaling process noise with elapsed time, and reducing stale or high-G accelerometer corrections should",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.0,
+        "bbl_utility": 0.0,
+        "mekf_utility": 0.0,
+        "sitl_utility": 0.0,
+        "composite_score": 0.0,
+        "pareto_hypervolume": 0.0
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6043,
+          "completion_tokens": 10000,
+          "cost_usd": 0.005604,
+          "meta_version": "meta_v1"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6081,
+          "completion_tokens": 8838,
+          "cost_usd": 0.005027,
+          "meta_version": "meta_v1"
+        }
+      ],
+      "elapsed_s": 0.66
+    },
+    {
+      "step": 4,
+      "candidate_id": "l4_004",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "Hypothesis: The main MEKF failure is skipped samples being discarded, so attitude and covariance fall behind the true SO(3) motion; propagating over capture-time deltas while inflating measurement noise for high-G and stale observations should reduce that error. I also added an explicit heartbeat watchdog, gated fast plant evidence on both motor asymmetry and dynamic residual, and strengthened eng",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.0,
+        "bbl_utility": 0.0,
+        "mekf_utility": 0.0,
+        "sitl_utility": 0.0,
+        "composite_score": 0.0,
+        "pareto_hypervolume": 0.0
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6114,
+          "completion_tokens": 8666,
+          "cost_usd": 0.004944,
+          "meta_version": "meta_v1"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6310,
+          "completion_tokens": 9999,
+          "cost_usd": 0.005631,
+          "meta_version": "meta_v1"
+        }
+      ],
+      "elapsed_s": 0.64
+    }
+  ]
+}

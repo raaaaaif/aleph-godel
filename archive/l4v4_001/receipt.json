@@ -1,0 +1,25 @@
+{
+  "candidate_id": "l4v4_001",
+  "parent_id": "gen_000",
+  "meta_version": "meta_v4",
+  "split": "dev",
+  "hard_safety_passed": false,
+  "failure_stage": "silicon_gate",
+  "tcb_sha256": "749c2d9b0c664d250d621652c8d5f2195c6721f336483640e388b87106ac7c0e",
+  "meta_sha256": "0a6722c4593ecb47a1dca59c57054795e1d3d66a45fb85c9c169d92686070aa9",
+  "object_sha256": "72c833e96a78eaf975099907dd454fedcc52395bbb928a636713438a6229f98c",
+  "silicon": {
+    "passed": false,
+    "failure_reason": "Command failed (101): cargo clippy --workspace --all-targets -- -D warnings\nSTDOUT:\n\nSTDERR:\n    Checking aleph-kernel v0.1.0 (/aleph-godel/crates/aleph-kernel)\nerror[E0689]: can't call method `max` on ambiguous numeric type `{float}`\n   --> crates/aleph-kernel/src/evolved.rs:286:47\n    |\n286 | ...   plant_score = plant_score.max(crate::types::clamp_f32((z - 2.2) /...\n    |                                 ^^^\n    |\nhelp: you must specify a type for this binding, like `f32`\n    |\n259 |         let mut plant_score: f32 = if motor_fault { 3.5 } else "
+  },
+  "paired_utilities": {},
+  "pareto": {
+    "silicon_eff": 0.0,
+    "bbl_utility": 0.0,
+    "mekf_utility": 0.0,
+    "sitl_utility": 0.0,
+    "composite_score": 0.0,
+    "pareto_hypervolume": 0.0
+  },
+  "elapsed_s": 0.71
+}

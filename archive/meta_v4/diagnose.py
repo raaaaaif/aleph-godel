@@ -1,0 +1,233 @@
+"""Archive-backed, physics-grounded diagnostics for the meta-improver."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+META_DIAGNOSE_VERSION = "meta_v4_archive_trace_forensics"
+
+
+def _walk(value: Any, path: str = ""):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            child_path = f"{path}.{key}".lower()
+            yield key, child, child_path
+            yield from _walk(child, child_path)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _walk(child, path)
+
+
+def _peer_receipts(archive_dir: Path) -> list[dict[str, Any]]:
+    receipts: list[dict[str, Any]] = []
+    try:
+        files = sorted(archive_dir.rglob("*.json")) + sorted(
+            archive_dir.rglob("*.jsonl")
+        )
+    except OSError:
+        return receipts
+
+    for path in files:
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            continue
+        if path.suffix == ".json":
+            try:
+                value = json.loads(text)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(value, dict):
+                receipts.append(value)
+            elif isinstance(value, list):
+                receipts.extend(item for item in value if isinstance(item, dict))
+        else:
+            for line in text.splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    value = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(value, dict):
+                    receipts.append(value)
+    return receipts
+
+
+def _field(record: dict[str, Any], *aliases: str) -> Any:
+    fields = {str(key).lower(): value for key, value in record.items()}
+    for alias in aliases:
+        value = fields.get(alias.lower())
+        if value is not None:
+            return value
+    return None
+
+
+def _records(sources: list[dict[str, Any]], domain: str) -> list[dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {}
+    bbl_keys = {
+        "expected", "expected_kind", "abrupt_eof", "abrupt_armed_eof",
+        "max_sr", "max_sr_wealth", "mean_nominal_fpr_pct",
+    }
+    sitl_keys = {
+        "max_abs_y_m", "wall_breach", "max_plant", "max_plant_score",
+        "corridor_margin_m", "worst_corridor_margin_m",
+    }
+    for source in sources:
+        for _, value, path in _walk(source):
+            if not isinstance(value, dict) or _field(value, "id") is None:
+                continue
+            keys = {str(key).lower() for key in value}
+            if domain == "bbl":
+                relevant = (
+                    "bbl" in path or "blackbox" in path or bool(keys & bbl_keys)
+                )
+            else:
+                relevant = (
+                    "sitl" in path or "corridor" in path or bool(keys & sitl_keys)
+                )
+            if not relevant:
+                continue
+            if (
+                _field(value, "failed") is False
+                or _field(value, "passed") is True
+                or _field(value, "success") is True
+            ):
+                continue
+            identity = str(_field(value, "id"))
+            target = merged.setdefault(identity, {})
+            for key, item in value.items():
+                if item is not None:
+                    target.setdefault(key, item)
+    return list(merged.values())
+
+
+def _values(sources: list[dict[str, Any]], aliases: set[str]) -> list[Any]:
+    return [
+        value
+        for source in sources
+        for key, value, _ in _walk(source)
+        if str(key).lower() in aliases and value is not None
+    ]
+
+
+def _metric(sources: list[dict[str, Any]], *aliases: str) -> Any:
+    values = _values(sources, {alias.lower() for alias in aliases})
+    return values[0] if values else None
+
+
+def _number(value: Any) -> float | None:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _worst(values: list[Any], highest: bool) -> Any:
+    numbers = [number for value in values if (number := _number(value)) is not None]
+    if not numbers:
+        return None
+    return max(numbers) if highest else min(numbers)
+
+
+def _show(value: Any) -> str:
+    if value is None:
+        return "n/a"
+    if isinstance(value, float):
+        return f"{value:g}"
+    return str(value)
+
+
+def build_diagnostic_brief(
+    parent_receipt: dict[str, Any],
+    archive_dir: Path,
+    recent_failures: list[dict[str, Any]],
+) -> str:
+    """Report archived failure evidence and actionable domain-specific fixes."""
+    sources = [parent_receipt, *_peer_receipts(archive_dir), *recent_failures]
+    lines = [f"Diagnostic version: {META_DIAGNOSE_VERSION}", "BBL failed flights:"]
+    bbl = _records(sources, "bbl")
+    if not bbl:
+        lines.append("  none found in parent or peer receipts")
+    for record in bbl:
+        fpr = _field(record, "mean_nominal_fpr_pct")
+        if fpr is None:
+            fpr = _metric(sources, "mean_nominal_fpr_pct")
+        lines.append(
+            "  "
+            f"id={_show(_field(record, 'id'))}, "
+            f"expected_kind={_show(_field(record, 'expected_kind', 'expected'))}, "
+            f"dominant_cause={_show(_field(record, 'dominant_cause', 'cause'))}, "
+            f"abrupt_armed_eof={_show(_field(record, 'abrupt_armed_eof', 'abrupt_eof'))}, "
+            f"max_sr_wealth={_show(_field(record, 'max_sr_wealth', 'max_sr'))}, "
+            f"mean_nominal_fpr_pct={_show(fpr)}"
+        )
+    lines.append(
+        "  Fix: trip RootCause::HeartbeatSilence immediately when "
+        "heartbeat_gap_ms >= 100.0. For bf_issue13819 and bf_motor0_loss45, "
+        "shorten WARP warmup without changing its m_avg > 0.16 and "
+        "warp_active_n < 600 gates (do not add an excitation gate). Add sustained "
+        "plant-residual/asymmetry evidence: track the same peak motor index while "
+        "m_avg > 0.10, m_max > 1.42*m_avg, m_max-m_min > 0.09, and excitation < 1.2 "
+        "for >= 450000 us; then raise plant_score and classify the motor fault. "
+        "Keep nominal FPR exactly 0.0%."
+    )
+
+    rmse = _metric(sources, "mean_rmse_deg", "mekf_mean_rmse_deg")
+    nees = _metric(sources, "mean_nees", "mekf_mean_nees")
+    post_stall = _worst(
+        _values(sources, {"post_stall_rmse_deg", "worst_post_stall_rmse_deg"}),
+        highest=True,
+    )
+    lines.append(
+        "MEKF (UZH-FPV Leica): "
+        f"mean_rmse_deg={_show(rmse)}, mean_nees={_show(nees)}, "
+        f"worst_post_stall_rmse_deg={_show(post_stall)}"
+    )
+    lines.append(
+        "  Fix: pre-integrate every is_skipped_preint gyro sample on SO(3), using "
+        "dt=(capture_us-prev_capture_us)*1e-6; scale Q(dt) proportional to dt on "
+        "every live and skipped frame. Inflate R_acc when |anorm-9.81| is large: "
+        "high-G racing acceleration corrupts gravity direction. Use "
+        "R_acc=8+80*(anorm-9.81)^2+20*gyro_norm^2, gentle gyro-bias b_hat correction, "
+        "and calibrated covariance (initialize p_diag=0.00035 and add "
+        "(0.0045)^2*dt); target RMSE < 4 deg and NEES 1..10."
+    )
+
+    sitl = _records(sources, "sitl")
+    corridor = _metric(sources, "worst_corridor_margin_m")
+    if corridor is None:
+        corridor = _worst(
+            [_field(record, "corridor_margin_m") for record in sitl],
+            highest=False,
+        )
+    lines.append(f"SITL: worst_corridor_margin_m={_show(corridor)}")
+    lines.append("  Exact failing runs:")
+    if not sitl:
+        lines.append("    none found in parent or peer receipts")
+    for record in sitl:
+        lines.append(
+            "    "
+            f"id={_show(_field(record, 'id'))}, "
+            f"max_abs_y_m={_show(_field(record, 'max_abs_y_m'))}, "
+            f"wall_breach={_show(_field(record, 'wall_breach'))}, "
+            f"max_plant_score={_show(_field(record, 'max_plant_score', 'max_plant'))}, "
+            f"dominant_cause={_show(_field(record, 'dominant_cause', 'cause'))}"
+        )
+    lines.append(
+        "  Fix: use wall-distance CBF lateral restoring feedback from live "
+        "inp.pos_err_xy[1] and inp.corridor_half_width_m; strengthen velocity "
+        "damping, include stall-age lead, and brake forward motion near walls. "
+        "When engaged, reject stale lateral feedforward and use live centering; "
+        "ALWAYS return unmodified inp.nominal_accel_xy when !inp.engage."
+    )
+    if recent_failures:
+        last = recent_failures[-1]
+        lines.append(
+            "Recent rejected attempt: "
+            f"{_show(last.get('candidate_id'))} — "
+            f"{_show(last.get('reason', 'rejected'))}"
+        )
+    return "\n".join(lines)

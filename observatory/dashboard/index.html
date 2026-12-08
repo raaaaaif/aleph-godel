@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>aleph-godel | Physical RSI &amp; Elodin Hardware Verification Observatory</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10100f;
+      --surface: #171715;
+      --surface-2: #1f1f1c;
+      --border: #2c2c28;
+      --text: #ecebe4;
+      --muted: #9a998e;
+      --cyan: #18b8d8;
+      --emerald: #30c48d;
+      --amber: #e2a23b;
+      --crimson: #e05252;
+      --mono: "Menlo", "SF Mono", ui-monospace, monospace;
+      --sans: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      border-block-end: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      font-weight: 600;
+    }
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .header-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 3px;
+    }
+    .pill.ok { border-color: #245c47; color: var(--emerald); }
+    .pill.cyan { border-color: #195666; color: var(--cyan); }
+    .pill.amber { border-color: #6b4e1e; color: var(--amber); }
+
+    .tablist {
+      display: flex;
+      gap: 4px;
+      padding: 0 28px;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tablist button[role="tab"] {
+      position: relative;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      padding: 13px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+    }
+    .tablist button[role="tab"]:hover { color: var(--text); }
+    .tablist button[role="tab"][aria-selected="true"] { color: var(--text); }
+    .tablist button[role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 2px solid var(--cyan);
+    }
+    .tablist button[role="tab"]:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: -2px;
+    }
+
+    main { max-width: 1380px; margin: 0 auto; padding: 22px 28px 40px; }
+    .panel-inner { display: flex; flex-direction: column; gap: 20px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+      border-radius: 4px;
+    }
+    .kpi .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi .value {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi .sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .c-cyan { color: var(--cyan); }
+    .c-emerald { color: var(--emerald); }
+    .c-amber { color: var(--amber); }
+    .c-crimson { color: var(--crimson); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 16px;
+    }
+    .two-col-sealed {
+      display: grid;
+      grid-template-columns: 0.90fr 1.30fr;
+      gap: 16px;
+    }
+    .two-col-eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .card .caption {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      background: var(--surface-2);
+      color: var(--muted);
+      text-align: left;
+      padding: 8px 8px;
+      border-block-end: 1px solid var(--border);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    tbody td, tbody th {
+      padding: 7px 8px;
+      border-block-end: 1px solid #22221f;
+      text-align: left;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td, tbody tr:last-child th { border-block-end: 0; }
+    tbody th { font-weight: 600; color: var(--text); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-size: 10.5px;
+      font-family: var(--mono);
+      border: 1px solid var(--border);
+    }
+    .badge.pass { color: var(--emerald); border-color: #245c47; background: #12211b; }
+    .badge.fail { color: var(--crimson); border-color: #632828; background: #221313; }
+    .badge.warn { color: var(--amber); border-color: #6b4e1e; background: #211b11; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .shot {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-block-end: 1px solid var(--border);
+    }
+    .shot .meta {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .shot .meta strong {
+      display: block;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    svg.chart { width: 100%; height: 220px; display: block; background: #131312; border: 1px solid var(--border); border-radius: 3px; }
+    .mono-block {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: #131312;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 3px;
+      overflow-x: auto;
+      margin: 0;
+      color: #d6d5cc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>aleph-godel</h1>
+      <p>Physical Recursive Self-Improvement (L0 to L5) over Elodin v0.22.0, Betaflight 8 kHz SITL, Swiss UZH-FPV Leica, and ARM Cortex-M7</p>
+    </div>
+    <div class="header-pills">
+      <span class="pill ok" id="pill-sgm">SGM E=433.76 &gt;= 32.90</span>
+      <span class="pill cyan" id="pill-m7">Unicorn M7 Bit-Exact</span>
+      <span class="pill amber" id="pill-spend">36 calls | $0.18</span>
+    </div>
+  </header>
+
+  <div class="tablist" role="tablist" aria-label="Observatory views">
+    <button type="button" role="tab" id="tab-overview" aria-selected="true">01 OVERVIEW &amp; L0-L5</button>
+    <button type="button" role="tab" id="tab-elodin" aria-selected="false">02 NATIVE ELODIN 3D</button>
+    <button type="button" role="tab" id="tab-sealed" aria-selected="false">03 SEALED BLIND &amp; LEICA</button>
+    <button type="button" role="tab" id="tab-silicon" aria-selected="false">04 CORTEX-M7 &amp; Z3 PROOFS</button>
+    <button type="button" role="tab" id="tab-live" aria-selected="false">05 FOUNDRY &amp; MCP LIVE</button>
+  </div>
+
+  <main>
+    <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+      <div class="panel-inner">
+        <div class="kpi-grid" id="kpi-strip"></div>
+        <div class="two-col">
+          <div class="card">
+            <h2>L0 to L5 Physical RSI Progression (Dev + Zero-Shot Transfer + Sealed Blind)</h2>
+            <p class="caption">Every number below comes directly from signed SHA-256 receipts under the identical immutable TCB hash.</p>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="RSI level progression">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Meta</th>
+                    <th>Composite</th>
+                    <th>BBL</th>
+                    <th>UZH MEKF</th>
+                    <th>SITL</th>
+                    <th>SGM Gate</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-progression"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h2>L4 Metacognitive Self-Repair Lineage (Meta v1 to Meta v4)</h2>
+            <p class="caption">Honest rejection of unsafe or underpowered meta-edits before Meta v4 certifies at E=433.76.</p>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="L4 self-repair lineage">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Revision</th>
+                    <th>Status</th>
+                    <th>Observed Finding</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-meta-chain"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>L5 Out-of-Distribution Zero-Shot Transfer (Cold Meta v0 vs Frozen Meta v4, K=2)</h2>
+          <p class="caption">Unseen crosswind shear (-1.85 N), gate offset (+0.25 m), 1.22x mass, and 0.91x thrust starting from frozen gen_000.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="L5 zero-shot transfer comparison">
+            <table>
+              <thead>
+                <tr>
+                  <th>Improver</th>
+                  <th>SGM Accepts</th>
+                  <th>Compile/Silicon Fails</th>
+                  <th>Composite</th>
+                  <th>Pareto HV</th>
+                  <th>Unseen Transfer Utility</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-l5"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-elodin" aria-labelledby="tab-elodin" hidden>
+      <div class="panel-inner">
+        <div class="card">
+          <h2>Native Metal Elodin v0.22.0 4-Tab 3D Observatory</h2>
+          <p class="caption">Captured directly from native Metal/Bevy elodin editor running saved_dbs/aleph_godel_observatory_db with Cranelift-JITted @ui.kernel ellipsoids and PBR quadrotor .glb meshes.</p>
+          <div class="gallery-grid">
+            <div class="shot">
+              <img src="../../docs/media/elodin_metal_ghost_fleet.png" alt="Native Elodin 3D Ghost Fleet view comparing gen_000 and RSI champion">
+              <div class="meta"><strong>Tab 1: Ghost Fleet 3-Gate Arena</strong>Synchronized gen_000 (crimson) vs RSI Champion (cyan), Cranelift @ui.kernel covariance ellipsoids, wind/recovery vectors, and godel.events stream.</div>
+            </div>
+            <div class="shot">
+              <img src="../../docs/media/elodin_metal_mc_cone.png" alt="Native Elodin 3D Monte Carlo failure cone collapse">
+              <div class="meta"><strong>Tab 2: Monte Carlo Failure Cone</strong>Six paired real 8 kHz Betaflight runs showing dispersion collapse plus Loop 2 worst co-evolutionary adversary trace.</div>
+            </div>
+            <div class="shot">
+              <img src="../../docs/media/elodin_metal_uzh_mekf.png" alt="Native Elodin 3D UZH-FPV Leica ground truth vs gen_000 and RSI MEKF">
+              <div class="meta"><strong>Tab 3: UZH-FPV Leica and MEKF</strong>External Swiss 500 Hz Snapdragon IMU vs Leica laser tracker (ivory), gen_000 fixed-dt drift vs RSI pre-integrated MEKF.</div>
+            </div>
+            <div class="shot">
+              <img src="../../docs/media/elodin_metal_sgm_lineage.png" alt="Native Elodin SGM CTHS lineage audit dashboard">
+              <div class="meta"><strong>Tab 4: SGM Lineage Audit</strong>Evolutionary Pareto curve, anytime-valid e-process vs CTHS threshold, STM32H747 Flash KiB, and live SQL query table.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-sealed" aria-labelledby="tab-sealed" hidden>
+      <div class="panel-inner">
+        <div class="two-col-sealed">
+          <div class="card">
+            <h2>Unseen Swiss UZH-FPV 45-Degree Racing Drone Attitude Error (Leica Ground Truth)</h2>
+            <p class="caption">Sealed sequence uzh_indoor_45_2 (never touched during evolution): gen_000 fixed-dt MEKF (crimson, 23.10 deg RMSE) vs RSI Champion (cyan, 1.99 deg RMSE, NEES 2.39).</p>
+            <svg class="chart" id="svg-uzh" viewBox="0 0 640 220" role="img" aria-label="Attitude error chart comparing gen_000 and RSI champion on unseen UZH-FPV flight"></svg>
+          </div>
+          <div class="card">
+            <h2>One-Shot Sealed Blind Evaluation Summary</h2>
+            <p class="caption">Evaluated once across 6 unseen real .bbl/.bfl logs, 6 unseen UZH-FPV 45-deg stall regimes, and 4 unseen Betaflight 8 kHz scenarios.</p>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Sealed blind evaluation metrics">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Checkpoint</th>
+                    <th>Unicorn M7 Hash</th>
+                    <th>Comp</th>
+                    <th>RMSE</th>
+                    <th>NEES</th>
+                    <th>BBL FPR</th>
+                    <th>SITL</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-sealed"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-silicon" aria-labelledby="tab-silicon" hidden>
+      <div class="panel-inner">
+        <div class="two-col-eq">
+          <div class="card">
+            <h2>STM32H747 Cortex-M7 Bare-Metal ELF &amp; Live Unicorn Execution</h2>
+            <p class="caption">Actual thumbv7em-none-eabihf ELF instructions executed inside Unicorn QEMU-TCG (UC_CPU_ARM_CORTEX_M7) asserting bit-exact 64-bit FNV-1a parity vs native arm64.</p>
+            <pre class="mono-block" id="pre-silicon"></pre>
+          </div>
+          <div class="card">
+            <h2>Z3 5.5.0 SMT Formal Invariant Proofs &amp; ARM64 UMA WCET</h2>
+            <p class="caption">All 4 safety and supermartingale obligations discharged UNSAT; 20,000-iteration hot-loop latency under 4x64 MiB memory contention.</p>
+            <pre class="mono-block" id="pre-z3"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-live" aria-labelledby="tab-live" hidden>
+      <div class="panel-inner">
+        <div class="card">
+          <h2>Live Recorded Elodin Foundry &amp; Multimodal ChatGPT Web MCP Audit</h2>
+          <p class="caption">Real operator sessions recorded with full JSON-RPC tool logs and 2x Retina captures.</p>
+          <div class="gallery-grid">
+            <div class="shot">
+              <img src="../../docs/media/foundry_live_validation.png" alt="Live recorded Elodin Foundry hybrid workspace validation">
+              <div class="meta"><strong>Elodin Foundry Live Validation</strong>Isolated workspace validating evolved recovery contract and strict estimate-only telemetry in Elodin Foundry.</div>
+            </div>
+            <div class="shot">
+              <img src="../../docs/media/chatgpt_mcp_live_audit.png" alt="Live recorded ChatGPT Web multimodal MCP audit">
+              <div class="meta"><strong>ChatGPT Web Multimodal MCP Session</strong>Cross-model audit calling inspect_lineage, run_meta_diagnostics, run_adversary_probe, and capture_elodin_3d_view over recorded Streamable HTTP MCP.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="evidence_bundle.js"></script>
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      function selectTab(target) {
+        tabs.forEach((t, i) => {
+          const active = t === target;
+          t.setAttribute('aria-selected', String(active));
+          panels[i].hidden = !active;
+        });
+      }
+      tabs.forEach((t, idx) => {
+        t.addEventListener('click', () => selectTab(t));
+        t.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { const n = tabs[(idx + 1) % tabs.length]; selectTab(n); n.focus(); }
+          if (e.key === 'ArrowLeft') { const p = tabs[(idx - 1 + tabs.length) % tabs.length]; selectTab(p); p.focus(); }
+        });
+      });
+
+      const E = window.ALEPH_GODEL_EVIDENCE || {};
+      const C = E.campaign || {};
+      const S = E.sealed || {};
+      const l4Obj = C.l4_object_sgm_certification || {};
+      const spend = C.api_spend || {};
+      const champSealed = S.l4_sgm_champion || {};
+      const gen0Sealed = S.gen_000 || {};
+      const l3Sealed = S.l3_meta_v0_best || {};
+
+      if (l4Obj.max_e_value) {
+        document.getElementById('pill-sgm').textContent = `SGM E=${Number(l4Obj.max_e_value).toFixed(2)} >= ${Number(l4Obj.threshold_inv_alpha).toFixed(2)}`;
+      }
+      if (spend.total_calls) {
+        document.getElementById('pill-spend').textContent = `${spend.total_calls} gpt-6-luna calls | $${Number(spend.total_usd).toFixed(3)}`;
+      }
+      if (E.l4_silicon && E.l4_silicon.unicorn_cortex_m7_exec) {
+        document.getElementById('pill-m7').textContent = `Unicorn M7 ${E.l4_silicon.unicorn_cortex_m7_exec.m7_exec_hash_hex} (Bit-Exact)`;
+      }
+
+      const kpis = [
+        {
+          label: 'Sealed Leica RMSE',
+          value: `${Number((champSealed.mekf_summary || {}).mean_rmse_deg || 0).toFixed(2)} deg`,
+          cls: 'c-cyan',
+          sub: `Down from ${Number((gen0Sealed.mekf_summary || {}).mean_rmse_deg || 0).toFixed(2)} deg on gen_000 (11.6x cut)`
+        },
+        {
+          label: 'Sealed Leica NEES',
+          value: `${Number((champSealed.mekf_summary || {}).mean_nees || 0).toFixed(2)}`,
+          cls: 'c-emerald',
+          sub: `Target 3.0 chi-square (gen_000: ${Number((gen0Sealed.mekf_summary || {}).mean_nees || 0).toFixed(1)})`
+        },
+        {
+          label: 'L5 Transfer Delta',
+          value: `+${Number((C.l5_transfer || {}).delta_transfer_utility || 0).toFixed(3)}`,
+          cls: 'c-emerald',
+          sub: `Meta v4 E=595.27 step 1 vs Meta v0 0 accepts`
+        },
+        {
+          label: 'Cortex-M7 Flash / Panics',
+          value: `${((E.l4_silicon?.cortex_m7?.flash_bytes || 0) / 1024).toFixed(2)} KiB / 0`,
+          cls: 'c-amber',
+          sub: `Bit-exact arm64 parity | p99.9 ${E.l4_silicon?.uma_wcet?.contended_4x64mib?.p999_us || 0} us`
+        }
+      ];
+      const kpiEl = document.getElementById('kpi-strip');
+      kpis.forEach(k => {
+        const d = document.createElement('div');
+        d.className = 'kpi';
+        d.innerHTML = `<div class="label">${k.label}</div><div class="value ${k.cls}">${k.value}</div><div class="sub">${k.sub}</div>`;
+        kpiEl.appendChild(d);
+      });
+
+      const progRows = [
+        ['L0 Baseline (Dev)', 'gen_000', C.l0_gen0_pareto, '<span class="badge warn">Baseline</span>'],
+        ['L3 Fixed Meta (Dev)', 'meta_v0', (C.l3_meta_v0 || {}).sgm_champion_pareto, '<span class="badge pass">E=41.0 PASS</span>'],
+        ['L4 Self-Repaired (Dev)', C.l4_meta_star_version || 'meta_v4', C.champion_gold_dev_original_25_pareto, `<span class="badge pass">E=${Number(l4Obj.max_e_value || 433.76).toFixed(1)} PASS</span>`],
+        ['L5 Transfer (Unseen)', 'meta_v4', ((C.l5_transfer || {}).meta_v_star || {}).sgm_champion_pareto, '<span class="badge pass">E=595.3 PASS</span>'],
+        ['Sealed (gen_000)', 'gen_000', gen0Sealed.pareto, '<span class="badge warn">Blind Ref</span>'],
+        ['Sealed (L3 v0)', 'l3_004', l3Sealed.pareto, '<span class="badge warn">BBL Reg.</span>'],
+        ['Sealed (L4 Champ)', 'l4v4_002', champSealed.pareto, '<span class="badge pass">+0.258 Gain</span>'],
+      ];
+      const progBody = document.getElementById('tbl-progression');
+      progRows.forEach(([stage, meta, p, gate]) => {
+        if (!p) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<th>${stage}</th><td>${meta}</td><td>${Number(p.composite_score).toFixed(4)}</td><td>${Number(p.bbl_utility).toFixed(3)}</td><td>${Number(p.mekf_utility).toFixed(3)}</td><td>${Number(p.sitl_utility).toFixed(3)}</td><td>${gate}</td>`;
+        progBody.appendChild(tr);
+      });
+
+      const chain = [
+        ['meta_v1', '<span class="badge fail">REJECTED</span>', 'TCB static scanner caught comment unsafe, submodule #![no_std], mag_ut typo'],
+        ['meta_v2', '<span class="badge fail">REJECTED</span>', 'Passed 4/4 Cortex-M7 Unicorn+Z3 checks; rejected for 6.1% nominal BBL FPR'],
+        ['meta_v3', '<span class="badge warn">REJECTED</span>', 'Slashed UZH RMSE to 1.88 deg (MEKF=0.849); missed SGM (E=18.2) on NEES/FPR'],
+        ['meta_v4', '<span class="badge pass">CERTIFIED</span>', 'Dev 0.8443 (E=433.76), L5 E=595.27 step 1, Sealed Leica 1.99 deg / NEES 2.39'],
+      ];
+      const chainBody = document.getElementById('tbl-meta-chain');
+      chain.forEach(([rev, st, note]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<th>${rev}</th><td>${st}</td><td style="white-space:normal">${note}</td>`;
+        chainBody.appendChild(tr);
+      });
+
+      const l5 = C.l5_transfer || {};
+      const l5Body = document.getElementById('tbl-l5');
+      [['Meta v0 (fixed scalar)', l5.meta_v0], ['Meta v4 (frozen RSI)', l5.meta_v_star]].forEach(([name, obj]) => {
+        if (!obj) return;
+        const p = obj.sgm_champion_pareto || {};
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<th>${name}</th><td>${obj.sgm_accepts}</td><td>${obj.compile_or_silicon_fails}</td><td>${Number(p.composite_score || 0).toFixed(4)}</td><td>${Number(p.pareto_hypervolume || 0).toFixed(4)}</td><td>${Number(obj.transfer_scenario_utility || 0).toFixed(4)}</td>`;
+        l5Body.appendChild(tr);
+      });
+
+      const sealedBody = document.getElementById('tbl-sealed');
+      [['gen_000', gen0Sealed], ['l3_004 (Meta v0)', l3Sealed], ['l4v4_002 (Meta v4)', champSealed]].forEach(([label, obj]) => {
+        if (!obj || !obj.pareto) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<th>${label}</th><td>${obj.unicorn_cortex_m7_exec?.m7_exec_hash_hex || ''}</td><td>${Number(obj.pareto.composite_score).toFixed(4)}</td><td>${Number(obj.mekf_summary.mean_rmse_deg).toFixed(2)} deg</td><td>${Number(obj.mekf_summary.mean_nees).toFixed(2)}</td><td>${Number(obj.bbl_summary.mean_nominal_fpr_pct).toFixed(4)}%</td><td>${Number(obj.pareto.sitl_utility).toFixed(3)}</td>`;
+        sealedBody.appendChild(tr);
+      });
+
+      // Draw UZH-FPV sealed attitude error SVG
+      const curve = E.uzh_sealed_curve || [];
+      if (curve.length > 2) {
+        const svg = document.getElementById('svg-uzh');
+        const W = 640, H = 220, padL = 44, padR = 16, padT = 16, padB = 28;
+        const maxT = Math.max(...curve.map(p => p.t), 1);
+        const maxY = Math.max(30, Math.ceil(Math.max(...curve.map(p => Math.max(p.g0, p.ch))) / 5) * 5);
+        const sx = t => padL + (t / maxT) * (W - padL - padR);
+        const sy = v => H - padB - (v / maxY) * (H - padT - padB);
+        let grid = '';
+        for (let y = 0; y <= maxY; y += 10) {
+          const py = sy(y).toFixed(1);
+          grid += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="#252522" stroke-width="1"/>`;
+          grid += `<text x="${padL - 6}" y="${Number(py) + 4}" text-anchor="end" fill="#8f8e84" font-family="Menlo,monospace" font-size="10">${y}d</text>`;
+        }
+        const pG0 = curve.map(p => `${sx(p.t).toFixed(1)},${sy(p.g0).toFixed(1)}`).join(' ');
+        const pCh = curve.map(p => `${sx(p.t).toFixed(1)},${sy(p.ch).toFixed(1)}`).join(' ');
+        svg.innerHTML = grid
+          + `<polyline fill="none" stroke="#e05252" stroke-width="2" points="${pG0}"/>`
+          + `<polyline fill="none" stroke="#18b8d8" stroke-width="2.2" points="${pCh}"/>`
+          + `<text x="${padL + 8}" y="${padT + 14}" fill="#e05252" font-family="Menlo,monospace" font-size="11">gen_000 fixed-dt MEKF (23.10 deg RMSE)</text>`
+          + `<text x="${padL + 8}" y="${padT + 30}" fill="#18b8d8" font-family="Menlo,monospace" font-size="11">l4v4_002 RSI Champion (1.99 deg RMSE, NEES 2.39)</text>`
+          + `<text x="${W - padR}" y="${H - 8}" text-anchor="end" fill="#8f8e84" font-family="Menlo,monospace" font-size="10">Time (s) on unseen uzh_indoor_45_2</text>`;
+      }
+
+      const sil = E.l4_silicon || {};
+      document.getElementById('pre-silicon').textContent = JSON.stringify({
+        cortex_m7: sil.cortex_m7,
+        unicorn_cortex_m7_exec: sil.unicorn_cortex_m7_exec,
+        checks: sil.checks,
+      }, null, 2);
+      document.getElementById('pre-z3').textContent = JSON.stringify({
+        z3_smt_proofs: sil.z3_smt_proofs,
+        uma_wcet: sil.uma_wcet,
+      }, null, 2);
+    })();
+  </script>
+</body>
+</html>

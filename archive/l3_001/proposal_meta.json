@@ -1,0 +1,40 @@
+{
+  "candidate_id": "l3_001",
+  "parent_id": "gen_000",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v0",
+  "mode": "clonal",
+  "target_focus": "overall_composite",
+  "hypothesis": "Hypothesis: Rejecting accelerometer corrections outside a plausible gravity-magnitude range should reduce attitude errors during aggressive maneuvers, while propagating skipped MEKF samples should limit drift during overloaded intervals. Reporting and resetting the skipped-sample count on the next regular update also makes preintegration behavior observable without changing nominal recovery behavi",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "legacy_line_length_advisory": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "legacy_line_length_advisory"
+    ],
+    "version": "v0_basic_syntax"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 5637,
+      "completion_tokens": 7070,
+      "cost_usd": 0.004099
+    },
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 5839,
+      "completion_tokens": 6919,
+      "cost_usd": 0.004043
+    }
+  ]
+}

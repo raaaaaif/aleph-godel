@@ -1,0 +1,338 @@
+{
+  "provenance": "uzh_fpv_leica_dev_and_elodin_db_measured",
+  "split": "dev",
+  "cases_evaluated": 12,
+  "mean_rmse_deg": 1.254,
+  "mean_nees": 0.945,
+  "mean_utility": 0.948674,
+  "per_case_utilities": {
+    "uzh_fwd5_stall_200ms_early": 0.949405,
+    "uzh_fwd5_stall_250ms": 0.948573,
+    "uzh_fwd5_stall_350ms_turn": 0.948975,
+    "uzh_fwd5_stall_450ms": 0.947692,
+    "uzh_fwd5_stall_520ms_peak": 0.948479,
+    "uzh_fwd5_triple_burst": 0.948898,
+    "uzh_fwd5_quad_jitter": 0.948923,
+    "uzh_fwd5_back_to_back": 0.947779,
+    "uzh_fwd5_late_heavy": 0.949494,
+    "uzh_fwd5_high_g_sweep": 0.948385,
+    "uzh_fwd5_double_500ms": 0.948377,
+    "uzh_fwd5_dense_micro": 0.949104
+  },
+  "elodin_db_roundtrip": {
+    "elodin_db_tcp_verified": true,
+    "rows_written": 330,
+    "rows_read_back": 330,
+    "port": 54284
+  },
+  "cases": [
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 2.2,
+          "duration_ms": 200.0
+        },
+        {
+          "start_s": 7.5,
+          "duration_ms": 220.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.263,
+      "post_stall_rmse_deg": 1.288,
+      "max_err_deg": 1.77,
+      "mean_nees": 0.961,
+      "max_aoi_ms": 220.0,
+      "passed": true,
+      "utility": 0.949405,
+      "case_id": "uzh_fwd5_stall_200ms_early"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 4.0,
+          "duration_ms": 250.0
+        },
+        {
+          "start_s": 9.0,
+          "duration_ms": 250.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.253,
+      "post_stall_rmse_deg": 1.433,
+      "max_err_deg": 1.773,
+      "mean_nees": 0.943,
+      "max_aoi_ms": 250.0,
+      "passed": true,
+      "utility": 0.948573,
+      "case_id": "uzh_fwd5_stall_250ms"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 5.2,
+          "duration_ms": 350.0
+        },
+        {
+          "start_s": 11.2,
+          "duration_ms": 300.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.257,
+      "post_stall_rmse_deg": 1.495,
+      "max_err_deg": 1.771,
+      "mean_nees": 0.952,
+      "max_aoi_ms": 350.01,
+      "passed": true,
+      "utility": 0.948975,
+      "case_id": "uzh_fwd5_stall_350ms_turn"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 3.5,
+          "duration_ms": 450.0
+        },
+        {
+          "start_s": 8.5,
+          "duration_ms": 400.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.243,
+      "post_stall_rmse_deg": 1.449,
+      "max_err_deg": 1.767,
+      "mean_nees": 0.925,
+      "max_aoi_ms": 450.0,
+      "passed": true,
+      "utility": 0.947692,
+      "case_id": "uzh_fwd5_stall_450ms"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 6.0,
+          "duration_ms": 520.0
+        },
+        {
+          "start_s": 12.0,
+          "duration_ms": 320.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.249,
+      "post_stall_rmse_deg": 1.384,
+      "max_err_deg": 1.771,
+      "mean_nees": 0.941,
+      "max_aoi_ms": 520.0,
+      "passed": true,
+      "utility": 0.948479,
+      "case_id": "uzh_fwd5_stall_520ms_peak"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 3.0,
+          "duration_ms": 300.0
+        },
+        {
+          "start_s": 6.0,
+          "duration_ms": 300.0
+        },
+        {
+          "start_s": 10.0,
+          "duration_ms": 350.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.258,
+      "post_stall_rmse_deg": 1.471,
+      "max_err_deg": 1.766,
+      "mean_nees": 0.95,
+      "max_aoi_ms": 350.0,
+      "passed": true,
+      "utility": 0.948898,
+      "case_id": "uzh_fwd5_triple_burst"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 2.5,
+          "duration_ms": 180.0
+        },
+        {
+          "start_s": 5.5,
+          "duration_ms": 220.0
+        },
+        {
+          "start_s": 8.8,
+          "duration_ms": 240.0
+        },
+        {
+          "start_s": 12.5,
+          "duration_ms": 260.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.255,
+      "post_stall_rmse_deg": 1.358,
+      "max_err_deg": 1.769,
+      "mean_nees": 0.951,
+      "max_aoi_ms": 260.0,
+      "passed": true,
+      "utility": 0.948923,
+      "case_id": "uzh_fwd5_quad_jitter"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 4.2,
+          "duration_ms": 380.0
+        },
+        {
+          "start_s": 5.4,
+          "duration_ms": 340.0
+        },
+        {
+          "start_s": 10.5,
+          "duration_ms": 280.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.245,
+      "post_stall_rmse_deg": 1.507,
+      "max_err_deg": 1.72,
+      "mean_nees": 0.926,
+      "max_aoi_ms": 380.0,
+      "passed": true,
+      "utility": 0.947779,
+      "case_id": "uzh_fwd5_back_to_back"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 7.8,
+          "duration_ms": 480.0
+        },
+        {
+          "start_s": 13.0,
+          "duration_ms": 420.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.261,
+      "post_stall_rmse_deg": 1.284,
+      "max_err_deg": 1.771,
+      "mean_nees": 0.963,
+      "max_aoi_ms": 480.0,
+      "passed": true,
+      "utility": 0.949494,
+      "case_id": "uzh_fwd5_late_heavy"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 3.2,
+          "duration_ms": 280.0
+        },
+        {
+          "start_s": 7.0,
+          "duration_ms": 380.0
+        },
+        {
+          "start_s": 11.8,
+          "duration_ms": 300.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.25,
+      "post_stall_rmse_deg": 1.419,
+      "max_err_deg": 1.765,
+      "mean_nees": 0.939,
+      "max_aoi_ms": 380.0,
+      "passed": true,
+      "utility": 0.948385,
+      "case_id": "uzh_fwd5_high_g_sweep"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 3.8,
+          "duration_ms": 500.0
+        },
+        {
+          "start_s": 9.8,
+          "duration_ms": 460.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.253,
+      "post_stall_rmse_deg": 1.466,
+      "max_err_deg": 1.773,
+      "mean_nees": 0.939,
+      "max_aoi_ms": 500.0,
+      "passed": true,
+      "utility": 0.948377,
+      "case_id": "uzh_fwd5_double_500ms"
+    },
+    {
+      "provenance": "uzh_fpv_leica_ground_truth_measured",
+      "seq_id": "uzh_indoor_forward_5",
+      "stalls": [
+        {
+          "start_s": 2.0,
+          "duration_ms": 150.0
+        },
+        {
+          "start_s": 4.5,
+          "duration_ms": 180.0
+        },
+        {
+          "start_s": 7.2,
+          "duration_ms": 200.0
+        },
+        {
+          "start_s": 9.6,
+          "duration_ms": 220.0
+        },
+        {
+          "start_s": 12.8,
+          "duration_ms": 250.0
+        }
+      ],
+      "samples_replayed": 8000,
+      "rmse_deg": 1.26,
+      "post_stall_rmse_deg": 1.306,
+      "max_err_deg": 1.766,
+      "mean_nees": 0.955,
+      "max_aoi_ms": 250.0,
+      "passed": true,
+      "utility": 0.949104,
+      "case_id": "uzh_fwd5_dense_micro"
+    }
+  ]
+}

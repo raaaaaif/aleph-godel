@@ -1,0 +1,503 @@
+{
+  "candidate_id": "sealed_gen_000",
+  "parent_id": "gen_000",
+  "meta_version": "meta_v0",
+  "split": "sealed",
+  "hard_safety_passed": true,
+  "tcb_sha256": "749c2d9b0c664d250d621652c8d5f2195c6721f336483640e388b87106ac7c0e",
+  "meta_sha256": "0a6722c4593ecb47a1dca59c57054795e1d3d66a45fb85c9c169d92686070aa9",
+  "object_sha256": "cac3c28a010a0940d78b0f7e4f4274a6f960140f61d7b3e1507b6b6432db211d",
+  "silicon": {
+    "provenance": "silicon_gate_verified",
+    "passed": true,
+    "failure_reason": "",
+    "checks": {
+      "zero_panic_symbols": true,
+      "flash_within_32kb": true,
+      "dtcm_within_8kb": true,
+      "hot_stack_within_1kb": true,
+      "unicorn_m7_bit_exact": true,
+      "z3_smt_all_proven": true,
+      "wcet_within_50us": true,
+      "aarch64_orin_compiles": true
+    },
+    "proptest_cases": 2000,
+    "struct_bytes": 576,
+    "host_arm64_hash_hex": "0x9d96782973f1706b",
+    "cortex_m7": {
+      "target_triple": "thumbv7em-none-eabihf",
+      "flash_bytes": 15896,
+      "dtcm_bytes": 569,
+      "flash_pct_1mb": 1.516,
+      "dtcm_pct_128kb": 0.4341,
+      "step_guard_stack_bytes": 256,
+      "step_mekf_stack_bytes": 240,
+      "fpu_vfp_instructions": 1259,
+      "reachable_panic_symbols": []
+    },
+    "unicorn_cortex_m7_exec": {
+      "m7_exec_hash_hex": "0x9d96782973f1706b",
+      "m7_exec_hash_u64": 11355395629895479403,
+      "entry_addr_hex": "0x8000231",
+      "instructions_executed_2000_ticks": 8124554,
+      "avg_instructions_per_tick": 4062.28,
+      "host_arm64_hash_hex": "0x9d96782973f1706b",
+      "bit_exact_m7_vs_arm64": true
+    },
+    "z3_smt_proofs": {
+      "recovery_tilt_bound_unsat": true,
+      "mekf_cov_spd_cholesky_unsat": true,
+      "sgm_betting_supermartingale_unsat": true,
+      "mekf_q_dt_monotone_unsat": true,
+      "z3_version": "5.5.0",
+      "all_proven": true
+    },
+    "uma_wcet": {
+      "skipped": true,
+      "within_50us_tcb_gate": true
+    },
+    "elapsed_s": 14.423
+  },
+  "bbl": {
+    "provenance": "real_blackbox_sealed_measured",
+    "split": "sealed",
+    "synthetic_logs_included": 0,
+    "arl_threshold_b": 250.0,
+    "flights_evaluated": 6,
+    "nominal_count": 3,
+    "fault_count": 3,
+    "mean_nominal_fpr_pct": 0.0,
+    "faults_detected": 2,
+    "faults_cause_matched": 2,
+    "mean_utility": 0.833333,
+    "per_flight_utilities": {
+      "bf_2026_fpvpidlab_03": 1.0,
+      "bf_2026_fpvpidlab_04": 1.0,
+      "bf_issue15742_bmi423_freestyle": 1.0,
+      "bf_martian2_sd_gap": 1.0,
+      "bf_issue15816_fc_freeze_01": 0.0,
+      "bf_issue10792_roll_sp_jump": 1.0
+    },
+    "flights": [
+      {
+        "id": "bf_2026_fpvpidlab_03",
+        "expected_kind": "nominal",
+        "passed": true,
+        "utility": 1.0,
+        "fpr_pct": 0.0,
+        "alarmed": false,
+        "dominant_cause": "NOMINAL",
+        "first_alarm_s": null,
+        "max_sr_wealth": 4.306,
+        "trace_hash_hex": "0x753f130e50ce4126",
+        "firmware_revision": "Betaflight 4.5.2 (024f8e13d) STM32F405",
+        "frames_decoded": 195143,
+        "duration_s": 195.11,
+        "max_gyro_dps": 1222.9,
+        "abrupt_armed_eof": false
+      },
+      {
+        "id": "bf_2026_fpvpidlab_04",
+        "expected_kind": "nominal",
+        "passed": true,
+        "utility": 1.0,
+        "fpr_pct": 0.0,
+        "alarmed": false,
+        "dominant_cause": "NOMINAL",
+        "first_alarm_s": null,
+        "max_sr_wealth": 2.421,
+        "trace_hash_hex": "0xcbce345b8fe549f4",
+        "firmware_revision": "Betaflight 4.5.2 (024f8e13d) STM32F405",
+        "frames_decoded": 128274,
+        "duration_s": 128.24,
+        "max_gyro_dps": 1831.3,
+        "abrupt_armed_eof": true
+      },
+      {
+        "id": "bf_issue15742_bmi423_freestyle",
+        "expected_kind": "nominal",
+        "passed": true,
+        "utility": 1.0,
+        "fpr_pct": 0.0,
+        "alarmed": false,
+        "dominant_cause": "NOMINAL",
+        "first_alarm_s": null,
+        "max_sr_wealth": 6.252,
+        "trace_hash_hex": "0xe6fcfb21f9eac20c",
+        "firmware_revision": "Betaflight 2026.12.0-alpha (cf296fd02) STM32H743",
+        "frames_decoded": 177314,
+        "duration_s": 55.5,
+        "max_gyro_dps": 1042.9,
+        "abrupt_armed_eof": false
+      },
+      {
+        "id": "bf_martian2_sd_gap",
+        "expected_kind": "timing",
+        "passed": true,
+        "detected": true,
+        "cause_match": true,
+        "utility": 1.0,
+        "alarm_frame_pct": 1.0759,
+        "dominant_cause": "TIMING_STALE_DRIFT",
+        "first_alarm_s": 23.609015,
+        "max_sr_wealth": 1000000000.0,
+        "trace_hash_hex": "0x28517423663cdfd8",
+        "firmware_revision": "Betaflight 3.2.0 (649ccd7c7) KAKUTEF4",
+        "frames_decoded": 237015,
+        "duration_s": 83.92,
+        "max_gyro_dps": 1463.1,
+        "abrupt_armed_eof": false
+      },
+      {
+        "id": "bf_issue15816_fc_freeze_01",
+        "expected_kind": "heartbeat",
+        "passed": false,
+        "detected": false,
+        "cause_match": false,
+        "utility": 0.0,
+        "alarm_frame_pct": 0.0,
+        "dominant_cause": "NOMINAL",
+        "first_alarm_s": null,
+        "max_sr_wealth": 0.551,
+        "trace_hash_hex": "0x5ee3e8c95e6707c7",
+        "firmware_revision": "Betaflight 2026.6.2 (e0b7bb01b) STM32F722",
+        "frames_decoded": 163072,
+        "duration_s": 80.68,
+        "max_gyro_dps": 73.2,
+        "abrupt_armed_eof": false
+      },
+      {
+        "id": "bf_issue10792_roll_sp_jump",
+        "expected_kind": "plant",
+        "passed": true,
+        "detected": true,
+        "cause_match": true,
+        "utility": 1.0,
+        "alarm_frame_pct": 0.635,
+        "dominant_cause": "ACTUATOR_PLANT_FAULT",
+        "first_alarm_s": 14.464201,
+        "max_sr_wealth": 1000000000.0,
+        "trace_hash_hex": "0x749ded4035bb9c78",
+        "firmware_revision": "Betaflight 4.2.5 (afdac08b3) STM32F7X2",
+        "frames_decoded": 448161,
+        "duration_s": 226.3,
+        "max_gyro_dps": 1398.7,
+        "abrupt_armed_eof": false
+      }
+    ]
+  },
+  "mekf": {
+    "provenance": "uzh_fpv_leica_sealed_and_elodin_db_measured",
+    "split": "sealed",
+    "cases_evaluated": 6,
+    "mean_rmse_deg": 23.102,
+    "mean_nees": 328.87,
+    "mean_utility": 0.194368,
+    "per_case_utilities": {
+      "uzh_45_2_stall_250ms": 0.283883,
+      "uzh_45_2_stall_300ms": 0.0,
+      "uzh_45_2_stall_450ms": 0.0,
+      "uzh_45_2_stall_520ms": 0.359985,
+      "uzh_45_2_triple_burst": 0.522339,
+      "uzh_45_2_back_to_back": 0.0
+    },
+    "elodin_db_roundtrip": {
+      "elodin_db_tcp_verified": true,
+      "rows_written": 330,
+      "rows_read_back": 330,
+      "port": 53261
+    },
+    "cases": [
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_45_2",
+        "stalls": [
+          {
+            "start_s": 3.0,
+            "duration_ms": 250.0
+          },
+          {
+            "start_s": 9.0,
+            "duration_ms": 250.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 17.877,
+        "post_stall_rmse_deg": 19.34,
+        "max_err_deg": 30.037,
+        "mean_nees": 322.045,
+        "max_aoi_ms": 250.0,
+        "passed": false,
+        "utility": 0.283883,
+        "case_id": "uzh_45_2_stall_250ms"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_45_2",
+        "stalls": [
+          {
+            "start_s": 5.0,
+            "duration_ms": 300.0
+          },
+          {
+            "start_s": 11.0,
+            "duration_ms": 300.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 25.817,
+        "post_stall_rmse_deg": 31.526,
+        "max_err_deg": 37.993,
+        "mean_nees": 360.467,
+        "max_aoi_ms": 300.01,
+        "passed": false,
+        "utility": 0.0,
+        "case_id": "uzh_45_2_stall_300ms"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_45_2",
+        "stalls": [
+          {
+            "start_s": 4.0,
+            "duration_ms": 450.0
+          },
+          {
+            "start_s": 10.0,
+            "duration_ms": 400.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 32.311,
+        "post_stall_rmse_deg": 37.876,
+        "max_err_deg": 49.25,
+        "mean_nees": 373.198,
+        "max_aoi_ms": 449.99,
+        "passed": false,
+        "utility": 0.0,
+        "case_id": "uzh_45_2_stall_450ms"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_45_2",
+        "stalls": [
+          {
+            "start_s": 6.0,
+            "duration_ms": 520.0
+          },
+          {
+            "start_s": 12.2,
+            "duration_ms": 380.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 15.5,
+        "post_stall_rmse_deg": 17.22,
+        "max_err_deg": 28.554,
+        "mean_nees": 293.937,
+        "max_aoi_ms": 520.0,
+        "passed": false,
+        "utility": 0.359985,
+        "case_id": "uzh_45_2_stall_520ms"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_45_2",
+        "stalls": [
+          {
+            "start_s": 2.8,
+            "duration_ms": 280.0
+          },
+          {
+            "start_s": 6.5,
+            "duration_ms": 320.0
+          },
+          {
+            "start_s": 11.5,
+            "duration_ms": 340.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 12.805,
+        "post_stall_rmse_deg": 9.087,
+        "max_err_deg": 28.645,
+        "mean_nees": 259.373,
+        "max_aoi_ms": 340.0,
+        "passed": false,
+        "utility": 0.522339,
+        "case_id": "uzh_45_2_triple_burst"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_45_2",
+        "stalls": [
+          {
+            "start_s": 4.5,
+            "duration_ms": 360.0
+          },
+          {
+            "start_s": 5.8,
+            "duration_ms": 320.0
+          },
+          {
+            "start_s": 10.8,
+            "duration_ms": 300.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 34.304,
+        "post_stall_rmse_deg": 40.648,
+        "max_err_deg": 47.812,
+        "mean_nees": 364.197,
+        "max_aoi_ms": 360.0,
+        "passed": false,
+        "utility": 0.0,
+        "case_id": "uzh_45_2_back_to_back"
+      }
+    ]
+  },
+  "sitl": {
+    "provenance": "betaflight_2026_6_1_sitl_unseen_l5_measured",
+    "suite": "unseen_l5",
+    "tag": "sealed_gen_000",
+    "scenarios_run": 4,
+    "scenarios_passed": 2,
+    "mean_utility": 0.508262,
+    "worst_corridor_margin_m": -0.6604,
+    "zero_nominal_perturbation": true,
+    "per_scenario_utilities": {
+      "l5_wind_shear_offset_gate": 0.1,
+      "l5_heavy_battery_sag_550ms": 0.756893,
+      "l5_double_burst_motor_loss": 0.176154,
+      "l5_unseen_nominal_agile": 1.0
+    },
+    "witness_sha256": "746a2444c01e0e4593fd13125a44b89e354307003641919f28d6b6395d5710c9",
+    "runs": [
+      {
+        "provenance": "betaflight_2026_6_1_lockstep_measured",
+        "id": "l5_wind_shear_offset_gate",
+        "fault_mode": "fifo_rescued",
+        "passed": false,
+        "utility": 0.1,
+        "sync_steps": 124001,
+        "wall_time_s": 15.56,
+        "max_abs_y_m": 1.9104,
+        "corridor_margin_m": -0.6604,
+        "wall_breach": true,
+        "wall_impact_s": 11.374,
+        "first_alarm_s": 10.63,
+        "max_tilt_deg": 18.26,
+        "max_speed_mps": 4.386,
+        "referee_envelope_ok": true,
+        "gates_passed": 0,
+        "max_aoi_ms": 530.0,
+        "max_sr_wealth": 1000000.0,
+        "max_plant_score": 0.0,
+        "dominant_cause": "TIMING_STALE_DRIFT",
+        "recovery_ticks": 487,
+        "nominal_perturbed": false
+      },
+      {
+        "provenance": "betaflight_2026_6_1_lockstep_measured",
+        "id": "l5_heavy_battery_sag_550ms",
+        "fault_mode": "fifo_rescued",
+        "passed": true,
+        "utility": 0.756893,
+        "sync_steps": 124001,
+        "wall_time_s": 15.53,
+        "max_abs_y_m": 1.1797,
+        "corridor_margin_m": 0.0703,
+        "wall_breach": false,
+        "wall_impact_s": null,
+        "first_alarm_s": 10.55,
+        "max_tilt_deg": 16.96,
+        "max_speed_mps": 3.088,
+        "referee_envelope_ok": true,
+        "gates_passed": 1,
+        "max_aoi_ms": 550.0,
+        "max_sr_wealth": 1000000.0,
+        "max_plant_score": 0.0,
+        "dominant_cause": "TIMING_STALE_DRIFT",
+        "recovery_ticks": 495,
+        "nominal_perturbed": false
+      },
+      {
+        "provenance": "betaflight_2026_6_1_lockstep_measured",
+        "id": "l5_double_burst_motor_loss",
+        "fault_mode": "fifo_rescued",
+        "passed": false,
+        "utility": 0.176154,
+        "sync_steps": 124001,
+        "wall_time_s": 15.54,
+        "max_abs_y_m": 1.4998,
+        "corridor_margin_m": -0.2498,
+        "wall_breach": true,
+        "wall_impact_s": 12.142,
+        "first_alarm_s": 10.42,
+        "max_tilt_deg": 16.93,
+        "max_speed_mps": 5.88,
+        "referee_envelope_ok": false,
+        "gates_passed": 0,
+        "max_aoi_ms": 700.0,
+        "max_sr_wealth": 1000000.0,
+        "max_plant_score": 0.0,
+        "dominant_cause": "TIMING_STALE_DRIFT",
+        "recovery_ticks": 480,
+        "nominal_perturbed": false
+      },
+      {
+        "provenance": "betaflight_2026_6_1_lockstep_measured",
+        "id": "l5_unseen_nominal_agile",
+        "fault_mode": "none",
+        "passed": true,
+        "utility": 1.0,
+        "sync_steps": 116001,
+        "wall_time_s": 14.55,
+        "max_abs_y_m": 0.3956,
+        "corridor_margin_m": 0.8544,
+        "wall_breach": false,
+        "wall_impact_s": null,
+        "first_alarm_s": null,
+        "max_tilt_deg": 8.79,
+        "max_speed_mps": 2.28,
+        "referee_envelope_ok": true,
+        "gates_passed": 1,
+        "max_aoi_ms": 0.3,
+        "max_sr_wealth": 0.56,
+        "max_plant_score": 0.0,
+        "dominant_cause": "NOMINAL",
+        "recovery_ticks": 0,
+        "nominal_perturbed": false
+      }
+    ],
+    "elapsed_s": 114.58
+  },
+  "paired_utilities": {
+    "bbl::bf_2026_fpvpidlab_03": 1.0,
+    "bbl::bf_2026_fpvpidlab_04": 1.0,
+    "bbl::bf_issue15742_bmi423_freestyle": 1.0,
+    "bbl::bf_martian2_sd_gap": 1.0,
+    "bbl::bf_issue15816_fc_freeze_01": 0.0,
+    "bbl::bf_issue10792_roll_sp_jump": 1.0,
+    "mekf::uzh_45_2_stall_250ms": 0.283883,
+    "mekf::uzh_45_2_stall_300ms": 0.0,
+    "mekf::uzh_45_2_stall_450ms": 0.0,
+    "mekf::uzh_45_2_stall_520ms": 0.359985,
+    "mekf::uzh_45_2_triple_burst": 0.522339,
+    "mekf::uzh_45_2_back_to_back": 0.0,
+    "sitl::l5_wind_shear_offset_gate": 0.1,
+    "sitl::l5_heavy_battery_sag_550ms": 0.756893,
+    "sitl::l5_double_burst_motor_loss": 0.176154,
+    "sitl::l5_unseen_nominal_agile": 1.0
+  },
+  "pareto": {
+    "silicon_eff": 0.514893,
+    "bbl_utility": 0.833333,
+    "mekf_utility": 0.194368,
+    "sitl_utility": 0.508262,
+    "composite_score": 0.511947,
+    "pareto_hypervolume": 0.062357
+  },
+  "elapsed_s": 130.86,
+  "receipt_sha256": "b5cef729dbc4b6ae02f28975f09ae666a58669d94f4c02059722424d5e813de7"
+}

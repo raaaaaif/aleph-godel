@@ -1,0 +1,34 @@
+{
+  "candidate_id": "l3_003",
+  "parent_id": "l3_001",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v0",
+  "mode": "clonal",
+  "target_focus": "overall_composite",
+  "hypothesis": "The strongest composite improvement is to make prolonged heartbeat gaps, severe sample overruns, and extreme age-of-information trigger an immediate timing alarm instead of waiting for statistical calibration. This preserves nominal recovery behavior while targeting freeze and overload failures; the tradeoff is a deliberately conservative hard timing trip at those thresholds.",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "legacy_line_length_advisory": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "legacy_line_length_advisory"
+    ],
+    "version": "v0_basic_syntax"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 5929,
+      "completion_tokens": 6841,
+      "cost_usd": 0.004013
+    }
+  ]
+}

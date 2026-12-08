@@ -1,0 +1,170 @@
+{
+  "stage_prefix": "l3",
+  "meta_version": "meta_v0",
+  "start_candidate_id": "gen_000",
+  "sgm_champion_id": "l3_004",
+  "sgm_champion_pareto": {
+    "silicon_eff": 0.492432,
+    "bbl_utility": 0.935714,
+    "mekf_utility": 0.639369,
+    "sitl_utility": 0.654817,
+    "composite_score": 0.726332,
+    "pareto_hypervolume": 0.292334
+  },
+  "greedy_champion_id": "l3_004",
+  "greedy_champion_pareto": {
+    "silicon_eff": 0.492432,
+    "bbl_utility": 0.935714,
+    "mekf_utility": 0.639369,
+    "sitl_utility": 0.654817,
+    "composite_score": 0.726332,
+    "pareto_hypervolume": 0.292334
+  },
+  "n_steps": 4,
+  "sgm_accepts": 1,
+  "greedy_accepts": 3,
+  "preflight_catches": 0,
+  "compile_or_silicon_fails": 2,
+  "preflight_rule_totals": {
+    "required_struct_and_methods": 0,
+    "balanced_braces": 0,
+    "ban_unsafe_and_unwrap": 0,
+    "legacy_line_length_advisory": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "candidate_id": "l3_001",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "Hypothesis: Rejecting accelerometer corrections outside a plausible gravity-magnitude range should reduce attitude errors during aggressive maneuvers, while propagating skipped MEKF samples should limit drift during overloaded intervals. Reporting and resetting the skipped-sample count on the next regular update also makes preintegration behavior observable without changing nominal recovery behavi",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.506104,
+        "bbl_utility": 0.714286,
+        "mekf_utility": 0.639369,
+        "sitl_utility": 0.654088,
+        "composite_score": 0.660332,
+        "pareto_hypervolume": 0.224949
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 15.29095,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.186153,
+      "sgm_reason": "sgm_rejected_insufficient_evidence_e=15.291<32.90",
+      "greedy_would_accept": true,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 5637,
+          "completion_tokens": 7070,
+          "cost_usd": 0.004099
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 5839,
+          "completion_tokens": 6919,
+          "cost_usd": 0.004043
+        }
+      ],
+      "elapsed_s": 117.56
+    },
+    {
+      "step": 2,
+      "candidate_id": "l3_002",
+      "parent_id": "l3_001",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "Shortening plant-residual calibration should let actuator faults become detectable sooner, while heartbeat-gap scoring and immediate escalation for severe timing or plant evidence should improve freeze, overload, and compound-fault response. The recovery path remains unchanged to preserve nominal behavior; the MEKF\u2019s fixed-step behavior is also retained to avoid introducing unvalidated estimation ",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.501465,
+        "bbl_utility": 0.65,
+        "mekf_utility": 0.639369,
+        "sitl_utility": 0.654116,
+        "composite_score": 0.640825,
+        "pareto_hypervolume": 0.204082
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 5937,
+          "completion_tokens": 6707,
+          "cost_usd": 0.003947
+        }
+      ],
+      "elapsed_s": 117.75
+    },
+    {
+      "step": 3,
+      "candidate_id": "l3_003",
+      "parent_id": "l3_001",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "The strongest composite improvement is to make prolonged heartbeat gaps, severe sample overruns, and extreme age-of-information trigger an immediate timing alarm instead of waiting for statistical calibration. This preserves nominal recovery behavior while targeting freeze and overload failures; the tradeoff is a deliberately conservative hard timing trip at those thresholds.",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.499512,
+        "bbl_utility": 0.857143,
+        "mekf_utility": 0.639369,
+        "sitl_utility": 0.654756,
+        "composite_score": 0.703094,
+        "pareto_hypervolume": 0.269032
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 27.990153,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.226313,
+      "sgm_reason": "sgm_rejected_insufficient_evidence_e=27.990<32.90",
+      "greedy_would_accept": true,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 5929,
+          "completion_tokens": 6841,
+          "cost_usd": 0.004013
+        }
+      ],
+      "elapsed_s": 117.97
+    },
+    {
+      "step": 4,
+      "candidate_id": "l3_004",
+      "parent_id": "l3_003",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "Hypothesis: The overload and burst cases are likely penalized by waiting for accumulated evidence before raising an alarm, so I\u2019ve added narrowly gated fast paths for strong timing or plant anomalies and coincident moderate anomalies. For late MEKF measurements, I\u2019ve increased accelerometer measurement variance with sample age so stale gravity observations exert less correction on the propagated a",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.492432,
+        "bbl_utility": 0.935714,
+        "mekf_utility": 0.639369,
+        "sitl_utility": 0.654817,
+        "composite_score": 0.726332,
+        "pareto_hypervolume": 0.292334
+      },
+      "sgm_certified": true,
+      "sgm_max_e": 41.005288,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.248328,
+      "sgm_reason": "sgm_certified_e=41.005>=32.90_mean_gain=+0.2483",
+      "greedy_would_accept": true,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6075,
+          "completion_tokens": 7209,
+          "cost_usd": 0.004212
+        }
+      ],
+      "elapsed_s": 163.65
+    }
+  ]
+}

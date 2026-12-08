@@ -1,0 +1,45 @@
+{
+  "candidate_id": "l5_meta_v_star_002",
+  "parent_id": "l5_meta_v_star_001",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v_star",
+  "mode": "clonal",
+  "target_focus": "sitl",
+  "hypothesis": "The kernel should retain the parent\u2019s calibrated timing, phase, WARP, and Shiryaev\u2013Roberts behavior while adding only sustained motor-asymmetry evidence and the specified heartbeat classification. The MEKF will propagate from capture-time intervals on every frame with conservative gravity correction, and engaged recovery will use live lateral state while preserving nominal acceleration exactly whe",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "meta_v4_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 7428,
+      "completion_tokens": 8124,
+      "cost_usd": 0.004805,
+      "meta_version": "meta_v4"
+    }
+  ]
+}

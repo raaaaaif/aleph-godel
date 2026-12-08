@@ -1,0 +1,187 @@
+{
+  "stage_prefix": "l4v3",
+  "meta_version": "meta_v3",
+  "start_candidate_id": "gen_000",
+  "sgm_champion_id": "gen_000",
+  "sgm_champion_pareto": {
+    "silicon_eff": 0.514893,
+    "bbl_utility": 0.714286,
+    "mekf_utility": 0.251243,
+    "sitl_utility": 0.654704,
+    "composite_score": 0.54455,
+    "pareto_hypervolume": 0.088994
+  },
+  "greedy_champion_id": "l4v3_002",
+  "greedy_champion_pareto": {
+    "silicon_eff": 0.486816,
+    "bbl_utility": 0.701854,
+    "mekf_utility": 0.848836,
+    "sitl_utility": 0.673957,
+    "composite_score": 0.725433,
+    "pareto_hypervolume": 0.29849
+  },
+  "n_steps": 4,
+  "sgm_accepts": 0,
+  "greedy_accepts": 1,
+  "preflight_catches": 0,
+  "compile_or_silicon_fails": 4,
+  "preflight_rule_totals": {
+    "required_struct_and_methods": 0,
+    "balanced_braces": 0,
+    "ban_unsafe_and_unwrap": 0,
+    "ban_std_in_no_std": 0,
+    "ban_submodule_crate_attrs": 0,
+    "ban_hallucinated_fields": 0,
+    "require_nominal_passthrough_guard": 0,
+    "ban_dynamic_f32_clamp": 0,
+    "require_genome_tag": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "candidate_id": "l4v3_001",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "reaction_norm",
+      "hypothesis": "The kernel preserves the parent\u2019s Shiryaev\u2013Roberts calibration and alarm threshold while adding a 180 ms heartbeat-silence trip and sustained, excitation-gated motor-asymmetry evidence. The MEKF now propagates on capture-time intervals for every frame and discounts acceleration corrections under high-G or high-rate motion; engaged recovery discards stale lateral feedforward and uses live corridor ",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.0,
+        "bbl_utility": 0.0,
+        "mekf_utility": 0.0,
+        "sitl_utility": 0.0,
+        "composite_score": 0.0,
+        "pareto_hypervolume": 0.0
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6561,
+          "completion_tokens": 8454,
+          "cost_usd": 0.004883,
+          "meta_version": "meta_v3"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6757,
+          "completion_tokens": 7151,
+          "cost_usd": 0.004251,
+          "meta_version": "meta_v3"
+        }
+      ],
+      "elapsed_s": 0.5
+    },
+    {
+      "step": 2,
+      "candidate_id": "l4v3_002",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "The MEKF will propagate every sample using capture-time intervals, maintain time-scaled covariance, and reduce accelerometer influence during high-G or high-rate motion. The guard retains the parent\u2019s timing calibration and alarm threshold, while recovery uses live corridor feedback and preserves nominal acceleration exactly when disengaged.",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.486816,
+        "bbl_utility": 0.701854,
+        "mekf_utility": 0.848836,
+        "sitl_utility": 0.673957,
+        "composite_score": 0.725433,
+        "pareto_hypervolume": 0.29849
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 18.162338,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.287985,
+      "sgm_reason": "sgm_rejected_insufficient_evidence_e=18.162<32.90",
+      "greedy_would_accept": true,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6646,
+          "completion_tokens": 7769,
+          "cost_usd": 0.004549,
+          "meta_version": "meta_v3"
+        }
+      ],
+      "elapsed_s": 164.34
+    },
+    {
+      "step": 3,
+      "candidate_id": "l4v3_003",
+      "parent_id": "l4v3_002",
+      "secondary_parent_id": "gen_000",
+      "mode": "hybridize",
+      "hypothesis": "The kernel retains the parent\u2019s Shiryaev\u2013Roberts calibration and alarm threshold, while requiring sustained, low-excitation evidence for actuator faults and reserving heartbeat classification for gaps of at least 180 ms. It propagates attitude and covariance on every capture-timed MEKF sample, down-weights acceleration corrections during dynamic flight, and uses live inward wall feedback while pre",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.0,
+        "bbl_utility": 0.0,
+        "mekf_utility": 0.0,
+        "sitl_utility": 0.0,
+        "composite_score": 0.0,
+        "pareto_hypervolume": 0.0
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 12499,
+          "completion_tokens": 9140,
+          "cost_usd": 0.00582,
+          "meta_version": "meta_v3"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 12694,
+          "completion_tokens": 8801,
+          "cost_usd": 0.00567,
+          "meta_version": "meta_v3"
+        }
+      ],
+      "elapsed_s": 0.29
+    },
+    {
+      "step": 4,
+      "candidate_id": "l4v3_004",
+      "parent_id": "l4v3_002",
+      "secondary_parent_id": "gen_000",
+      "mode": "hybridize",
+      "hypothesis": "The hybrid preserves the parent\u2019s Shiryaev\u2013Roberts calibration and alarm threshold while using sustained, low-excitation plant evidence and the 180 ms heartbeat-silence boundary to avoid ordinary jitter and agile-flight false alarms. The MEKF propagates every capture-timed frame with time-scaled covariance and conservative acceleration correction, while engaged recovery rejects stale lateral comma",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.472656,
+        "bbl_utility": 0.701854,
+        "mekf_utility": 0.848836,
+        "sitl_utility": 0.674952,
+        "composite_score": 0.725073,
+        "pareto_hypervolume": 0.296084
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 18.242606,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.288223,
+      "sgm_reason": "sgm_rejected_insufficient_evidence_e=18.243<32.90",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 12551,
+          "completion_tokens": 8300,
+          "cost_usd": 0.005405,
+          "meta_version": "meta_v3"
+        }
+      ],
+      "elapsed_s": 118.45
+    }
+  ]
+}

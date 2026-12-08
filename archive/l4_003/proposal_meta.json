@@ -1,0 +1,48 @@
+{
+  "candidate_id": "l4_003",
+  "parent_id": "gen_000",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v1",
+  "mode": "clonal",
+  "target_focus": "mekf",
+  "hypothesis": "I hypothesize that separating timing and heartbeat evidence from motor/plant evidence, while requiring corroboration for fast plant alarms, will improve fault classification without making ordinary overloads look like actuator faults. For the MEKF, integrating each capture-time interval on SO(3), scaling process noise with elapsed time, and reducing stale or high-G accelerometer corrections should",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "v1_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6043,
+      "completion_tokens": 10000,
+      "cost_usd": 0.005604,
+      "meta_version": "meta_v1"
+    },
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6081,
+      "completion_tokens": 8838,
+      "cost_usd": 0.005027,
+      "meta_version": "meta_v1"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "provenance": "elodin_db_observatory_built",
+  "db_path": "saved_dbs/aleph_godel_observatory_db",
+  "ghost_frames": 446,
+  "mc_pairs": 6,
+  "uzh_frames": 757,
+  "lineage_points": 15,
+  "total_rows_written": 1661
+}

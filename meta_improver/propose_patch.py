@@ -1,8 +1,4 @@
-"""Meta-Genome Module 4: Hypothesis-to-Rust-Kernel Patch Synthesizer (Meta v0).
-
-Calls OpenAI API (default `gpt-6-luna`) with strict per-campaign USD budget tracking,
-exact token/cost logging, zero-leak secret handling, and bounded 1-step compile repair.
-"""
+"""Meta-Genome Module 4: Hypothesis-to-Rust-Kernel Patch Synthesizer."""
 
 from __future__ import annotations
 
@@ -15,7 +11,7 @@ from typing import Any
 
 from tcb.config import DEFAULT_MAX_USD_BUDGET, DEFAULT_SMALL_MODEL, load_openai_api_key
 
-META_PROPOSE_VERSION = "v0_single_shot_proposer"
+META_PROPOSE_VERSION = "meta_v4_mendelian_physics_synthesizer"
 
 # Pricing table ($ per 1M tokens) matching Foundry's gpt-6-luna / OpenAI billing
 MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
@@ -47,7 +43,9 @@ class SpendTracker:
 
     def check_budget(self) -> None:
         if self.total_usd >= self.max_usd:
-            raise RuntimeError(f"Hard USD budget cap reached: ${self.total_usd:.4f} >= ${self.max_usd:.2f}")
+            raise RuntimeError(
+                f"Hard USD budget cap reached: ${self.total_usd:.4f} >= ${self.max_usd:.2f}"
+            )
 
     def summary(self) -> dict[str, Any]:
         return {
@@ -65,11 +63,11 @@ def call_llm(
     user_prompt: str,
     tracker: SpendTracker,
     model: str = DEFAULT_SMALL_MODEL,
-    max_tokens: int = 8000,
+    max_tokens: int = 10000,
     temperature: float = 0.25,
     reasoning_effort: str = "medium",
 ) -> tuple[str, dict[str, Any]]:
-    """Stateless, fresh-context OpenAI API call (Responses API for gpt-6/gpt-5) with strict spend guard."""
+    """Stateless OpenAI API call with strict spend guard."""
     tracker.check_budget()
     api_key = load_openai_api_key()
     if not api_key:
@@ -100,10 +98,7 @@ def call_llm(
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-        },
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
         method="POST",
     )
     ctx = ssl.create_default_context()
@@ -114,36 +109,35 @@ def call_llm(
         parts: list[str] = []
         for item in data.get("output") or []:
             if item.get("type") == "message":
-                for c in item.get("content") or []:
-                    if c.get("type") in ("output_text", "text") and c.get("text"):
-                        parts.append(str(c["text"]))
+                for content in item.get("content") or []:
+                    if content.get("type") in ("output_text", "text") and content.get("text"):
+                        parts.append(str(content["text"]))
         text = "\n".join(parts).strip() or str(data.get("output_text") or "")
         usage = data.get("usage") or {}
-        p_tok = int(usage.get("input_tokens", 0))
-        c_tok = int(usage.get("output_tokens", 0))
+        prompt_toks = int(usage.get("input_tokens", 0))
+        completion_toks = int(usage.get("output_tokens", 0))
     else:
         text = data["choices"][0]["message"]["content"] or ""
         usage = data.get("usage", {})
-        p_tok = int(usage.get("prompt_tokens", 0))
-        c_tok = int(usage.get("completion_tokens", 0))
+        prompt_toks = int(usage.get("prompt_tokens", 0))
+        completion_toks = int(usage.get("completion_tokens", 0))
 
-    cost = tracker.record(model, p_tok, c_tok)
-    meta = {
+    cost = tracker.record(model, prompt_toks, completion_toks)
+    return text, {
         "model": model,
-        "prompt_tokens": p_tok,
-        "completion_tokens": c_tok,
+        "prompt_tokens": prompt_toks,
+        "completion_tokens": completion_toks,
         "cost_usd": round(cost, 6),
     }
-    return text, meta
 
 
 def extract_rust_code(reply: str) -> str:
-    m = re.search(r"```(?:rust|rs)\s*\n(.*?)```", reply, flags=re.DOTALL)
-    if m:
-        return m.group(1).strip() + "\n"
-    m2 = re.search(r"```\s*\n(.*?)```", reply, flags=re.DOTALL)
-    if m2:
-        return m2.group(1).strip() + "\n"
+    match = re.search(r"```(?:rust|rs)\s*\n(.*)```", reply, flags=re.DOTALL)
+    if match:
+        return match.group(1).strip() + "\n"
+    match = re.search(r"```\s*\n(.*)```", reply, flags=re.DOTALL)
+    if match:
+        return match.group(1).strip() + "\n"
     return reply.strip() + "\n"
 
 
@@ -159,36 +153,93 @@ def propose_evolved_kernel(
     repair_error: str | None = None,
 ) -> tuple[str, str, dict[str, Any]]:
     """Propose a complete updated `crates/aleph-kernel/src/evolved.rs`."""
-    _ = secondary_rust_source
     system_prompt = (
-        "You are an embedded Rust flight-software engineer evolving `crates/aleph-kernel/src/evolved.rs`.\n"
-        "Strict requirements:\n"
-        "1. `#![no_std]`, zero `unsafe`, zero heap allocation, zero `unwrap`/`expect`/`panic!`, "
-        "clippy `-D warnings` clean.\n"
-        "2. Keep `pub struct EvolvedKernel` <= 6144 bytes, keep exact public method signatures: "
-        "`GENOME_TAG`, `new(KernelConfig)`, `step_guard(&mut self, GuardSample) -> GuardVerdict`, "
-        "`step_mekf(&mut self, MekfSample) -> MekfOutput`, `step_recovery(&self, RecoveryInput) -> RecoveryCmd`.\n"
-        "3. Never use `f32::clamp(lo, hi)` with non-constant bounds (use `crate::types::clamp_f32` instead) "
-        "so bare-metal ARM Cortex-M7 links with 0 reachable panic symbols.\n"
-        "4. Return a 2-sentence engineering hypothesis followed by the COMPLETE updated `evolved.rs` "
-        "inside a single ```rust ... ``` code fence."
+        "You are an embedded Rust flight-software engineer evolving "
+        "`crates/aleph-kernel/src/evolved.rs`. Produce a physics-grounded, robust kernel.\n"
+        "Ground-truth APIs from types.rs: "
+        "`crate::baseline_gen0::{cross3, quat_integrate_body, quat_normalize, "
+        "quat_propagate, quat_rotate_inv}`, `crate::types::clamp_f32`, "
+        "`libm::{expf, fabsf, sqrtf, tanf}`.\n"
+        "`RootCause::{Nominal, NominalDynamic, TimingStaleDrift, ActuatorPlantFault, "
+        "CompoundFault, HeartbeatSilence, InvalidInput}`.\n"
+        "`RecoveryInput` fields (`engage`, `root_cause`, `aoi_ms`, `sr_wealth`, "
+        "`plant_score`, `pos_err_xy`, `vel_xy`, `nominal_accel_xy`, "
+        "`corridor_half_width_m`, `gravity_mps2`, `max_tilt_rad`).\n"
+        "`MekfSample` fields (`capture_us`, `rx_us`, `gyro_rad_s`, `accel_mps2`, "
+        "`mag_body`, `is_skipped_preint`).\n"
+        "Preserve exact public signatures: `GENOME_TAG`, `new(KernelConfig)`, "
+        "`step_guard(&mut self, GuardSample) -> GuardVerdict`, "
+        "`step_mekf(&mut self, MekfSample) -> MekfOutput`, and "
+        "`step_recovery(&self, RecoveryInput) -> RecoveryCmd`. Use exact types and fields.\n"
+        "Output constraints: (a) NEVER write `#![no_std]` or `#![forbid(...)]` inside "
+        "evolved.rs; it is a submodule, not crate root. (b) NEVER write the words "
+        "`unsafe`, `unwrap(`, `expect(`, or `panic!` ANYWHERE in the Rust file, including "
+        "comments. (c) ALWAYS use `crate::types::clamp_f32(x, lo, hi)` instead of "
+        "`.clamp()`. (d) Keep evolved.rs concise (<480 lines, minimal comments) so it "
+        "completes well inside max_tokens=12000 with reasoning_effort='medium'. Pass "
+        "`cargo clippy --workspace --all-targets -- -D warnings`; avoid ambiguous float "
+        "types and nested conditionals that trigger collapsible-if warnings.\n"
+        "Preserve the primary parent's exact timing_score, phase_score, WARP logic "
+        "(including `m_avg > 0.16` and `warp_active_n < 600`, without adding an "
+        "excitation gate), Shiryaev-Roberts calibration, and B threshold. Do not alter "
+        "these mechanisms or introduce nominal-flight false alarms. Add only orthogonal "
+        "fault branches. Classify heartbeat silence only when "
+        "`s.capture_time_us.is_none() && s.heartbeat_gap_ms >= 180.0`; dual-clock stalls "
+        "remain TimingStaleDrift. For motor-loss detection, track filtered motor values, "
+        "`peak_idx = argmax(motor_filt)`, and `m_min`. Require the same peak index "
+        "continuously for at least 450_000 us while "
+        "`m_avg > 0.10 && m_max > 1.42 * m_avg && (m_max - m_min) > 0.09 && excit < 1.2`; "
+        "then set `plant_score = 3.5` and alarm with ActuatorPlantFault. Reset persistence "
+        "when these conditions or the peak index change.\n"
+        "MEKF: propagate every frame, including skipped preintegration frames, on SO(3) "
+        "using actual capture-time dt, bounded to [1e-4, 0.05]. Initialize diagonal "
+        "attitude covariance to [0.00035, 0.00035, 0.00035]. On every live and skipped "
+        "frame propagate each diagonal with `p_diag[i] += (0.0045 * 0.0045) * dt`, "
+        "clamped to [1e-6, 0.5]. Use "
+        "`r_acc = 8.0 + 80.0*(anorm-9.81)^2 + 20.0*gyro_norm^2` for a small, "
+        "conservative gravity correction. Racing thrust accelerations must not pull "
+        "attitude toward level. Read `MekfSample.mag_body` exactly.\n"
+        "Recovery: when disengaged, return exact unmodified `inp.nominal_accel_xy`. "
+        "When engaged, discard stale FIFO `nominal_accel_xy[1]`; use live centering, "
+        "velocity damping, and wall boost with "
+        "`ay = -9.0 * y - 5.5 * vy - wall_boost`. Near walls brake forward motion with "
+        "`ax = -2.5 * vx.max(0.0)`. Respect corridor and tilt bounds and finite outputs.\n"
+        "Return a two-sentence engineering hypothesis followed by the COMPLETE updated "
+        "evolved.rs inside a single ```rust ... ``` code fence."
     )
 
+    mode = "hybridize" if secondary_rust_source is not None else breeding_plan.get("mode")
     user_parts = [
-        f"Target genome tag: `{candidate_tag}` (set `pub const GENOME_TAG: &'static str = \"{candidate_tag}\";`).",
-        f"Breeding mode: {breeding_plan.get('mode')} | Focus: {breeding_plan.get('target_focus')}",
+        "Meta version tag: `meta_v4`.",
+        f"Target genome tag: `{candidate_tag}` "
+        f"(set `pub const GENOME_TAG: &'static str = \"{candidate_tag}\";`).",
+        f"Breeding mode: {mode} | Focus: {breeding_plan.get('target_focus')}",
         "\n--- DIAGNOSTIC BRIEF ---\n" + diagnostic_brief,
+        "\n--- PRIMARY PARENT `evolved.rs` ---\n```rust\n" + parent_rust_source + "\n```",
     ]
+    if secondary_rust_source is not None:
+        user_parts.extend(
+            [
+                "\n--- SECONDARY PARENT `evolved.rs` ---\n```rust\n"
+                + secondary_rust_source
+                + "\n```",
+                "Synthesize the strongest algorithms and safety properties from both "
+                "parents into a single clean Rust module. Do not concatenate them or "
+                "select one parent unchanged.",
+            ]
+        )
     if repair_error:
         user_parts.append("\n--- PREVIOUS COMPILE / PREFLIGHT ERROR TO FIX ---\n" + repair_error[:1500])
-    user_parts.append("\n--- CURRENT PARENT `evolved.rs` ---\n```rust\n" + parent_rust_source + "\n```")
 
     reply, meta = call_llm(
         system_prompt=system_prompt,
         user_prompt="\n".join(user_parts),
         tracker=tracker,
         model=model,
+        max_tokens=12000,
+        reasoning_effort="medium",
     )
     code = extract_rust_code(reply)
     hypothesis = reply.split("```")[0].strip()[:400]
+    meta["meta_version"] = "meta_v4"
     return code, hypothesis, meta

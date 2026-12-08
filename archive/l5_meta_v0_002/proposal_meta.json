@@ -1,0 +1,34 @@
+{
+  "candidate_id": "l5_meta_v0_002",
+  "parent_id": "l5_meta_v0_001",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v0",
+  "mode": "clonal",
+  "target_focus": "overall_composite",
+  "hypothesis": "The primary hypothesis is that delayed startup calibration and a 600-sample plant baseline leave freeze, overload, and actuator faults undetected for too long; shortening those windows should improve fault evidence while retaining the existing scoring logic. A high-severity timing trip should also make prolonged stalls or extreme latency observable without waiting for the sequential detector to ac",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "legacy_line_length_advisory": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "legacy_line_length_advisory"
+    ],
+    "version": "v0_basic_syntax"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6128,
+      "completion_tokens": 7102,
+      "cost_usd": 0.004164
+    }
+  ]
+}

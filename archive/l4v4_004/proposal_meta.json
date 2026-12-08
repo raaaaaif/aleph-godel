@@ -1,0 +1,45 @@
+{
+  "candidate_id": "l4v4_004",
+  "parent_id": "l4v4_003",
+  "secondary_parent_id": "l4v4_002",
+  "meta_version": "meta_v4",
+  "mode": "hybridize",
+  "target_focus": "sitl",
+  "hypothesis": "The kernel preserves the parent\u2019s timing and phase scores, WARP warmup and gates, Shiryaev\u2013Roberts calibration, and B threshold, while adding the explicitly gated heartbeat and persistent motor-asymmetry branches. It propagates attitude and covariance on every MEKF frame with conservative gravity correction, and recovery uses live lateral state, bounded wall response, and an exact nominal-accelera",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "meta_v4_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 13648,
+      "completion_tokens": 7894,
+      "cost_usd": 0.005312,
+      "meta_version": "meta_v4"
+    }
+  ]
+}

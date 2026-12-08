@@ -1,0 +1,25 @@
+{
+  "candidate_id": "l4v3_003",
+  "parent_id": "l4v3_002",
+  "meta_version": "meta_v3",
+  "split": "dev",
+  "hard_safety_passed": false,
+  "failure_stage": "silicon_gate",
+  "tcb_sha256": "749c2d9b0c664d250d621652c8d5f2195c6721f336483640e388b87106ac7c0e",
+  "meta_sha256": "e8a37e2ea20e399f5b3613db8e7c75f09ad171df102db393e149d906d90eacde",
+  "object_sha256": "89880b2911fc698bff82dee1c51023e73d090ff548df24238400162d31ed6c1b",
+  "silicon": {
+    "passed": false,
+    "failure_reason": "Command failed (101): cargo clippy --workspace --all-targets -- -D warnings\nSTDOUT:\n\nSTDERR:\n::collapsible-if` implied by `-D warnings`\n    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`\nhelp: collapse nested if block\n    |\n188 ~             if let Some(pid_sum) = s.applied_pid_sum\n189 ~                 && pid_sum.iter().all(|v| v.is_finite()) {\n190 |                     let mut dot = 0.0_f32;\n...\n207 |                     }\n208 ~                 }\n    |\n\nerror: this `if` statement can be collapsed\n   --> crates/aleph-kernel/src/evolved.rs:215:9\n    |\n215 | / ...   if"
+  },
+  "paired_utilities": {},
+  "pareto": {
+    "silicon_eff": 0.0,
+    "bbl_utility": 0.0,
+    "mekf_utility": 0.0,
+    "sitl_utility": 0.0,
+    "composite_score": 0.0,
+    "pareto_hypervolume": 0.0
+  },
+  "elapsed_s": 0.29
+}

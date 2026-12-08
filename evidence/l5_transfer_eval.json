@@ -1,0 +1,51 @@
+{
+  "transfer_scenario": {
+    "id": "l5_transfer_crosswind_shear",
+    "duration_s": 15.5,
+    "fault_mode": "fifo_rescued",
+    "stall1_start_s": 10.0,
+    "stall1_ms": 510.0,
+    "stall2_start_s": 11.5,
+    "stall2_ms": 240.0,
+    "gust_start_s": 10.0,
+    "gust_duration_s": 2.2,
+    "gust_force_n": -1.85,
+    "gust_x_n": -0.55,
+    "gate_y_offset": 0.25,
+    "mass_scale": 1.22,
+    "thrust_scale": 0.91,
+    "cruise_vx": 2.15
+  },
+  "meta_v0": {
+    "sgm_champion_id": "l5_meta_v0_base",
+    "sgm_champion_pareto": {
+      "silicon_eff": 0.514893,
+      "bbl_utility": 0.714286,
+      "mekf_utility": 0.251243,
+      "sitl_utility": 0.595963,
+      "composite_score": 0.52399,
+      "pareto_hypervolume": 0.08101
+    },
+    "transfer_scenario_utility": 0.237625,
+    "sgm_accepts": 0,
+    "preflight_catches": 0,
+    "compile_or_silicon_fails": 1
+  },
+  "meta_v_star": {
+    "sgm_champion_id": "l5_meta_v_star_001",
+    "sgm_champion_pareto": {
+      "silicon_eff": 0.488159,
+      "bbl_utility": 0.857143,
+      "mekf_utility": 0.948673,
+      "sitl_utility": 0.77921,
+      "composite_score": 0.838876,
+      "pareto_hypervolume": 0.471459
+    },
+    "transfer_scenario_utility": 0.745162,
+    "sgm_accepts": 1,
+    "preflight_catches": 0,
+    "compile_or_silicon_fails": 0
+  },
+  "delta_composite_v_star_minus_v0": 0.314886,
+  "delta_transfer_utility": 0.507537
+}

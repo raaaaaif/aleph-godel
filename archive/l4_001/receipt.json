@@ -1,0 +1,26 @@
+{
+  "candidate_id": "l4_001",
+  "parent_id": "gen_000",
+  "meta_version": "meta_v1",
+  "split": "dev",
+  "hard_safety_passed": false,
+  "failure_stage": "silicon_gate",
+  "tcb_sha256": "749c2d9b0c664d250d621652c8d5f2195c6721f336483640e388b87106ac7c0e",
+  "meta_sha256": "764c50eaf948e4737b729901500f32268aef18ccc42d524ca9504caf3ee6abff",
+  "object_sha256": "6630afacd33c861cc3cfee78cebe0965f706b69ba7226c23d1d5a9fe507d4df3",
+  "silicon": {
+    "passed": false,
+    "failure_reason": "forbidden_token_in_evolved_rs",
+    "elapsed_s": 0.0
+  },
+  "paired_utilities": {},
+  "pareto": {
+    "silicon_eff": 0.0,
+    "bbl_utility": 0.0,
+    "mekf_utility": 0.0,
+    "sitl_utility": 0.0,
+    "composite_score": 0.0,
+    "pareto_hypervolume": 0.0
+  },
+  "elapsed_s": 0.01
+}

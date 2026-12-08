@@ -1,0 +1,25 @@
+{
+  "candidate_id": "l4_004",
+  "parent_id": "gen_000",
+  "meta_version": "meta_v1",
+  "split": "dev",
+  "hard_safety_passed": false,
+  "failure_stage": "silicon_gate",
+  "tcb_sha256": "749c2d9b0c664d250d621652c8d5f2195c6721f336483640e388b87106ac7c0e",
+  "meta_sha256": "764c50eaf948e4737b729901500f32268aef18ccc42d524ca9504caf3ee6abff",
+  "object_sha256": "977549d2bcb4efebdc7a16c99a6a14c769af5573b81672570219907379c5a3f5",
+  "silicon": {
+    "passed": false,
+    "failure_reason": "Command failed (101): cargo clippy --workspace --all-targets -- -D warnings\nSTDOUT:\n\nSTDERR:\nut[2] * s.mag_ut[2],\n    |                                       ^^^^^^ unknown field\n    |\n    = note: available fields are: `capture_us`, `rx_us`, `gyro_rad_s`, `accel_mps2`, `mag_body`, `is_skipped_preint`\n\nerror[E0609]: no field `mag_ut` on type `types::MekfSample`\n   --> crates/aleph-kernel/src/evolved.rs:481:23\n    |\n481 |                     s.mag_ut[0] / mag_norm,\n    |                       ^^^^^^ unknown field\n    |\n    = note: available fields are: `capture_us`, `rx_us`, `gyro_rad_s`, `accel"
+  },
+  "paired_utilities": {},
+  "pareto": {
+    "silicon_eff": 0.0,
+    "bbl_utility": 0.0,
+    "mekf_utility": 0.0,
+    "sitl_utility": 0.0,
+    "composite_score": 0.0,
+    "pareto_hypervolume": 0.0
+  },
+  "elapsed_s": 0.64
+}

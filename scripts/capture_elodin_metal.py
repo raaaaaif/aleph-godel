@@ -36,49 +36,57 @@ def _free_port() -> int:
 
 
 def _find_elodin_window_id() -> tuple[int, tuple[int, int, int, int]] | None:
-    """Query macOS window list via AppleScript/Python Quartz to find exact Elodin window ID & bounds."""
-    py_probe = r'''
-import json
-try:
-    import Quartz
-    wins = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID)
-    for w in wins:
-        owner = str(w.get("kCGWindowOwnerName", "")).lower()
-        name = str(w.get("kCGWindowName", "")).lower()
-        b = w.get("kCGWindowBounds", {})
-        if ("elodin" in owner or "elodin" in name) and float(b.get("Width", 0)) >= 400:
-            print(json.dumps({
-                "id": int(w["kCGWindowNumber"]),
-                "x": int(b["X"]), "y": int(b["Y"]),
-                "w": int(b["Width"]), "h": int(b["Height"]),
-            }))
-            raise SystemExit(0)
-except Exception:
-    pass
+    """Query macOS Quartz CGWindowListCopyWindowInfo via built-in Swift to get exact Elodin window ID & bounds."""
+    swift_probe = r'''
+import CoreGraphics
+import Foundation
+if let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] {
+    for w in list {
+        let owner = (w[kCGWindowOwnerName as String] as? String ?? "").lowercased()
+        let name = (w[kCGWindowName as String] as? String ?? "").lowercased()
+        if let b = w[kCGWindowBounds as String] as? [String: Any],
+           let width = b["Width"] as? Double, width >= 500,
+           let height = b["Height"] as? Double, height >= 400,
+           (owner.contains("elodin") || name.contains("ghost fleet")) {
+            let wid = w[kCGWindowNumber as String] as? Int ?? 0
+            let x = Int(b["X"] as? Double ?? 0)
+            let y = Int(b["Y"] as? Double ?? 0)
+            print("{\"id\":\(wid),\"x\":\(x),\"y\":\(y),\"w\":\(Int(width)),\"h\":\(Int(height))}")
+            exit(0)
+        }
+    }
+}
 print("{}")
 '''
-    for py in ("/usr/bin/python3", sys.executable):
-        res = subprocess.run([py, "-c", py_probe], text=True, capture_output=True, check=False)
-        if res.returncode == 0 and res.stdout.strip().startswith("{"):
-            import json
+    res = subprocess.run(["swift", "-e", swift_probe], text=True, capture_output=True, check=False, timeout=20)
+    if res.returncode == 0 and res.stdout.strip().startswith("{"):
+        import json
 
-            d = json.loads(res.stdout.strip().splitlines()[-1])
-            if "id" in d:
-                return int(d["id"]), (int(d["x"]), int(d["y"]), int(d["w"]), int(d["h"]))
+        d = json.loads(res.stdout.strip().splitlines()[-1])
+        if "id" in d:
+            return int(d["id"]), (int(d["x"]), int(d["y"]), int(d["w"]), int(d["h"]))
     return None
 
 
 def _click_at(x: int, y: int) -> None:
-    """Send a synthetic mouse click at screen coordinates (x, y) via Quartz CGEvent."""
-    py_click = f"""
-import Quartz, time
-pt = (float({x}), float({y}))
-for ev_type in (Quartz.kCGEventMouseMoved, Quartz.kCGEventLeftMouseDown, Quartz.kCGEventLeftMouseUp):
-    ev = Quartz.CGEventCreateMouseEvent(None, ev_type, pt, Quartz.kCGMouseButtonLeft)
-    Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
-    time.sleep(0.05)
+    """Send a synthetic mouse click at screen coordinates (x, y) via macOS built-in Swift CGEvent."""
+    swift_click = f"""
+import CoreGraphics
+import Foundation
+let pt = CGPoint(x: {x}.0, y: {y}.0)
+if let move = CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: pt, mouseButton: .left) {{
+    move.post(tap: .cghidEventTap)
+}}
+usleep(60000)
+if let down = CGEvent(mouseEventSource: nil, mouseType: .leftMouseDown, mouseCursorPosition: pt, mouseButton: .left) {{
+    down.post(tap: .cghidEventTap)
+}}
+usleep(60000)
+if let up = CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: pt, mouseButton: .left) {{
+    up.post(tap: .cghidEventTap)
+}}
 """
-    subprocess.run(["/usr/bin/python3", "-c", py_click], check=False, capture_output=True)
+    subprocess.run(["swift", "-e", swift_click], check=False, capture_output=True, timeout=15)
 
 
 def _capture_window(win_id: int | None, out_path: Path) -> bool:
@@ -148,22 +156,21 @@ def main() -> None:
             if win_info is not None:
                 break
 
-        time.sleep(3.5)  # Allow Metal pipelines, PBR .glb meshes, and Cranelift @ui.kernel to warm
+        time.sleep(8.5)  # Allow Metal pipelines + playback cursor to reach mid-gust rescue (t ~ 12 s)
         _resize_and_front_elodin()
-        time.sleep(0.8)
+        time.sleep(0.6)
         win_info = _find_elodin_window_id()
         win_id = win_info[0] if win_info else None
         bounds = win_info[1] if win_info else (60, 48, 1440, 860)
         wx, wy, ww, wh = bounds
         print(f"[ELODIN METAL] window_id={win_id} bounds={bounds}")
 
-        # Tab bar in Elodin editor sits near top-left inside window (~y = wy + 46)
-        # Approximate x offsets for the 4 tabs: Ghost Fleet, Monte Carlo Cone, UZH-FPV Leica MEKF, SGM Lineage Audit
+        # Exact left-of-close-button x-centers for the 4 tabs inside the 1440px window
         tab_specs = [
-            ("ghost_fleet", wx + 135, wy + 44),
-            ("mc_cone", wx + 305, wy + 44),
-            ("uzh_mekf", wx + 475, wy + 44),
-            ("sgm_lineage", wx + 650, wy + 44),
+            ("ghost_fleet", wx + 55, wy + 80),
+            ("mc_cone", wx + 185, wy + 80),
+            ("uzh_mekf", wx + 315, wy + 80),
+            ("sgm_lineage", wx + 435, wy + 80),
         ]
         docs_media = REPO_ROOT / "docs/media"
         docs_media.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,187 @@
+{
+  "stage_prefix": "l4v2",
+  "meta_version": "meta_v2",
+  "start_candidate_id": "gen_000",
+  "sgm_champion_id": "gen_000",
+  "sgm_champion_pareto": {
+    "silicon_eff": 0.514893,
+    "bbl_utility": 0.714286,
+    "mekf_utility": 0.251243,
+    "sitl_utility": 0.654704,
+    "composite_score": 0.54455,
+    "pareto_hypervolume": 0.088994
+  },
+  "greedy_champion_id": "gen_000",
+  "greedy_champion_pareto": {
+    "silicon_eff": 0.514893,
+    "bbl_utility": 0.714286,
+    "mekf_utility": 0.251243,
+    "sitl_utility": 0.654704,
+    "composite_score": 0.54455,
+    "pareto_hypervolume": 0.088994
+  },
+  "n_steps": 4,
+  "sgm_accepts": 0,
+  "greedy_accepts": 0,
+  "preflight_catches": 0,
+  "compile_or_silicon_fails": 6,
+  "preflight_rule_totals": {
+    "required_struct_and_methods": 0,
+    "balanced_braces": 0,
+    "ban_unsafe_and_unwrap": 0,
+    "ban_std_in_no_std": 0,
+    "ban_submodule_crate_attrs": 0,
+    "ban_hallucinated_fields": 0,
+    "require_nominal_passthrough_guard": 0,
+    "ban_dynamic_f32_clamp": 0,
+    "require_genome_tag": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "candidate_id": "l4v2_001",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "reaction_norm",
+      "hypothesis": "The kernel should treat a \u2265100 ms heartbeat gap as direct silence evidence, while requiring persistent motor saturation/asymmetry and elevated plant residual before classifying actuator faults. MEKF propagation will integrate skipped samples over capture-time intervals with time-scaled process noise and down-weight gravity updates during high-G motion; recovery will add wall-distance feedback and ",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.484131,
+        "bbl_utility": 0.571429,
+        "mekf_utility": 0.667391,
+        "sitl_utility": 0.681911,
+        "composite_score": 0.634521,
+        "pareto_hypervolume": 0.19298
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6160,
+          "completion_tokens": 10515,
+          "cost_usd": 0.005874,
+          "meta_version": "meta_v2"
+        }
+      ],
+      "elapsed_s": 118.73
+    },
+    {
+      "step": 2,
+      "candidate_id": "l4v2_002",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "The MEKF should reduce attitude error by integrating every gyro sample over capture-time intervals, including skipped-preintegration samples, while scaling process noise with elapsed time and down-weighting accelerometer updates under high-G or stale conditions. The guard and recovery changes should distinguish heartbeat and timing faults from sustained motor evidence, and apply wall-aware lateral",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.480957,
+        "bbl_utility": 0.65,
+        "mekf_utility": 0.65246,
+        "sitl_utility": 0.660534,
+        "composite_score": 0.645973,
+        "pareto_hypervolume": 0.207432
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6177,
+          "completion_tokens": 8286,
+          "cost_usd": 0.004761,
+          "meta_version": "meta_v2"
+        }
+      ],
+      "elapsed_s": 118.42
+    },
+    {
+      "step": 3,
+      "candidate_id": "l4v2_003",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "I hypothesize that capture-time SO(3) propagation, timestep-scaled process noise, and adaptive down-weighting of stale or high-G accelerometer measurements will improve MEKF consistency without changing nominal behavior. I also hypothesize that an immediate heartbeat watchdog, sustained plant-residual evidence, and wall-distance recovery feedback will separate timing faults from plant faults while",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.483643,
+        "bbl_utility": 0.65,
+        "mekf_utility": 0.6511,
+        "sitl_utility": 0.666404,
+        "composite_score": 0.647754,
+        "pareto_hypervolume": 0.209217
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6177,
+          "completion_tokens": 8343,
+          "cost_usd": 0.004789,
+          "meta_version": "meta_v2"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6359,
+          "completion_tokens": 9210,
+          "cost_usd": 0.005241,
+          "meta_version": "meta_v2"
+        }
+      ],
+      "elapsed_s": 163.86
+    },
+    {
+      "step": 4,
+      "candidate_id": "l4v2_004",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "The MEKF should integrate skipped gyro intervals on SO(3) using capture-time deltas, while age- and acceleration-aware measurement weighting limits stale or high-G corrections and keeps bias adaptation conservative. The guard and recovery changes should separate heartbeat/timing evidence from sustained motor-residual evidence, then apply wall-distance restoring feedback and braking without changin",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.469971,
+        "bbl_utility": 0.428571,
+        "mekf_utility": 0.65786,
+        "sitl_utility": 0.673292,
+        "composite_score": 0.58508,
+        "pareto_hypervolume": 0.139521
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6177,
+          "completion_tokens": 8736,
+          "cost_usd": 0.004986,
+          "meta_version": "meta_v2"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6376,
+          "completion_tokens": 9606,
+          "cost_usd": 0.005441,
+          "meta_version": "meta_v2"
+        }
+      ],
+      "elapsed_s": 118.75
+    }
+  ]
+}

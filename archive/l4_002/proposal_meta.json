@@ -1,0 +1,48 @@
+{
+  "candidate_id": "l4_002",
+  "parent_id": "gen_000",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v1",
+  "mode": "clonal",
+  "target_focus": "mekf",
+  "hypothesis": "The MEKF\u2019s largest error source is likely the skipped-sample early return: it discards elapsed gyro motion and leaves covariance inconsistent with the actual capture interval, while high-G acceleration can pull attitude toward a false gravity direction. The changes below integrate SO(3) motion across capture-time gaps, make measurement corrections less influential under high-G or stale conditions,",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "v1_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6043,
+      "completion_tokens": 9484,
+      "cost_usd": 0.005346,
+      "meta_version": "meta_v1"
+    },
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6249,
+      "completion_tokens": 8784,
+      "cost_usd": 0.005017,
+      "meta_version": "meta_v1"
+    }
+  ]
+}

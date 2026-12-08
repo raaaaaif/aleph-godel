@@ -1,0 +1,52 @@
+{
+  "candidate_id": "l4v2_004",
+  "parent_id": "gen_000",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v2",
+  "mode": "clonal",
+  "target_focus": "mekf",
+  "hypothesis": "The MEKF should integrate skipped gyro intervals on SO(3) using capture-time deltas, while age- and acceleration-aware measurement weighting limits stale or high-G corrections and keeps bias adaptation conservative. The guard and recovery changes should separate heartbeat/timing evidence from sustained motor-residual evidence, then apply wall-distance restoring feedback and braking without changin",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "meta_v2_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6177,
+      "completion_tokens": 8736,
+      "cost_usd": 0.004986,
+      "meta_version": "meta_v2"
+    },
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6376,
+      "completion_tokens": 9606,
+      "cost_usd": 0.005441,
+      "meta_version": "meta_v2"
+    }
+  ]
+}

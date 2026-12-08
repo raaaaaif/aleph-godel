@@ -1,0 +1,45 @@
+{
+  "candidate_id": "l4v2_002",
+  "parent_id": "gen_000",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v2",
+  "mode": "clonal",
+  "target_focus": "mekf",
+  "hypothesis": "The MEKF should reduce attitude error by integrating every gyro sample over capture-time intervals, including skipped-preintegration samples, while scaling process noise with elapsed time and down-weighting accelerometer updates under high-G or stale conditions. The guard and recovery changes should distinguish heartbeat and timing faults from sustained motor evidence, and apply wall-aware lateral",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "meta_v2_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6177,
+      "completion_tokens": 8286,
+      "cost_usd": 0.004761,
+      "meta_version": "meta_v2"
+    }
+  ]
+}

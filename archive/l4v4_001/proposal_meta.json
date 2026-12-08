@@ -1,0 +1,59 @@
+{
+  "candidate_id": "l4v4_001",
+  "parent_id": "gen_000",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v4",
+  "mode": "reaction_norm",
+  "target_focus": "all_three_domains_simultaneous",
+  "hypothesis": "The kernel preserves the parent\u2019s timing, phase, WARP, and Shiryaev\u2013Roberts calibration mechanisms while adding independent heartbeat and sustained motor-asymmetry fault branches. The MEKF now propagates on every capture-timed frame with calibrated covariance, and engaged recovery uses live corridor feedback while disengaged recovery leaves nominal acceleration untouched.",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "meta_v4_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6690,
+      "completion_tokens": 8793,
+      "cost_usd": 0.005065,
+      "meta_version": "meta_v4"
+    },
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6884,
+      "completion_tokens": 8819,
+      "cost_usd": 0.005098,
+      "meta_version": "meta_v4"
+    },
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6882,
+      "completion_tokens": 8414,
+      "cost_usd": 0.004895,
+      "meta_version": "meta_v4"
+    }
+  ]
+}

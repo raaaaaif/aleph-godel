@@ -146,7 +146,8 @@ def _execute_tool(name: str, args: dict[str, Any]) -> list[dict[str, Any]]:
         receipt = _load_json_if_exists(REPO_ROOT / "archive" / cid / "receipt.json")
         if not receipt:
             return [{"type": "text", "text": f"No archived receipt for {cid}"}]
-        snap_dir = REPO_ROOT / "archive" / profile
+        resolved_profile = "meta_v4" if profile == "meta_v_star" and (REPO_ROOT / "archive/meta_v4").exists() else profile
+        snap_dir = REPO_ROOT / "archive" / resolved_profile
         if snap_dir.exists() and (snap_dir / "diagnose.py").exists():
             sys.path.insert(0, str(snap_dir))
             try:
@@ -205,6 +206,7 @@ def _execute_tool(name: str, args: dict[str, Any]) -> list[dict[str, Any]]:
     if name == "capture_elodin_3d_view":
         tab = str(args.get("tab", "ghost_fleet"))
         candidates = [
+            REPO_ROOT / f"docs/media/elodin_metal_{tab}.png",
             REPO_ROOT / f"media/elodin_metal_{tab}.png",
             REPO_ROOT / "docs/media/elodin_metal_ghost_fleet.png",
         ]
@@ -228,13 +230,17 @@ def create_app(session_token: str, event_log_path: Path) -> FastAPI:
         with event_log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"ts": time.time(), **record}) + "\n")
 
+    @app.get("/health")
+    async def health() -> JSONResponse:
+        return JSONResponse({"status": "ok", "server": "aleph-godel-mcp", "tools": len(TOOLS_SCHEMA)})
+
     @app.post(f"/mcp/{session_token}")
     async def mcp_endpoint(request: Request) -> Response:
+        t_start = time.monotonic()
         body = await request.json()
         method = body.get("method", "")
         req_id = body.get("id")
         params = body.get("params") or {}
-        _log({"direction": "in", "method": method, "id": req_id, "params": params})
 
         if method == "initialize":
             resp_body = {
@@ -246,23 +252,27 @@ def create_app(session_token: str, event_log_path: Path) -> FastAPI:
                     "serverInfo": {"name": "aleph-godel-mcp", "version": "1.0.0"},
                 },
             }
+            _log({"method": method, "id": req_id, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": "protocol 2025-03-26"})
         elif method == "notifications/initialized":
+            _log({"method": method, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": "client initialized"})
             return Response(status_code=202)
         elif method == "tools/list":
             resp_body = {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS_SCHEMA}}
+            _log({"method": method, "id": req_id, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": f"{len(TOOLS_SCHEMA)} tools advertised"})
         elif method == "tools/call":
             tname = str(params.get("name", ""))
             targs = dict(params.get("arguments") or {})
             content = _execute_tool(tname, targs)
             resp_body = {"jsonrpc": "2.0", "id": req_id, "result": {"content": content, "isError": False}}
+            _log({"method": method, "tool": tname, "args": targs, "id": req_id, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "blocks": len(content)})
         else:
             resp_body = {
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "error": {"code": -32601, "message": f"Method not found: {method}"},
             }
+            _log({"method": method, "id": req_id, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": "method not found"})
 
-        _log({"direction": "out", "method": method, "id": req_id})
         return JSONResponse(resp_body)
 
     return app
@@ -272,8 +282,9 @@ if __name__ == "__main__":
     import uvicorn
 
     sess = os.environ.get("ALEPH_GODEL_MCP_SESSION", time.strftime("%Y%m%d_%H%M%S"))
-    token = os.environ.get("ALEPH_GODEL_MCP_TOKEN", secrets.token_urlsafe(24))
-    port = int(os.environ.get("ALEPH_GODEL_MCP_PORT", "8425"))
-    log_p = REPO_ROOT / "mcp_captures" / sess / "mcp_events.jsonl"
-    print(f"[aleph-godel-mcp] http://127.0.0.1:{port}/mcp/{token} (log={log_p})", flush=True)
+    token = os.environ.get("ALEPH_MCP_TOKEN") or os.environ.get("ALEPH_GODEL_MCP_TOKEN") or secrets.token_urlsafe(24)
+    port = int(os.environ.get("ALEPH_MCP_PORT") or os.environ.get("ALEPH_GODEL_MCP_PORT") or "8425")
+    log_env = os.environ.get("ALEPH_MCP_LOG")
+    log_p = Path(log_env) if log_env else (REPO_ROOT / "mcp_captures" / sess / "mcp_events.jsonl")
+    print(f"[aleph-godel-mcp] listening on 127.0.0.1:{port} (log={log_p})", flush=True)
     uvicorn.run(create_app(token, log_p), host="127.0.0.1", port=port, log_level="warning")

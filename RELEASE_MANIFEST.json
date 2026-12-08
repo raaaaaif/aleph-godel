@@ -1,0 +1,75 @@
+{
+  "provenance": "aleph_godel_release_manifest",
+  "generated_epoch": 1796728396,
+  "files": {
+    "README.md": {
+      "bytes": 12776,
+      "sha256": "96d899daa68963e8ae2a75dc39a7e6cf7dcad9fef6e66e1ba49340fb4e2ce2dc"
+    },
+    "DESIGN.md": {
+      "bytes": 12538,
+      "sha256": "aebcf79972f56a52eb3385373e7b99595495776c540b8345c908324589efc4c3"
+    },
+    "crates/aleph-kernel/src/evolved.rs": {
+      "bytes": 20378,
+      "sha256": "a096e5753b9497a37c53868fa8c4e720f903df121a765ae5862e33d7cbc46eb5"
+    },
+    "crates/aleph-kernel/src/lib.rs": {
+      "bytes": 14681,
+      "sha256": "e61157eb8d9fc20e8497560b8e0ce83260b38b87dfc5814a886cfdf8c5a31954"
+    },
+    "meta_improver/diagnose.py": {
+      "bytes": 8789,
+      "sha256": "c0e36e659cf8ae396c3e0c5377dabab342574bb5b4e82f58e0f085425abe89eb"
+    },
+    "meta_improver/select_and_breed.py": {
+      "bytes": 3842,
+      "sha256": "749fb017e4c319bce072d1667f2825ff061ee1f83dec84ddd079a8d83f04c6ff"
+    },
+    "meta_improver/preflight_verifier.py": {
+      "bytes": 6540,
+      "sha256": "0503ba4990661f786ad63a346ee51c2568a2c5fd1f0b23f16b61dc1979e650ff"
+    },
+    "meta_improver/propose_patch.py": {
+      "bytes": 10919,
+      "sha256": "1b46b49f516d1f090de6080cd3efed78fe9b1ce67c7df052dc840058e80490e0"
+    },
+    "evidence/sgm_ledger.json": {
+      "bytes": 16205,
+      "sha256": "c4e34a39f635f78d52ecda7d2970d19e952dd94a674233fd1f4595fd7c5a2ca7"
+    },
+    "evidence/rsi_campaign_summary.json": {
+      "bytes": 27687,
+      "sha256": "0cd91ac57f45a3c1e17bec01f6544a6c6604c4fa992341d5790fc3a39a563927"
+    },
+    "evidence/sealed_final_eval.json": {
+      "bytes": 6796,
+      "sha256": "1d9c3a6e80534fb3467b87eb6b21a3a4c0f6fecd35984cf570bf5af259d26d71"
+    },
+    "evidence/repro_silicon_gate.json": {
+      "bytes": 1899,
+      "sha256": "080d37b044433b772fd9b5032d8fde8c5883c950da76d6033a936a5095432f43"
+    },
+    "evidence/foundry_live_session.json": {
+      "bytes": 1099,
+      "sha256": "33ece586ed69fa7f04bcd6a801b17c531dcfa8acfeac74030a1d037caf0d4a5f"
+    },
+    "evidence/mcp_live_audit.json": {
+      "bytes": 8028,
+      "sha256": "f015cbee9858e39e5ef2b6c7481bfd71a62de2b7f98ee2dd5e95d1a96119deb9"
+    },
+    "blackbox_dev/MANIFEST.json": {
+      "bytes": 4718,
+      "sha256": "d31197bb7b877582b493843ceb137d27079a45597a1cb70a76594b16d12dd3db"
+    },
+    "blackbox_sealed/MANIFEST.json": {
+      "bytes": 4219,
+      "sha256": "8b004e2ae8e10538a6b4c8ed65753c2b396c9fef389b89ff5f223b3cabd6aa57"
+    },
+    "uzh_fpv/MANIFEST.json": {
+      "bytes": 1714,
+      "sha256": "f72d0d0bea61d1ddf345cf008efe34965f4b7fdf2b3ee4c194b4dbdd772f5c44"
+    }
+  },
+  "manifest_sha256": "51a65b330d02e98059e432ef636b8ed8395d4b734472aa714efb66189b256a71"
+}

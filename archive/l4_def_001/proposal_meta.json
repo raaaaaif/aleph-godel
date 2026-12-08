@@ -1,0 +1,45 @@
+{
+  "candidate_id": "l4_def_001",
+  "parent_id": "l4v4_002",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v4",
+  "mode": "reaction_norm",
+  "target_focus": "all_three_domains_simultaneous",
+  "hypothesis": "The dominant risks are sustained motor asymmetry, skipped-frame attitude drift, and stale lateral feedforward during recovery; the kernel addresses these with persistence-based fault evidence, capture-time SO(3) propagation, and live corridor feedback. Existing timing, phase, WARP, Shiryaev\u2013Roberts, and B-threshold mechanisms remain intact, while heartbeat silence retains the specified 180 ms thre",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "meta_v4_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 7539,
+      "completion_tokens": 8614,
+      "cost_usd": 0.005061,
+      "meta_version": "meta_v4"
+    }
+  ]
+}

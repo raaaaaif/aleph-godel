@@ -1,0 +1,155 @@
+{
+  "provenance": "streamable_http_mcp_live_multimodal_recorded",
+  "protocol_version": "2025-03-26",
+  "model": "gpt-6-luna",
+  "prompt": "Can you audit the current aleph-godel champion using the connected MCP tools? Check the SGM lineage and sealed results, compare Meta v0 vs Meta v4 diagnostics on gen_000, run one live Betaflight 8 kHz adversary probe (stall1_ms=480, stall2_ms=0, gust_force_n=1.75, mass_scale=1.20, motor0_scale=0.72), and inspect the ghost_fleet Elodin 3D capture. Give me a direct technical summary of what held up and any remaining gaps.",
+  "elapsed_s": 31.69,
+  "input_tokens": 17260,
+  "output_tokens": 1188,
+  "tool_calls": [
+    {
+      "tool": "inspect_lineage",
+      "args": {},
+      "text_chars": 30259,
+      "returned_image": false
+    },
+    {
+      "tool": "audit_sgm_decision",
+      "args": {},
+      "text_chars": 16000,
+      "returned_image": false
+    },
+    {
+      "tool": "run_meta_diagnostics",
+      "args": {
+        "meta_profile": "meta_v0",
+        "candidate_id": "gen_000"
+      },
+      "text_chars": 866,
+      "returned_image": false
+    },
+    {
+      "tool": "run_meta_diagnostics",
+      "args": {
+        "meta_profile": "meta_v_star",
+        "candidate_id": "gen_000"
+      },
+      "text_chars": 2440,
+      "returned_image": false
+    },
+    {
+      "tool": "run_adversary_probe",
+      "args": {
+        "probe_id": "mcp_live_probe",
+        "stall1_ms": 480,
+        "stall2_ms": 0,
+        "gust_force_n": 1.75,
+        "mass_scale": 1.2,
+        "motor0_scale": 0.72
+      },
+      "text_chars": 615,
+      "returned_image": false
+    },
+    {
+      "tool": "capture_elodin_3d_view",
+      "args": {
+        "tab": "ghost_fleet"
+      },
+      "text_chars": 92,
+      "returned_image": true
+    }
+  ],
+  "server_events_count": 9,
+  "mcp_events": [
+    {
+      "ts": 1796727601.86717,
+      "method": "initialize",
+      "id": 1,
+      "elapsed_ms": 0.0,
+      "summary": "protocol 2025-03-26"
+    },
+    {
+      "ts": 1796727601.868171,
+      "method": "notifications/initialized",
+      "elapsed_ms": 0.0,
+      "summary": "client initialized"
+    },
+    {
+      "ts": 1796727601.86975,
+      "method": "tools/list",
+      "id": 2,
+      "elapsed_ms": 0.0,
+      "summary": "6 tools advertised"
+    },
+    {
+      "ts": 1796727603.9097118,
+      "method": "tools/call",
+      "tool": "inspect_lineage",
+      "args": {},
+      "id": 11,
+      "elapsed_ms": 1.8,
+      "blocks": 1
+    },
+    {
+      "ts": 1796727603.912367,
+      "method": "tools/call",
+      "tool": "audit_sgm_decision",
+      "args": {},
+      "id": 12,
+      "elapsed_ms": 0.7,
+      "blocks": 1
+    },
+    {
+      "ts": 1796727603.9164422,
+      "method": "tools/call",
+      "tool": "run_meta_diagnostics",
+      "args": {
+        "meta_profile": "meta_v0",
+        "candidate_id": "gen_000"
+      },
+      "id": 13,
+      "elapsed_ms": 2.5,
+      "blocks": 1
+    },
+    {
+      "ts": 1796727604.607732,
+      "method": "tools/call",
+      "tool": "run_meta_diagnostics",
+      "args": {
+        "meta_profile": "meta_v_star",
+        "candidate_id": "gen_000"
+      },
+      "id": 14,
+      "elapsed_ms": 690.1,
+      "blocks": 1
+    },
+    {
+      "ts": 1796727622.2153358,
+      "method": "tools/call",
+      "tool": "run_adversary_probe",
+      "args": {
+        "probe_id": "mcp_live_probe",
+        "stall1_ms": 480,
+        "stall2_ms": 0,
+        "gust_force_n": 1.75,
+        "mass_scale": 1.2,
+        "motor0_scale": 0.72
+      },
+      "id": 15,
+      "elapsed_ms": 17605.7,
+      "blocks": 1
+    },
+    {
+      "ts": 1796727622.221251,
+      "method": "tools/call",
+      "tool": "capture_elodin_3d_view",
+      "args": {
+        "tab": "ghost_fleet"
+      },
+      "id": 16,
+      "elapsed_ms": 4.1,
+      "blocks": 2
+    }
+  ],
+  "model_reply": "## Technical audit summary\n\n**The current sealed champion is `l4v4_002` (Meta v4), not the earlier Meta v0 champion `l3_004`.** Its reported composite is **0.84428** versus **0.54455** for `gen_000`; it passed the hard-safety gate and was SGM-certified against `gen_000`. However, the direct paired audit comparing Meta v4 with Meta v0 did **not** certify a win under the current CTHS threshold, so the relative advantage should be reported as promising, not statistically sealed against that comparator.\n\n### Lineage and sealed evidence\n- `l4v4_002`: BBL **0.857143**, MEKF **0.948674**, SITL **0.796008**, silicon efficiency **0.478638**, Pareto HV **0.478541**. Its 25-pair test against `gen_000` had mean paired gain **+0.40868**, e-value **433.756** against threshold **32.8987**: certified.\n- Against Meta v0, the 25-pair mean difference was **+0.160352**, but the e-value was only **9.665** against threshold **131.5947**. This comparison is **not certified**.\n- SGM ledger reports one confirmation, alpha spent **0.03039636**, remaining **0.01960364** (global FWER bound **0.05**). Later variants did not establish further improvements: `l4v4_003` had a near-zero mean gain and failed the minimum-effect criterion; `l4v4_004` was slightly negative.\n- Earlier Meta v0 lineage champion `l3_004` was certified over its parent with e-value **41.005** against **32.8987**, but its composite (**0.726332**) is below the Meta v4 champion\u2019s reported score. The lineage also records failed/rejected attempts (including Meta v1 static/schema, Meta v2 nominal false-positive rate, and Meta v3 insufficient SGM evidence); these are useful cautions, not champion results.\n\n### Meta diagnostics on `gen_000`\n- **Meta v0:** preflight passed. It identified zero-utility freeze/8 kHz overload and back-to-back/double-stall MEKF cases among the lowest-scoring cases.\n- **Meta v4:** its stricter preflight also passed with no rule hits. The diagnostic trace proposes heartbeat-loss and motor-asymmetry detection, capture-time MEKF preintegration/covariance handling, and engaged-only corridor feedback with nominal passthrough.\n- Important distinction: these are **diagnostic/preflight results**, not a fresh paired certification of Meta v4 versus Meta v0. The SGM ledger\u2019s direct comparator result remains uncertified.\n\n### Live Betaflight 8 kHz probe\nRequested case: **480 ms stall1, 0 ms stall2, 1.75 N gust, 1.20 mass scale, motor 0.72 scale**. The measured probe **passed** (`fifo_rescued`): utility **0.882696**, no wall breach, corridor margin **0.4836 m**, maximum lateral displacement **0.7664 m**, referee envelope passed, nominal behavior unperturbed. The dominant cause was `TIMING_STALE_DRIFT`; first alarm at **10.68 s**, max AoI **480 ms**, recovery **482 ticks**. `max_plant_score` was **0.0**, so this run demonstrates successful bounded recovery but does not demonstrate the plant-asymmetry branch activating.\n\n### Ghost Fleet capture\nThe image shows the arena and corridor-drift plot, with visible trajectory traces and audit stream; it is consistent with a live observatory view. It is a visualization, **not an independent quantitative verification** of the probe or sealed SGM result. The capture appears to show the ghost-fleet comparison/telemetry view, not a detailed proof of all flight metrics.\n\n### Remaining gaps\n1. **No sealed Meta v4-over-Meta v0 result:** the paired test missed its stricter threshold despite positive mean gain.\n2. **Probe coverage is narrow:** one requested fault configuration passed; it does not establish performance across compound faults or repeated trials.\n3. **Plant fault path remains unexercised in this probe:** measured plant score was zero.\n4. **Visual evidence is qualitative:** use the returned test receipts and paired statistical ledger for claims, not the screenshot.\n\n**Bottom line:** the repository\u2019s strongest sealed candidate is `l4v4_002`; its improvement over `gen_000` is strongly certified, and this live single-fault probe held within the reported bounds. The remaining material qualification is that superiority over Meta v0 is not yet SGM-certified, and this probe did not validate the plant-asymmetry path."
+}

@@ -1,0 +1,194 @@
+{
+  "stage_prefix": "l4v4",
+  "meta_version": "meta_v4",
+  "start_candidate_id": "gen_000",
+  "sgm_champion_id": "l4v4_002",
+  "sgm_champion_pareto": {
+    "silicon_eff": 0.478638,
+    "bbl_utility": 0.857143,
+    "mekf_utility": 0.948674,
+    "sitl_utility": 0.796008,
+    "composite_score": 0.84428,
+    "pareto_hypervolume": 0.478541
+  },
+  "greedy_champion_id": "l4v4_002",
+  "greedy_champion_pareto": {
+    "silicon_eff": 0.478638,
+    "bbl_utility": 0.857143,
+    "mekf_utility": 0.948674,
+    "sitl_utility": 0.796008,
+    "composite_score": 0.84428,
+    "pareto_hypervolume": 0.478541
+  },
+  "n_steps": 4,
+  "sgm_accepts": 1,
+  "greedy_accepts": 1,
+  "preflight_catches": 0,
+  "compile_or_silicon_fails": 4,
+  "preflight_rule_totals": {
+    "required_struct_and_methods": 0,
+    "balanced_braces": 0,
+    "ban_unsafe_and_unwrap": 0,
+    "ban_std_in_no_std": 0,
+    "ban_submodule_crate_attrs": 0,
+    "ban_hallucinated_fields": 0,
+    "require_nominal_passthrough_guard": 0,
+    "ban_dynamic_f32_clamp": 0,
+    "require_genome_tag": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "candidate_id": "l4v4_001",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "reaction_norm",
+      "hypothesis": "The kernel preserves the parent\u2019s timing, phase, WARP, and Shiryaev\u2013Roberts calibration mechanisms while adding independent heartbeat and sustained motor-asymmetry fault branches. The MEKF now propagates on every capture-timed frame with calibrated covariance, and engaged recovery uses live corridor feedback while disengaged recovery leaves nominal acceleration untouched.",
+      "hard_safety_passed": false,
+      "pareto": {
+        "silicon_eff": 0.0,
+        "bbl_utility": 0.0,
+        "mekf_utility": 0.0,
+        "sitl_utility": 0.0,
+        "composite_score": 0.0,
+        "pareto_hypervolume": 0.0
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 0.0,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.0,
+      "sgm_reason": "rejected_heritable_safety_invariant_failed",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6690,
+          "completion_tokens": 8793,
+          "cost_usd": 0.005065,
+          "meta_version": "meta_v4"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6884,
+          "completion_tokens": 8819,
+          "cost_usd": 0.005098,
+          "meta_version": "meta_v4"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6882,
+          "completion_tokens": 8414,
+          "cost_usd": 0.004895,
+          "meta_version": "meta_v4"
+        }
+      ],
+      "elapsed_s": 0.71
+    },
+    {
+      "step": 2,
+      "candidate_id": "l4v4_002",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "The kernel hypothesis is that sustained motor asymmetry and explicit heartbeat loss should add independent fault paths without changing the parent\u2019s timing, phase, WARP, or Shiryaev\u2013Roberts calibration behavior. The MEKF will propagate every captured frame with bounded capture-time steps and conservative gravity updates, while engaged recovery uses live lateral state and bounded wall-aware feedbac",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.478638,
+        "bbl_utility": 0.857143,
+        "mekf_utility": 0.948674,
+        "sitl_utility": 0.796008,
+        "composite_score": 0.84428,
+        "pareto_hypervolume": 0.478541
+      },
+      "sgm_certified": true,
+      "sgm_max_e": 433.756081,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.40868,
+      "sgm_reason": "sgm_certified_e=433.756>=32.90_mean_gain=+0.4087",
+      "greedy_would_accept": true,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6775,
+          "completion_tokens": 8906,
+          "cost_usd": 0.00513,
+          "meta_version": "meta_v4"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6971,
+          "completion_tokens": 9196,
+          "cost_usd": 0.005295,
+          "meta_version": "meta_v4"
+        }
+      ],
+      "elapsed_s": 118.88
+    },
+    {
+      "step": 3,
+      "candidate_id": "l4v4_003",
+      "parent_id": "l4v4_002",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "Sustained motor asymmetry and heartbeat silence are handled as orthogonal fault branches, preserving the parent\u2019s timing, phase, WARP, and Shiryaev\u2013Roberts mechanisms. The MEKF propagates every frame using capture-time intervals, while engaged recovery uses live lateral state and bounded commands.",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.478149,
+        "bbl_utility": 0.857143,
+        "mekf_utility": 0.948674,
+        "sitl_utility": 0.796174,
+        "composite_score": 0.844313,
+        "pareto_hypervolume": 0.478483
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 1.000115,
+      "sgm_threshold": 131.5947,
+      "sgm_mean_diff": 4e-05,
+      "sgm_reason": "sgm_rejected_effect_too_small_mean=+0.0000<0.0150",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 7626,
+          "completion_tokens": 8645,
+          "cost_usd": 0.005085,
+          "meta_version": "meta_v4"
+        }
+      ],
+      "elapsed_s": 117.97
+    },
+    {
+      "step": 4,
+      "candidate_id": "l4v4_004",
+      "parent_id": "l4v4_003",
+      "secondary_parent_id": "l4v4_002",
+      "mode": "hybridize",
+      "hypothesis": "The kernel preserves the parent\u2019s timing and phase scores, WARP warmup and gates, Shiryaev\u2013Roberts calibration, and B threshold, while adding the explicitly gated heartbeat and persistent motor-asymmetry branches. It propagates attitude and covariance on every MEKF frame with conservative gravity correction, and recovery uses live lateral state, bounded wall response, and an exact nominal-accelera",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.473267,
+        "bbl_utility": 0.857143,
+        "mekf_utility": 0.938641,
+        "sitl_utility": 0.796088,
+        "composite_score": 0.841029,
+        "pareto_hypervolume": 0.471808
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 1.0,
+      "sgm_threshold": 131.5947,
+      "sgm_mean_diff": -0.004797,
+      "sgm_reason": "sgm_rejected_effect_too_small_mean=-0.0048<0.0150",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 13648,
+          "completion_tokens": 7894,
+          "cost_usd": 0.005312,
+          "meta_version": "meta_v4"
+        }
+      ],
+      "elapsed_s": 153.47
+    }
+  ]
+}

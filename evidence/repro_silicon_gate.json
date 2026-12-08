@@ -1,0 +1,69 @@
+{
+  "provenance": "silicon_gate_verified",
+  "passed": true,
+  "failure_reason": "",
+  "checks": {
+    "zero_panic_symbols": true,
+    "flash_within_32kb": true,
+    "dtcm_within_8kb": true,
+    "hot_stack_within_1kb": true,
+    "unicorn_m7_bit_exact": true,
+    "z3_smt_all_proven": true,
+    "wcet_within_50us": true,
+    "aarch64_orin_compiles": true
+  },
+  "proptest_cases": 10000,
+  "struct_bytes": 624,
+  "host_arm64_hash_hex": "0x7356855c5207e223",
+  "cortex_m7": {
+    "target_triple": "thumbv7em-none-eabihf",
+    "flash_bytes": 17084,
+    "dtcm_bytes": 609,
+    "flash_pct_1mb": 1.6293,
+    "dtcm_pct_128kb": 0.4646,
+    "step_guard_stack_bytes": 256,
+    "step_mekf_stack_bytes": 240,
+    "fpu_vfp_instructions": 1338,
+    "reachable_panic_symbols": []
+  },
+  "unicorn_cortex_m7_exec": {
+    "m7_exec_hash_hex": "0x7356855c5207e223",
+    "m7_exec_hash_u64": 8310976793918562851,
+    "entry_addr_hex": "0x8000111",
+    "instructions_executed_2000_ticks": 9399739,
+    "avg_instructions_per_tick": 4699.87,
+    "host_arm64_hash_hex": "0x7356855c5207e223",
+    "bit_exact_m7_vs_arm64": true
+  },
+  "z3_smt_proofs": {
+    "recovery_tilt_bound_unsat": true,
+    "mekf_cov_spd_cholesky_unsat": true,
+    "sgm_betting_supermartingale_unsat": true,
+    "mekf_q_dt_monotone_unsat": true,
+    "z3_version": "5.5.0",
+    "all_proven": true
+  },
+  "uma_wcet": {
+    "provenance": "host_arm64_uma_measured",
+    "genome_tag": "l4v4_002",
+    "struct_bytes": 624,
+    "cache_lines_64b": 10,
+    "selftest_hash_hex": "0x7356855c5207e223",
+    "iterations": 20000,
+    "idle": {
+      "p50_us": 0.084,
+      "p99_us": 0.125,
+      "p999_us": 0.166,
+      "max_us": 0.458
+    },
+    "contended_4x64mib": {
+      "p50_us": 0.125,
+      "p99_us": 0.167,
+      "p999_us": 0.209,
+      "max_us": 21.375
+    },
+    "within_8khz_125us_budget": true,
+    "within_50us_tcb_gate": true
+  },
+  "elapsed_s": 3.832
+}

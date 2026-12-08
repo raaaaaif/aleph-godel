@@ -1,0 +1,27 @@
+{
+  "witness_id": "witness_r1_adv_s20291_03",
+  "discovered_against": "l4v4_002",
+  "spec": {
+    "id": "adv_s20291_03",
+    "duration_s": 15.5,
+    "fault_mode": "fifo_rescued",
+    "stall1_start_s": 10.42,
+    "stall1_ms": 523.0,
+    "stall2_start_s": -1.0,
+    "stall2_ms": 0.0,
+    "gust_start_s": 10.0,
+    "gust_duration_s": 2.3,
+    "gust_force_n": 2.14,
+    "mass_scale": 1.056,
+    "motor0_scale": 0.767,
+    "motor0_onset_s": 10.0,
+    "clock_skew_ppm": -8.9,
+    "cruise_vx": 2.07,
+    "record_trace": true
+  },
+  "champion_margin_m": -0.9874,
+  "champion_max_abs_y_m": 2.2374,
+  "champion_breached": true,
+  "champion_utility": 0.127506,
+  "witness_sha256": "57d48c594a5cf02c549c8c541d0d1033d4dda8ee83446db5aadf68220f6a6190"
+}

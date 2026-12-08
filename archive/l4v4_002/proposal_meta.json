@@ -1,0 +1,52 @@
+{
+  "candidate_id": "l4v4_002",
+  "parent_id": "gen_000",
+  "secondary_parent_id": null,
+  "meta_version": "meta_v4",
+  "mode": "clonal",
+  "target_focus": "mekf",
+  "hypothesis": "The kernel hypothesis is that sustained motor asymmetry and explicit heartbeat loss should add independent fault paths without changing the parent\u2019s timing, phase, WARP, or Shiryaev\u2013Roberts calibration behavior. The MEKF will propagate every captured frame with bounded capture-time steps and conservative gravity updates, while engaged recovery uses live lateral state and bounded wall-aware feedbac",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "meta_v4_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6775,
+      "completion_tokens": 8906,
+      "cost_usd": 0.00513,
+      "meta_version": "meta_v4"
+    },
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 6971,
+      "completion_tokens": 9196,
+      "cost_usd": 0.005295,
+      "meta_version": "meta_v4"
+    }
+  ]
+}
