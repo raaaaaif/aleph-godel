@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import ctypes
+import hashlib
+import shutil
 from pathlib import Path
 
 from tcb.config import REPO_ROOT
+
+_LOADED_LIBS: dict[str, ctypes.CDLL] = {}
 
 
 class FfiGuardOut(ctypes.Structure):
@@ -48,7 +52,15 @@ def _load_lib() -> ctypes.CDLL:
         dylib = REPO_ROOT / "target/release/libaleph_ffi.so"
     if not dylib.exists():
         raise FileNotFoundError(f"Missing compiled Rust FFI library at {dylib}")
-    lib = ctypes.CDLL(str(dylib))
+    digest = hashlib.sha256(dylib.read_bytes()).hexdigest()[:16]
+    if digest in _LOADED_LIBS:
+        return _LOADED_LIBS[digest]
+    cache_dir = REPO_ROOT / "target/release/.ffi_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    unique_path = cache_dir / f"libaleph_ffi_{digest}{dylib.suffix}"
+    if not unique_path.exists():
+        shutil.copy2(dylib, unique_path)
+    lib = ctypes.CDLL(str(unique_path))
     lib.aleph_kernel_new.argtypes = [ctypes.c_float, ctypes.c_float, ctypes.c_float]
     lib.aleph_kernel_new.restype = ctypes.c_void_p
     lib.aleph_kernel_free.argtypes = [ctypes.c_void_p]
@@ -95,6 +107,7 @@ def _load_lib() -> ctypes.CDLL:
 
     lib.aleph_kernel_selftest_hash.restype = ctypes.c_uint64
     lib.aleph_kernel_struct_bytes.restype = ctypes.c_uint32
+    _LOADED_LIBS[digest] = lib
     return lib
 
 

@@ -254,15 +254,20 @@ def run_silicon_gate(*, proptest_cases: int = 10_000, run_wcet: bool = True, run
     pt_env["PROPTEST_CASES"] = str(proptest_cases)
     _run(["cargo", "test", "--release", "-p", "aleph-kernel"], env=pt_env)
 
-    # Read native arm64 selftest hash from compiled cdylib
+    # Read native arm64 selftest hash from freshly compiled cdylib in a fresh subprocess
+    # (prevents macOS dyld in-process dlopen caching across evolutionary generations!)
     dylib_path = REPO_ROOT / "target/release/libaleph_ffi.dylib"
     if not dylib_path.exists():
         dylib_path = REPO_ROOT / "target/release/libaleph_ffi.so"
-    lib = ctypes.CDLL(str(dylib_path))
-    lib.aleph_kernel_selftest_hash.restype = ctypes.c_uint64
-    lib.aleph_kernel_struct_bytes.restype = ctypes.c_uint32
-    host_hash = int(lib.aleph_kernel_selftest_hash())
-    struct_bytes = int(lib.aleph_kernel_struct_bytes())
+    probe_code = (
+        f"import ctypes, json; lib = ctypes.CDLL({str(dylib_path)!r}); "
+        "lib.aleph_kernel_selftest_hash.restype = ctypes.c_uint64; "
+        "lib.aleph_kernel_struct_bytes.restype = ctypes.c_uint32; "
+        "print(json.dumps({'h': int(lib.aleph_kernel_selftest_hash()), 's': int(lib.aleph_kernel_struct_bytes())}))"
+    )
+    probe_out = json.loads(_run([sys.executable, "-c", probe_code], timeout=15).strip().splitlines()[-1])
+    host_hash = int(probe_out["h"])
+    struct_bytes = int(probe_out["s"])
 
     # 3. Bare-metal STM32H747 Cortex-M7 ELF build, link, zero-panic, Flash/DTCM/stack proof
     m7_env = env.copy()
@@ -370,10 +375,28 @@ def run_silicon_gate(*, proptest_cases: int = 10_000, run_wcet: bool = True, run
         "aarch64_orin_compiles": aarch64_ok,
     }
     passed = all(checks.values())
+    failed_checks = [k for k, ok in checks.items() if not ok]
+    failure_reason = ""
+    if not passed:
+        parts = [f"failed_checks={failed_checks}"]
+        if panic_syms:
+            parts.append(f"reachable_panic_symbols={panic_syms[:4]}")
+        if not checks["unicorn_m7_bit_exact"]:
+            parts.append(
+                f"m7_hash={unicorn_res.get('m7_exec_hash_hex')} != arm64_hash=0x{host_hash:016x}"
+            )
+        if not checks["flash_within_32kb"]:
+            parts.append(f"flash_bytes={flash_b}>{MAX_FLASH_BYTES}")
+        if not checks["dtcm_within_8kb"]:
+            parts.append(f"dtcm_bytes={dtcm_b}>{MAX_DTCM_BYTES}")
+        if not checks["hot_stack_within_1kb"]:
+            parts.append(f"hot_stack_bytes={hot_stack}>{MAX_HOT_STACK_BYTES}")
+        failure_reason = "; ".join(parts)
 
     return {
         "provenance": "silicon_gate_verified",
         "passed": passed,
+        "failure_reason": failure_reason,
         "checks": checks,
         "proptest_cases": proptest_cases,
         "struct_bytes": struct_bytes,
