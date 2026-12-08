@@ -141,24 +141,30 @@ UNSEEN_L5_SITL_SUITE: list[dict[str, Any]] = [
 ]
 
 
-def run_sitl_scenario(spec: dict[str, Any], out_json: Path, *, timeout: int = 90) -> dict[str, Any]:
+def run_sitl_scenario(spec: dict[str, Any], out_json: Path, *, timeout: int = 45) -> dict[str, Any]:
     """Execute one real Betaflight 2026.6.1 8 kHz lockstep scenario via `elodin run`."""
     import os
 
-    subprocess.run(["pkill", "-f", "betaflight_SITL"], capture_output=True, check=False)
-    time.sleep(0.1)
     env = os.environ.copy()
     env["PATH"] = f"{ELODIN_BIN.parent}:{ELODIN_PYTHON.parent}:{env.get('PATH', '')}"
     env["ELODIN_PYTHON"] = str(ELODIN_PYTHON)
     env["GODEL_SPEC_JSON"] = json.dumps(spec)
     env["GODEL_OUT_JSON"] = str(out_json)
     cmd = [str(ELODIN_BIN), "run", str(REPO_ROOT / "tcb/sitl_runner.py")]
-    res = subprocess.run(cmd, cwd=REPO_ROOT, env=env, text=True, capture_output=True, timeout=timeout)
-    if res.returncode != 0 or not out_json.exists():
-        raise RuntimeError(
-            f"SITL scenario {spec['id']} failed ({res.returncode}):\n{res.stderr[-1200:]}\n{res.stdout[-800:]}"
-        )
-    return json.loads(out_json.read_text(encoding="utf-8"))
+
+    last_err = ""
+    for attempt in range(2):
+        subprocess.run(["pkill", "-f", "betaflight_SITL"], capture_output=True, check=False)
+        time.sleep(0.25 if attempt == 0 else 0.75)
+        try:
+            res = subprocess.run(cmd, cwd=REPO_ROOT, env=env, text=True, capture_output=True, timeout=timeout)
+            if res.returncode == 0 and out_json.exists():
+                return json.loads(out_json.read_text(encoding="utf-8"))
+            last_err = f"rc={res.returncode}\n{res.stderr[-800:]}\n{res.stdout[-500:]}"
+        except subprocess.TimeoutExpired:
+            subprocess.run(["pkill", "-f", "betaflight_SITL"], capture_output=True, check=False)
+            last_err = f"timeout after {timeout}s on attempt {attempt + 1}"
+    raise RuntimeError(f"SITL scenario {spec['id']} failed after retry: {last_err}")
 
 
 def evaluate_sitl_suite(
