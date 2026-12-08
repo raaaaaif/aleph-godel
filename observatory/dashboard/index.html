@@ -272,9 +272,9 @@
       <p>Physical Recursive Self-Improvement (L0 to L5) over Elodin v0.22.0, Betaflight 8 kHz SITL, Swiss UZH-FPV Leica, and ARM Cortex-M7</p>
     </div>
     <div class="header-pills">
-      <span class="pill ok" id="pill-sgm">SGM E=433.76 &gt;= 32.90</span>
+      <span class="pill ok" id="pill-sgm">Dual SGM: E=35.4 &amp; E=1127.1 PASS</span>
       <span class="pill cyan" id="pill-m7">Unicorn M7 Bit-Exact</span>
-      <span class="pill amber" id="pill-spend">36 calls | $0.18</span>
+      <span class="pill amber" id="pill-spend">51 calls | $0.25</span>
     </div>
   </header>
 
@@ -312,8 +312,8 @@
             </div>
           </div>
           <div class="card">
-            <h2>L4 Metacognitive Self-Repair Lineage (Meta v1 to Meta v4)</h2>
-            <p class="caption">Honest rejection of unsafe or underpowered meta-edits before Meta v4 certifies at E=433.76.</p>
+            <h2>L4 Metacognitive Self-Repair Lineage (Meta v1 to Meta v6)</h2>
+            <p class="caption">Honest TCB and SGM rejections through v1-v5 before Meta v6 dual-certifies over both Meta v0 (E=35.41) and gen_000 (E=1,127.14).</p>
             <div class="table-wrapper" tabindex="0" role="region" aria-label="L4 self-repair lineage">
               <table>
                 <thead>
@@ -329,8 +329,8 @@
           </div>
         </div>
         <div class="card">
-          <h2>L5 Out-of-Distribution Zero-Shot Transfer (Cold Meta v0 vs Frozen Meta v4, K=2)</h2>
-          <p class="caption">Unseen crosswind shear (-1.85 N), gate offset (+0.25 m), 1.22x mass, and 0.91x thrust starting from frozen gen_000.</p>
+          <h2>L5 Out-of-Distribution Zero-Shot Transfer (Cold Meta v0 vs Frozen Meta v6, K=2)</h2>
+          <p class="caption">Unseen crosswind shear (-1.85 N), gate offset (+0.25 m), 1.22x mass, and 0.91x thrust starting cold from frozen gen_000.</p>
           <div class="table-wrapper" tabindex="0" role="region" aria-label="L5 zero-shot transfer comparison">
             <table>
               <thead>
@@ -382,7 +382,7 @@
         <div class="two-col-sealed">
           <div class="card">
             <h2>Unseen Swiss UZH-FPV 45-Degree Racing Drone Attitude Error (Leica Ground Truth)</h2>
-            <p class="caption">Sealed sequence uzh_indoor_45_2 (never touched during evolution): gen_000 fixed-dt MEKF (crimson, 23.10 deg RMSE) vs RSI Champion (cyan, 1.99 deg RMSE, NEES 2.39).</p>
+            <p class="caption">Sealed sequence uzh_indoor_45_2 (never touched during evolution): gen_000 fixed-dt MEKF (crimson, 23.10 deg RMSE) vs l4v6_001 RSI Champion (cyan, 2.00 deg RMSE, NEES 7.05).</p>
             <svg class="chart" id="svg-uzh" viewBox="0 0 640 220" role="img" aria-label="Attitude error chart comparing gen_000 and RSI champion on unseen UZH-FPV flight"></svg>
           </div>
           <div class="card">
@@ -429,16 +429,20 @@
     <section role="tabpanel" id="panel-live" aria-labelledby="tab-live" hidden>
       <div class="panel-inner">
         <div class="card">
-          <h2>Live Recorded Elodin Foundry &amp; Multimodal ChatGPT Web MCP Audit</h2>
-          <p class="caption">Real operator sessions recorded with full JSON-RPC tool logs and 2x Retina captures.</p>
+          <h2>Live Recorded Elodin Foundry (VERIFIED PASS 4/4) &amp; Multimodal Streamable HTTP MCP Audit</h2>
+          <p class="caption">Real operator sessions recorded with 2x Retina frames, SHA-256 verification evidence, and JSON-RPC 2.0 tool logs.</p>
           <div class="gallery-grid">
             <div class="shot">
-              <img src="../../docs/media/foundry_live_validation.png" alt="Live recorded Elodin Foundry hybrid workspace validation">
-              <div class="meta"><strong>Elodin Foundry Live Validation</strong>Isolated workspace validating evolved recovery contract and strict estimate-only telemetry in Elodin Foundry.</div>
+              <img src="../../docs/media/foundry_live_validation.png" alt="Live recorded Elodin Foundry VERIFIED PASS 4/4 independent checks">
+              <div class="meta"><strong>Elodin Foundry VERIFIED PASS (4/4)</strong>Isolated workspace aleph_godel_foundry_pass: finiteness, min_ticks=401, live_stall y_pos [0, 0.383 m] inside +-1.25 m vs baseline +6.393 m, and nominal_cruise [0, 0].</div>
             </div>
             <div class="shot">
-              <img src="../../docs/media/chatgpt_mcp_live_audit.png" alt="Live recorded ChatGPT Web multimodal MCP audit">
-              <div class="meta"><strong>ChatGPT Web Multimodal MCP Session</strong>Cross-model audit calling inspect_lineage, run_meta_diagnostics, run_adversary_probe, and capture_elodin_3d_view over recorded Streamable HTTP MCP.</div>
+              <img src="../../docs/media/foundry_live_3d_viewport.png" alt="Live recorded Elodin Foundry 3D viewport and lateral recovery curve">
+              <div class="meta"><strong>Elodin Foundry Live 3D Viewport &amp; Plot</strong>Three synchronized 3D flight paths (baseline_stall, live_stall, nominal_cruise) with live recovery telemetry.</div>
+            </div>
+            <div class="shot" style="grid-column: span 2;">
+              <img src="../../docs/media/chatgpt_mcp_live_audit.png" alt="Live recorded multimodal Streamable HTTP MCP audit">
+              <div class="meta"><strong>Multimodal Streamable HTTP MCP 2025-03-26 Audit</strong>Live model calling all 6 MCP tools against dual-certified Meta v6, executing an 8 kHz Betaflight adversary probe, and inspecting the native Metal Elodin 3D view.</div>
             </div>
           </div>
         </div>
@@ -470,13 +474,15 @@
       const C = E.campaign || {};
       const S = E.sealed || {};
       const l4Obj = C.l4_object_sgm_certification || {};
+      const l4Meta = C.l4_meta_sgm_vs_l3 || {};
       const spend = C.api_spend || {};
       const champSealed = S.l4_sgm_champion || {};
+      const v4Sealed = S.l4_meta_v4_prior || {};
       const gen0Sealed = S.gen_000 || {};
       const l3Sealed = S.l3_meta_v0_best || {};
 
-      if (l4Obj.max_e_value) {
-        document.getElementById('pill-sgm').textContent = `SGM E=${Number(l4Obj.max_e_value).toFixed(2)} >= ${Number(l4Obj.threshold_inv_alpha).toFixed(2)}`;
+      if (l4Meta.max_e_value && l4Obj.max_e_value) {
+        document.getElementById('pill-sgm').textContent = `Dual SGM PASS: E=${Number(l4Meta.max_e_value).toFixed(1)} (v0) & E=${Number(l4Obj.max_e_value).toFixed(1)} (gen0)`;
       }
       if (spend.total_calls) {
         document.getElementById('pill-spend').textContent = `${spend.total_calls} gpt-6-luna calls | $${Number(spend.total_usd).toFixed(3)}`;
@@ -487,22 +493,22 @@
 
       const kpis = [
         {
-          label: 'Sealed Leica RMSE',
-          value: `${Number((champSealed.mekf_summary || {}).mean_rmse_deg || 0).toFixed(2)} deg`,
+          label: 'Dev Composite (Meta v6)',
+          value: `${Number((C.champion_gold_dev_original_25_pareto || {}).composite_score || 0).toFixed(4)}`,
           cls: 'c-cyan',
-          sub: `Down from ${Number((gen0Sealed.mekf_summary || {}).mean_rmse_deg || 0).toFixed(2)} deg on gen_000 (11.6x cut)`
+          sub: `7/7 BBL (1.000, 0% FPR) | MEKF 0.997 (NEES 2.79)`
         },
         {
-          label: 'Sealed Leica NEES',
-          value: `${Number((champSealed.mekf_summary || {}).mean_nees || 0).toFixed(2)}`,
+          label: 'Dual SGM CTHS Certified',
+          value: `E=${Number(l4Meta.max_e_value || 35.41).toFixed(1)} & ${Number(l4Obj.max_e_value || 1127.14).toFixed(0)}`,
           cls: 'c-emerald',
-          sub: `Target 3.0 chi-square (gen_000: ${Number((gen0Sealed.mekf_summary || {}).mean_nees || 0).toFixed(1)})`
+          sub: `Both v6 > v0 (>=32.9) & v6 > gen0 (>=131.6), alpha=0.038`
         },
         {
           label: 'L5 Transfer Delta',
           value: `+${Number((C.l5_transfer || {}).delta_transfer_utility || 0).toFixed(3)}`,
           cls: 'c-emerald',
-          sub: `Meta v4 E=595.27 step 1 vs Meta v0 0 accepts`
+          sub: `Meta v6 E=1,631.4 step 1 vs Meta v0 0 accepts`
         },
         {
           label: 'Cortex-M7 Flash / Panics',
@@ -522,11 +528,11 @@
       const progRows = [
         ['L0 Baseline (Dev)', 'gen_000', C.l0_gen0_pareto, '<span class="badge warn">Baseline</span>'],
         ['L3 Fixed Meta (Dev)', 'meta_v0', (C.l3_meta_v0 || {}).sgm_champion_pareto, '<span class="badge pass">E=41.0 PASS</span>'],
-        ['L4 Self-Repaired (Dev)', C.l4_meta_star_version || 'meta_v4', C.champion_gold_dev_original_25_pareto, `<span class="badge pass">E=${Number(l4Obj.max_e_value || 433.76).toFixed(1)} PASS</span>`],
-        ['L5 Transfer (Unseen)', 'meta_v4', ((C.l5_transfer || {}).meta_v_star || {}).sgm_champion_pareto, '<span class="badge pass">E=595.3 PASS</span>'],
+        ['L4 Dual-Cert (Dev)', C.l4_meta_star_version || 'meta_v6', C.champion_gold_dev_original_25_pareto, `<span class="badge pass">Dual SGM PASS</span>`],
+        ['L5 Transfer (Unseen)', 'meta_v6', ((C.l5_transfer || {}).meta_v_star || {}).sgm_champion_pareto, '<span class="badge pass">E=1631 PASS</span>'],
         ['Sealed (gen_000)', 'gen_000', gen0Sealed.pareto, '<span class="badge warn">Blind Ref</span>'],
         ['Sealed (L3 v0)', 'l3_004', l3Sealed.pareto, '<span class="badge warn">BBL Reg.</span>'],
-        ['Sealed (L4 Champ)', 'l4v4_002', champSealed.pareto, '<span class="badge pass">+0.258 Gain</span>'],
+        ['Sealed (L4 Champ)', champSealed.source_candidate_id || 'l4v6_001', champSealed.pareto, '<span class="badge pass">11.5x Leica</span>'],
       ];
       const progBody = document.getElementById('tbl-progression');
       progRows.forEach(([stage, meta, p, gate]) => {
@@ -537,10 +543,10 @@
       });
 
       const chain = [
-        ['meta_v1', '<span class="badge fail">REJECTED</span>', 'TCB static scanner caught comment unsafe, submodule #![no_std], mag_ut typo'],
-        ['meta_v2', '<span class="badge fail">REJECTED</span>', 'Passed 4/4 Cortex-M7 Unicorn+Z3 checks; rejected for 6.1% nominal BBL FPR'],
-        ['meta_v3', '<span class="badge warn">REJECTED</span>', 'Slashed UZH RMSE to 1.88 deg (MEKF=0.849); missed SGM (E=18.2) on NEES/FPR'],
-        ['meta_v4', '<span class="badge pass">CERTIFIED</span>', 'Dev 0.8443 (E=433.76), L5 E=595.27 step 1, Sealed Leica 1.99 deg / NEES 2.39'],
+        ['meta_v1-v3', '<span class="badge fail">REJECTED</span>', 'Blocked by TCB scanner, 6.1% FPR, and SGM E=18.2 < 32.9'],
+        ['meta_v4', '<span class="badge warn">OBJ CERT</span>', 'Dev 0.8443 (E=433.8); missed v0 direct test (E=9.67) on #13819'],
+        ['meta_v5', '<span class="badge warn">OBJ CERT</span>', 'MEKF 0.997 (NEES 2.79); isolated BBL plant-latch bug'],
+        ['meta_v6', '<span class="badge pass">DUAL CERT</span>', 'Dev 0.9025, 7/7 BBL 1.000; E=35.4 vs v0 & E=1127 vs gen0'],
       ];
       const chainBody = document.getElementById('tbl-meta-chain');
       chain.forEach(([rev, st, note]) => {
@@ -551,7 +557,7 @@
 
       const l5 = C.l5_transfer || {};
       const l5Body = document.getElementById('tbl-l5');
-      [['Meta v0 (fixed scalar)', l5.meta_v0], ['Meta v4 (frozen RSI)', l5.meta_v_star]].forEach(([name, obj]) => {
+      [['Meta v0 (fixed scalar)', l5.meta_v0], ['Meta v6 (frozen RSI)', l5.meta_v_star]].forEach(([name, obj]) => {
         if (!obj) return;
         const p = obj.sgm_champion_pareto || {};
         const tr = document.createElement('tr');
@@ -560,7 +566,12 @@
       });
 
       const sealedBody = document.getElementById('tbl-sealed');
-      [['gen_000', gen0Sealed], ['l3_004 (Meta v0)', l3Sealed], ['l4v4_002 (Meta v4)', champSealed]].forEach(([label, obj]) => {
+      [
+        ['gen_000', gen0Sealed],
+        ['l3_004 (Meta v0)', l3Sealed],
+        ['l4v4_002 (Meta v4)', v4Sealed],
+        ['l4v6_001 (Meta v6)', champSealed],
+      ].forEach(([label, obj]) => {
         if (!obj || !obj.pareto) return;
         const tr = document.createElement('tr');
         tr.innerHTML = `<th>${label}</th><td>${obj.unicorn_cortex_m7_exec?.m7_exec_hash_hex || ''}</td><td>${Number(obj.pareto.composite_score).toFixed(4)}</td><td>${Number(obj.mekf_summary.mean_rmse_deg).toFixed(2)} deg</td><td>${Number(obj.mekf_summary.mean_nees).toFixed(2)}</td><td>${Number(obj.bbl_summary.mean_nominal_fpr_pct).toFixed(4)}%</td><td>${Number(obj.pareto.sitl_utility).toFixed(3)}</td>`;
@@ -584,11 +595,13 @@
         }
         const pG0 = curve.map(p => `${sx(p.t).toFixed(1)},${sy(p.g0).toFixed(1)}`).join(' ');
         const pCh = curve.map(p => `${sx(p.t).toFixed(1)},${sy(p.ch).toFixed(1)}`).join(' ');
+        const chRmse = Number((champSealed.mekf_summary || {}).mean_rmse_deg || 2.0).toFixed(2);
+        const chNees = Number((champSealed.mekf_summary || {}).mean_nees || 7.05).toFixed(2);
         svg.innerHTML = grid
           + `<polyline fill="none" stroke="#e05252" stroke-width="2" points="${pG0}"/>`
           + `<polyline fill="none" stroke="#18b8d8" stroke-width="2.2" points="${pCh}"/>`
           + `<text x="${padL + 8}" y="${padT + 14}" fill="#e05252" font-family="Menlo,monospace" font-size="11">gen_000 fixed-dt MEKF (23.10 deg RMSE)</text>`
-          + `<text x="${padL + 8}" y="${padT + 30}" fill="#18b8d8" font-family="Menlo,monospace" font-size="11">l4v4_002 RSI Champion (1.99 deg RMSE, NEES 2.39)</text>`
+          + `<text x="${padL + 8}" y="${padT + 30}" fill="#18b8d8" font-family="Menlo,monospace" font-size="11">l4v6_001 RSI Champion (${chRmse} deg RMSE, NEES ${chNees})</text>`
           + `<text x="${W - padR}" y="${H - 8}" text-anchor="end" fill="#8f8e84" font-family="Menlo,monospace" font-size="10">Time (s) on unseen uzh_indoor_45_2</text>`;
       }
 

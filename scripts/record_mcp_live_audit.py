@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import shutil
 import socket
@@ -35,7 +36,7 @@ from tcb.config import DEFAULT_SMALL_MODEL, load_openai_api_key
 
 HUMAN_MCP_PROMPT = (
     "Can you audit the current aleph-godel champion using the connected MCP tools? "
-    "Check the SGM lineage and sealed results, compare Meta v0 vs Meta v4 diagnostics on gen_000, "
+    "Check the SGM lineage and sealed results, compare Meta v0 vs Meta v6 diagnostics on gen_000, "
     "run one live Betaflight 8 kHz adversary probe (stall1_ms=480, stall2_ms=0, gust_force_n=1.75, "
     "mass_scale=1.20, motor0_scale=0.72), and inspect the ghost_fleet Elodin 3D capture. "
     "Give me a direct technical summary of what held up and any remaining gaps."
@@ -73,6 +74,44 @@ def _openai_responses(payload: dict[str, Any]) -> dict[str, Any]:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _md_to_html(md: str) -> str:
+    out: list[str] = []
+    in_list = False
+    for raw in md.splitlines():
+        line = raw.strip()
+        if not line:
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            continue
+        esc = line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        esc = re.sub(r"`([^`]+)`", r"<code>\1</code>", esc)
+        esc = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", esc)
+        if esc.startswith("### "):
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<h4>{esc[4:]}</h4>")
+        elif esc.startswith("## "):
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<h3>{esc[3:]}</h3>")
+        elif esc.startswith("- ") or esc.startswith("* "):
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append(f"<li>{esc[2:]}</li>")
+        else:
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<p>{esc}</p>")
+    if in_list:
+        out.append("</ul>")
+    return "\n".join(out)
+
+
 def _render_audit_visual(report: dict[str, Any], out_png: Path) -> None:
     skill_scripts = Path.home() / ".gemini/config/skills/product-demo-film/scripts"
     sys.path.insert(0, str(skill_scripts))
@@ -86,26 +125,33 @@ def _render_audit_visual(report: dict[str, Any], out_png: Path) -> None:
         detail = json.dumps(ev.get("args", {}))[:68] if ev.get("args") else str(ev.get("summary", ""))[:68]
         rows_html.append(f"<tr><th>{t_call}</th><td>{detail}</td><td style='color:#30c48d'>{lat}</td></tr>")
 
-    reply_text = (report.get("model_reply") or "")[:1550].replace("&", "&amp;").replace("<", "&lt;")
+    reply_html = _md_to_html(str(report.get("model_reply") or ""))
     img_uri = (REPO_ROOT / "docs/media/elodin_metal_ghost_fleet.png").resolve().as_uri()
     html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
-body {{ margin:0; background:#10100f; color:#ecebe4; font-family:"Helvetica Neue",sans-serif; padding:22px 26px; }}
-.hdr {{ display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #2c2c28; padding-bottom:12px; margin-bottom:16px; }}
+body {{ margin:0; background:#10100f; color:#ecebe4; font-family:"Helvetica Neue",sans-serif; padding:18px 24px; }}
+.hdr {{ display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #2c2c28; padding-bottom:10px; margin-bottom:14px; }}
 .hdr h1 {{ margin:0; font-size:17px; font-weight:600; }}
 .pill {{ font-family:Menlo,monospace; font-size:11px; padding:4px 9px; border:1px solid #245c47; color:#30c48d; background:#12211b; border-radius:3px; }}
-.grid {{ display:grid; grid-template-columns:1.05fr 1fr; gap:16px; }}
+.grid {{ display:grid; grid-template-columns:1.03fr 1fr; gap:16px; }}
 .card {{ background:#171715; border:1px solid #2c2c28; border-radius:4px; padding:14px 16px; }}
-.card h2 {{ margin:0 0 8px; font-size:12.5px; font-family:Menlo,monospace; color:#18b8d8; text-transform:uppercase; letter-spacing:0.05em; }}
-.prompt {{ font-size:12px; color:#d9d8cf; background:#121210; border:1px solid #292925; padding:9px 11px; border-radius:3px; margin-bottom:10px; }}
-table {{ width:100%; border-collapse:collapse; font-family:Menlo,monospace; font-size:11px; }}
-th, td {{ text-align:left; padding:5px 7px; border-bottom:1px solid #242420; }}
+.card h2 {{ margin:0 0 8px; font-size:12px; font-family:Menlo,monospace; color:#18b8d8; text-transform:uppercase; letter-spacing:0.05em; }}
+.prompt {{ font-size:11.5px; color:#d9d8cf; background:#121210; border:1px solid #292925; padding:8px 10px; border-radius:3px; margin-bottom:10px; line-height:1.4; }}
+table {{ width:100%; border-collapse:collapse; font-family:Menlo,monospace; font-size:10.5px; }}
+th, td {{ text-align:left; padding:4.5px 6px; border-bottom:1px solid #242420; }}
 th {{ color:#ecebe4; }} td {{ color:#9a998e; }}
-.reply {{ font-family:Menlo,monospace; font-size:11px; line-height:1.45; white-space:pre-wrap; color:#dcdbd2; background:#121210; border:1px solid #292925; padding:10px 12px; border-radius:3px; max-height:670px; overflow:hidden; }}
+.reply {{ font-size:11px; line-height:1.42; color:#dcdbd2; background:#121210; border:1px solid #292925; padding:10px 13px; border-radius:3px; max-height:700px; overflow:hidden; }}
+.reply h3 {{ margin:0 0 6px; font-size:13px; color:#18b8d8; }}
+.reply h4 {{ margin:8px 0 4px; font-size:11px; font-family:Menlo,monospace; color:#e2a23b; text-transform:uppercase; letter-spacing:0.04em; }}
+.reply p {{ margin:0 0 6px; }}
+.reply ul {{ margin:0 0 6px; padding-left:16px; }}
+.reply li {{ margin-bottom:4px; }}
+.reply code {{ font-family:Menlo,monospace; font-size:10.5px; color:#30c48d; background:#1a221e; padding:1px 4px; border-radius:2px; }}
+.reply strong {{ color:#f5f4ee; }}
 img {{ width:100%; border:1px solid #2c2c28; border-radius:3px; margin-top:10px; }}
 </style></head><body>
 <div class="hdr">
-  <h1>Live Recorded Multimodal Streamable HTTP MCP Session &middot; aleph-godel (MCP 2025-03-26)</h1>
+  <h1>Live Recorded Multimodal Streamable HTTP MCP Audit &middot; aleph-godel (MCP 2025-03-26)</h1>
   <span class="pill">RECORDED LIVE &middot; {len(events)} JSON-RPC CALLS &middot; {report.get('elapsed_s')} s</span>
 </div>
 <div class="grid">
@@ -117,8 +163,8 @@ img {{ width:100%; border:1px solid #2c2c28; border-radius:3px; margin-top:10px;
     <img src="{img_uri}" alt="Multimodal PNG streamed via capture_elodin_3d_view">
   </div>
   <div class="card">
-    <h2>Live Model Multimodal Audit ({report.get('model')})</h2>
-    <div class="reply">{reply_text}</div>
+    <h2>Live Model Multimodal Audit ({str(report.get('model')).upper()})</h2>
+    <div class="reply">{reply_html}</div>
   </div>
 </div>
 </body></html>"""

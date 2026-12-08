@@ -1,0 +1,47 @@
+{
+  "candidate_id": "l4v6_004",
+  "parent_id": "l4v6_002",
+  "secondary_parent_id": "l4v6_001",
+  "meta_version": "meta_v6",
+  "mode": "hybridize",
+  "target_focus": "sitl",
+  "hypothesis": "The kernel hypothesis is that preserving the parent\u2019s raw timing, phase, WARP, and Shiryaev\u2013Roberts signals while latching independent plant evidence will improve fault attribution without adding synthetic evidence to detection. Capture-time SO(3) propagation and live-state, tilt-bounded wall recovery should retain estimator calibration while addressing stale-frame and corridor-margin failures.",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0,
+      "ban_raw_mag_index": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag",
+      "ban_raw_mag_index"
+    ],
+    "version": "meta_v6_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 14139,
+      "completion_tokens": 8425,
+      "cost_usd": 0.005626,
+      "meta_version": "meta_v6"
+    }
+  ]
+}

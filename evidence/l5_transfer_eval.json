@@ -32,20 +32,21 @@
     "compile_or_silicon_fails": 1
   },
   "meta_v_star": {
-    "sgm_champion_id": "l5_meta_v_star_001",
+    "meta_version": "meta_v6",
+    "sgm_champion_id": "l5_meta_v6_001",
     "sgm_champion_pareto": {
-      "silicon_eff": 0.488159,
-      "bbl_utility": 0.857143,
-      "mekf_utility": 0.948673,
-      "sitl_utility": 0.77921,
-      "composite_score": 0.838876,
-      "pareto_hypervolume": 0.471459
+      "silicon_eff": 0.483276,
+      "bbl_utility": 1.0,
+      "mekf_utility": 0.99678,
+      "sitl_utility": 0.789781,
+      "composite_score": 0.899621,
+      "pareto_hypervolume": 0.583846
     },
-    "transfer_scenario_utility": 0.745162,
+    "transfer_scenario_utility": 0.749629,
     "sgm_accepts": 1,
     "preflight_catches": 0,
     "compile_or_silicon_fails": 0
   },
-  "delta_composite_v_star_minus_v0": 0.314886,
-  "delta_transfer_utility": 0.507537
+  "delta_composite_v_star_minus_v0": 0.375631,
+  "delta_transfer_utility": 0.512004
 }

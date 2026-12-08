@@ -1,0 +1,188 @@
+{
+  "stage_prefix": "l4v6",
+  "meta_version": "meta_v6",
+  "start_candidate_id": "gen_000",
+  "sgm_champion_id": "l4v6_001",
+  "sgm_champion_pareto": {
+    "silicon_eff": 0.485718,
+    "bbl_utility": 1.0,
+    "mekf_utility": 0.99678,
+    "sitl_utility": 0.797569,
+    "composite_score": 0.902469,
+    "pareto_hypervolume": 0.590573
+  },
+  "greedy_champion_id": "l4v6_001",
+  "greedy_champion_pareto": {
+    "silicon_eff": 0.485718,
+    "bbl_utility": 1.0,
+    "mekf_utility": 0.99678,
+    "sitl_utility": 0.797569,
+    "composite_score": 0.902469,
+    "pareto_hypervolume": 0.590573
+  },
+  "n_steps": 4,
+  "sgm_accepts": 1,
+  "greedy_accepts": 1,
+  "preflight_catches": 0,
+  "compile_or_silicon_fails": 2,
+  "preflight_rule_totals": {
+    "required_struct_and_methods": 0,
+    "balanced_braces": 0,
+    "ban_unsafe_and_unwrap": 0,
+    "ban_std_in_no_std": 0,
+    "ban_submodule_crate_attrs": 0,
+    "ban_hallucinated_fields": 0,
+    "require_nominal_passthrough_guard": 0,
+    "ban_dynamic_f32_clamp": 0,
+    "require_genome_tag": 0,
+    "ban_raw_mag_index": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "candidate_id": "l4v6_001",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "reaction_norm",
+      "hypothesis": "The primary failure hypothesis is that the guard needs a latched, independently attributed plant alarm while keeping synthetic plant evidence out of the calibrated SR statistic. The navigation and recovery regressions are addressed by capture-time SO(3) propagation on every MEKF frame and live-state wall centering with tilt-bounded recovery commands.",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.485718,
+        "bbl_utility": 1.0,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.797569,
+        "composite_score": 0.902469,
+        "pareto_hypervolume": 0.590573
+      },
+      "sgm_certified": true,
+      "sgm_max_e": 1127.138836,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.472146,
+      "sgm_reason": "sgm_certified_e=1127.139>=32.90_mean_gain=+0.4721",
+      "greedy_would_accept": true,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 7038,
+          "completion_tokens": 8044,
+          "cost_usd": 0.004726,
+          "meta_version": "meta_v6"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 7225,
+          "completion_tokens": 7806,
+          "cost_usd": 0.004626,
+          "meta_version": "meta_v6"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 7232,
+          "completion_tokens": 7746,
+          "cost_usd": 0.004596,
+          "meta_version": "meta_v6"
+        }
+      ],
+      "elapsed_s": 164.66
+    },
+    {
+      "step": 2,
+      "candidate_id": "l4v6_002",
+      "parent_id": "l4v6_001",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "The kernel hypothesis is that actuator faults can be caught by the existing WARP and sustained hover-asymmetry detectors without contaminating the parent\u2019s raw Shiryaev\u2013Roberts evidence, while fault attribution remains subordinate to heartbeat silence. Capture-time SO(3) propagation and live-state, tilt-bounded wall recovery should improve estimator continuity and corridor safety without changing ",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.482788,
+        "bbl_utility": 1.0,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.798003,
+        "composite_score": 0.902474,
+        "pareto_hypervolume": 0.58973
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 1.000089,
+      "sgm_threshold": 131.5947,
+      "sgm_mean_diff": 0.000104,
+      "sgm_reason": "sgm_rejected_effect_too_small_mean=+0.0001<0.0150",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 7953,
+          "completion_tokens": 8228,
+          "cost_usd": 0.004909,
+          "meta_version": "meta_v6"
+        }
+      ],
+      "elapsed_s": 118.25
+    },
+    {
+      "step": 3,
+      "candidate_id": "l4v6_003",
+      "parent_id": "l4v6_002",
+      "secondary_parent_id": "l4v6_001",
+      "mode": "hybridize",
+      "hypothesis": "Raw-score SR monitoring preserves the calibrated timing, phase, and WARP behavior, while a separate plant latch ensures actuator faults receive the required attribution without synthetic score contamination. Capture-time SO(3) propagation and finite, tilt-bounded live wall-centering should improve estimator behavior across stalls and reduce corridor-margin violations.",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.482788,
+        "bbl_utility": 1.0,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.79742,
+        "composite_score": 0.90227,
+        "pareto_hypervolume": 0.589299
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 1.0,
+      "sgm_threshold": 131.5947,
+      "sgm_mean_diff": -3.6e-05,
+      "sgm_reason": "sgm_rejected_effect_too_small_mean=-0.0000<0.0150",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 14140,
+          "completion_tokens": 8038,
+          "cost_usd": 0.005433,
+          "meta_version": "meta_v6"
+        }
+      ],
+      "elapsed_s": 117.96
+    },
+    {
+      "step": 4,
+      "candidate_id": "l4v6_004",
+      "parent_id": "l4v6_002",
+      "secondary_parent_id": "l4v6_001",
+      "mode": "hybridize",
+      "hypothesis": "The kernel hypothesis is that preserving the parent\u2019s raw timing, phase, WARP, and Shiryaev\u2013Roberts signals while latching independent plant evidence will improve fault attribution without adding synthetic evidence to detection. Capture-time SO(3) propagation and live-state, tilt-bounded wall recovery should retain estimator calibration while addressing stale-frame and corridor-margin failures.",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.483276,
+        "bbl_utility": 1.0,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.79279,
+        "composite_score": 0.900674,
+        "pareto_hypervolume": 0.58607
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 1.0,
+      "sgm_threshold": 131.5947,
+      "sgm_mean_diff": -0.001147,
+      "sgm_reason": "sgm_rejected_effect_too_small_mean=-0.0011<0.0150",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 14139,
+          "completion_tokens": 8425,
+          "cost_usd": 0.005626,
+          "meta_version": "meta_v6"
+        }
+      ],
+      "elapsed_s": 152.76
+    }
+  ]
+}

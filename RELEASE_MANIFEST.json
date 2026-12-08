@@ -1,62 +1,62 @@
 {
   "provenance": "aleph_godel_release_manifest",
-  "generated_epoch": 1796728396,
+  "generated_epoch": 1796745606,
   "files": {
     "README.md": {
-      "bytes": 12776,
-      "sha256": "96d899daa68963e8ae2a75dc39a7e6cf7dcad9fef6e66e1ba49340fb4e2ce2dc"
+      "bytes": 14149,
+      "sha256": "fc48071566bf717c1e2ab89725a0462a1b563d2166d38fc485a228d1ba5892a4"
     },
     "DESIGN.md": {
       "bytes": 12538,
       "sha256": "aebcf79972f56a52eb3385373e7b99595495776c540b8345c908324589efc4c3"
     },
     "crates/aleph-kernel/src/evolved.rs": {
-      "bytes": 20378,
-      "sha256": "a096e5753b9497a37c53868fa8c4e720f903df121a765ae5862e33d7cbc46eb5"
+      "bytes": 20872,
+      "sha256": "44edd4cd702e154a39b2d352e3655a6c5d48a8375c9fa9b832c496668ae3c43f"
     },
     "crates/aleph-kernel/src/lib.rs": {
       "bytes": 14681,
       "sha256": "e61157eb8d9fc20e8497560b8e0ce83260b38b87dfc5814a886cfdf8c5a31954"
     },
     "meta_improver/diagnose.py": {
-      "bytes": 8789,
-      "sha256": "c0e36e659cf8ae396c3e0c5377dabab342574bb5b4e82f58e0f085425abe89eb"
+      "bytes": 9615,
+      "sha256": "f6fe04c6e3d942d1a609a3bf5d1da2d1e58691b9570ba443932ba0a93ce43552"
     },
     "meta_improver/select_and_breed.py": {
-      "bytes": 3842,
-      "sha256": "749fb017e4c319bce072d1667f2825ff061ee1f83dec84ddd079a8d83f04c6ff"
+      "bytes": 3959,
+      "sha256": "80efcc912a807c4a5e5bb7b1e8d801be214243d7419d8558964297ef42880431"
     },
     "meta_improver/preflight_verifier.py": {
-      "bytes": 6540,
-      "sha256": "0503ba4990661f786ad63a346ee51c2568a2c5fd1f0b23f16b61dc1979e650ff"
+      "bytes": 5742,
+      "sha256": "ad0c6db147625ea8338322f363a81ce723ed6987e3c2aca20032f211a6adc46c"
     },
     "meta_improver/propose_patch.py": {
-      "bytes": 10919,
-      "sha256": "1b46b49f516d1f090de6080cd3efed78fe9b1ce67c7df052dc840058e80490e0"
+      "bytes": 11207,
+      "sha256": "aaeb3634dfa55d058c3ab11983241c8c576a40a6dc152cff3663c53a493871c8"
     },
     "evidence/sgm_ledger.json": {
-      "bytes": 16205,
-      "sha256": "c4e34a39f635f78d52ecda7d2970d19e952dd94a674233fd1f4595fd7c5a2ca7"
+      "bytes": 3916,
+      "sha256": "e7346d3defcbaaf0b1f1585195ef337df5ff04d0eea38a59f5c9821903226ab4"
     },
     "evidence/rsi_campaign_summary.json": {
-      "bytes": 27687,
-      "sha256": "0cd91ac57f45a3c1e17bec01f6544a6c6604c4fa992341d5790fc3a39a563927"
+      "bytes": 29838,
+      "sha256": "5fe0a15716fce1541f548280802e2dde3d6946817a115b1ea2b75f66e06e8e99"
     },
     "evidence/sealed_final_eval.json": {
-      "bytes": 6796,
-      "sha256": "1d9c3a6e80534fb3467b87eb6b21a3a4c0f6fecd35984cf570bf5af259d26d71"
+      "bytes": 10209,
+      "sha256": "cc52b808967333b9f561333ff7a28091d18ddf9cbaab68b887c7829f9045a642"
     },
     "evidence/repro_silicon_gate.json": {
-      "bytes": 1899,
-      "sha256": "080d37b044433b772fd9b5032d8fde8c5883c950da76d6033a936a5095432f43"
+      "bytes": 1895,
+      "sha256": "71f1777ed966059ffae576be0169550db6318e3d3248511360c1755b3b6f8a61"
     },
     "evidence/foundry_live_session.json": {
-      "bytes": 1099,
-      "sha256": "33ece586ed69fa7f04bcd6a801b17c531dcfa8acfeac74030a1d037caf0d4a5f"
+      "bytes": 1666,
+      "sha256": "d4eee775ca52faaced32e108e0b9d60fafb3a1667d7a6b7190c6652d60152050"
     },
     "evidence/mcp_live_audit.json": {
-      "bytes": 8028,
-      "sha256": "f015cbee9858e39e5ef2b6c7481bfd71a62de2b7f98ee2dd5e95d1a96119deb9"
+      "bytes": 7164,
+      "sha256": "2211154f326d34ad8103d0f78ea61d997c42203d12416dc99208179dac5ebcd2"
     },
     "blackbox_dev/MANIFEST.json": {
       "bytes": 4718,
@@ -71,5 +71,5 @@
       "sha256": "f72d0d0bea61d1ddf345cf008efe34965f4b7fdf2b3ee4c194b4dbdd772f5c44"
     }
   },
-  "manifest_sha256": "51a65b330d02e98059e432ef636b8ed8395d4b734472aa714efb66189b256a71"
+  "manifest_sha256": "9bcda666c7b7b8fc6927aaa708ce9fc2ab2adc7e4d2e8a38ba5043b28a76ef6e"
 }

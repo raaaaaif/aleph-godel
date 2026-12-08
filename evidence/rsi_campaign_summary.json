@@ -3,11 +3,11 @@
   "model": "gpt-6-luna",
   "finalizer_elapsed_s": 1633.72,
   "api_spend": {
-    "total_usd": 0.17851,
+    "total_usd": 0.254079,
     "max_usd": 6.0,
-    "total_prompt_tokens": 255018,
-    "total_completion_tokens": 306017,
-    "total_calls": 36
+    "total_prompt_tokens": 399087,
+    "total_completion_tokens": 428341,
+    "total_calls": 51
   },
   "l0_gen0_pareto": {
     "silicon_eff": 0.514893,
@@ -209,36 +209,52 @@
       "status": "object_sgm_certified_e433_76_over_gen0_and_dominates_meta_v0",
       "composite": 0.84428,
       "champion_id": "l4v4_002"
+    },
+    {
+      "version": "meta_v5",
+      "status": "object_certified_mekf_09968_caught_bbl_latch_bug",
+      "composite": 0.857003,
+      "champion_id": "l4v5_001",
+      "sgm_vs_meta_v0_e": 14.03,
+      "sgm_vs_gen0_e": 577.72
+    },
+    {
+      "version": "meta_v6",
+      "status": "dual_sgm_certified_over_both_meta_v0_and_gen0",
+      "composite": 0.902469,
+      "champion_id": "l4v6_001",
+      "sgm_vs_meta_v0_e": 35.4145,
+      "sgm_vs_gen0_e": 1127.1388
     }
   ],
-  "l4_meta_star_version": "meta_v4",
+  "l4_meta_star_version": "meta_v6",
   "l4_meta_star": {
-    "stage_prefix": "l4v4",
-    "meta_version": "meta_v4",
+    "stage_prefix": "l4v6",
+    "meta_version": "meta_v6",
     "start_candidate_id": "gen_000",
-    "sgm_champion_id": "l4v4_002",
+    "sgm_champion_id": "l4v6_001",
     "sgm_champion_pareto": {
-      "silicon_eff": 0.478638,
-      "bbl_utility": 0.857143,
-      "mekf_utility": 0.948674,
-      "sitl_utility": 0.796008,
-      "composite_score": 0.84428,
-      "pareto_hypervolume": 0.478541
+      "silicon_eff": 0.485718,
+      "bbl_utility": 1.0,
+      "mekf_utility": 0.99678,
+      "sitl_utility": 0.797569,
+      "composite_score": 0.902469,
+      "pareto_hypervolume": 0.590573
     },
-    "greedy_champion_id": "l4v4_002",
+    "greedy_champion_id": "l4v6_001",
     "greedy_champion_pareto": {
-      "silicon_eff": 0.478638,
-      "bbl_utility": 0.857143,
-      "mekf_utility": 0.948674,
-      "sitl_utility": 0.796008,
-      "composite_score": 0.84428,
-      "pareto_hypervolume": 0.478541
+      "silicon_eff": 0.485718,
+      "bbl_utility": 1.0,
+      "mekf_utility": 0.99678,
+      "sitl_utility": 0.797569,
+      "composite_score": 0.902469,
+      "pareto_hypervolume": 0.590573
     },
     "n_steps": 4,
     "sgm_accepts": 1,
     "greedy_accepts": 1,
     "preflight_catches": 0,
-    "compile_or_silicon_fails": 4,
+    "compile_or_silicon_fails": 2,
     "preflight_rule_totals": {
       "required_struct_and_methods": 0,
       "balanced_braces": 0,
@@ -248,310 +264,322 @@
       "ban_hallucinated_fields": 0,
       "require_nominal_passthrough_guard": 0,
       "ban_dynamic_f32_clamp": 0,
-      "require_genome_tag": 0
+      "require_genome_tag": 0,
+      "ban_raw_mag_index": 0
     },
     "steps": [
       {
         "step": 1,
-        "candidate_id": "l4v4_001",
+        "candidate_id": "l4v6_001",
         "parent_id": "gen_000",
         "secondary_parent_id": null,
         "mode": "reaction_norm",
-        "hypothesis": "The kernel preserves the parent\u2019s timing, phase, WARP, and Shiryaev\u2013Roberts calibration mechanisms while adding independent heartbeat and sustained motor-asymmetry fault branches. The MEKF now propagates on every capture-timed frame with calibrated covariance, and engaged recovery uses live corridor feedback while disengaged recovery leaves nominal acceleration untouched.",
-        "hard_safety_passed": false,
-        "pareto": {
-          "silicon_eff": 0.0,
-          "bbl_utility": 0.0,
-          "mekf_utility": 0.0,
-          "sitl_utility": 0.0,
-          "composite_score": 0.0,
-          "pareto_hypervolume": 0.0
-        },
-        "sgm_certified": false,
-        "sgm_max_e": 0.0,
-        "sgm_threshold": 32.8987,
-        "sgm_mean_diff": 0.0,
-        "sgm_reason": "rejected_heritable_safety_invariant_failed",
-        "greedy_would_accept": false,
-        "llm_calls": [
-          {
-            "model": "gpt-6-luna",
-            "prompt_tokens": 6690,
-            "completion_tokens": 8793,
-            "cost_usd": 0.005065,
-            "meta_version": "meta_v4"
-          },
-          {
-            "model": "gpt-6-luna",
-            "prompt_tokens": 6884,
-            "completion_tokens": 8819,
-            "cost_usd": 0.005098,
-            "meta_version": "meta_v4"
-          },
-          {
-            "model": "gpt-6-luna",
-            "prompt_tokens": 6882,
-            "completion_tokens": 8414,
-            "cost_usd": 0.004895,
-            "meta_version": "meta_v4"
-          }
-        ],
-        "elapsed_s": 0.71
-      },
-      {
-        "step": 2,
-        "candidate_id": "l4v4_002",
-        "parent_id": "gen_000",
-        "secondary_parent_id": null,
-        "mode": "clonal",
-        "hypothesis": "The kernel hypothesis is that sustained motor asymmetry and explicit heartbeat loss should add independent fault paths without changing the parent\u2019s timing, phase, WARP, or Shiryaev\u2013Roberts calibration behavior. The MEKF will propagate every captured frame with bounded capture-time steps and conservative gravity updates, while engaged recovery uses live lateral state and bounded wall-aware feedbac",
+        "hypothesis": "The primary failure hypothesis is that the guard needs a latched, independently attributed plant alarm while keeping synthetic plant evidence out of the calibrated SR statistic. The navigation and recovery regressions are addressed by capture-time SO(3) propagation on every MEKF frame and live-state wall centering with tilt-bounded recovery commands.",
         "hard_safety_passed": true,
         "pareto": {
-          "silicon_eff": 0.478638,
-          "bbl_utility": 0.857143,
-          "mekf_utility": 0.948674,
-          "sitl_utility": 0.796008,
-          "composite_score": 0.84428,
-          "pareto_hypervolume": 0.478541
+          "silicon_eff": 0.485718,
+          "bbl_utility": 1.0,
+          "mekf_utility": 0.99678,
+          "sitl_utility": 0.797569,
+          "composite_score": 0.902469,
+          "pareto_hypervolume": 0.590573
         },
         "sgm_certified": true,
-        "sgm_max_e": 433.756081,
+        "sgm_max_e": 1127.138836,
         "sgm_threshold": 32.8987,
-        "sgm_mean_diff": 0.40868,
-        "sgm_reason": "sgm_certified_e=433.756>=32.90_mean_gain=+0.4087",
+        "sgm_mean_diff": 0.472146,
+        "sgm_reason": "sgm_certified_e=1127.139>=32.90_mean_gain=+0.4721",
         "greedy_would_accept": true,
         "llm_calls": [
           {
             "model": "gpt-6-luna",
-            "prompt_tokens": 6775,
-            "completion_tokens": 8906,
-            "cost_usd": 0.00513,
-            "meta_version": "meta_v4"
+            "prompt_tokens": 7038,
+            "completion_tokens": 8044,
+            "cost_usd": 0.004726,
+            "meta_version": "meta_v6"
           },
           {
             "model": "gpt-6-luna",
-            "prompt_tokens": 6971,
-            "completion_tokens": 9196,
-            "cost_usd": 0.005295,
-            "meta_version": "meta_v4"
+            "prompt_tokens": 7225,
+            "completion_tokens": 7806,
+            "cost_usd": 0.004626,
+            "meta_version": "meta_v6"
+          },
+          {
+            "model": "gpt-6-luna",
+            "prompt_tokens": 7232,
+            "completion_tokens": 7746,
+            "cost_usd": 0.004596,
+            "meta_version": "meta_v6"
           }
         ],
-        "elapsed_s": 118.88
+        "elapsed_s": 164.66
       },
       {
-        "step": 3,
-        "candidate_id": "l4v4_003",
-        "parent_id": "l4v4_002",
+        "step": 2,
+        "candidate_id": "l4v6_002",
+        "parent_id": "l4v6_001",
         "secondary_parent_id": null,
         "mode": "clonal",
-        "hypothesis": "Sustained motor asymmetry and heartbeat silence are handled as orthogonal fault branches, preserving the parent\u2019s timing, phase, WARP, and Shiryaev\u2013Roberts mechanisms. The MEKF propagates every frame using capture-time intervals, while engaged recovery uses live lateral state and bounded commands.",
+        "hypothesis": "The kernel hypothesis is that actuator faults can be caught by the existing WARP and sustained hover-asymmetry detectors without contaminating the parent\u2019s raw Shiryaev\u2013Roberts evidence, while fault attribution remains subordinate to heartbeat silence. Capture-time SO(3) propagation and live-state, tilt-bounded wall recovery should improve estimator continuity and corridor safety without changing ",
         "hard_safety_passed": true,
         "pareto": {
-          "silicon_eff": 0.478149,
-          "bbl_utility": 0.857143,
-          "mekf_utility": 0.948674,
-          "sitl_utility": 0.796174,
-          "composite_score": 0.844313,
-          "pareto_hypervolume": 0.478483
+          "silicon_eff": 0.482788,
+          "bbl_utility": 1.0,
+          "mekf_utility": 0.99678,
+          "sitl_utility": 0.798003,
+          "composite_score": 0.902474,
+          "pareto_hypervolume": 0.58973
         },
         "sgm_certified": false,
-        "sgm_max_e": 1.000115,
+        "sgm_max_e": 1.000089,
         "sgm_threshold": 131.5947,
-        "sgm_mean_diff": 4e-05,
-        "sgm_reason": "sgm_rejected_effect_too_small_mean=+0.0000<0.0150",
+        "sgm_mean_diff": 0.000104,
+        "sgm_reason": "sgm_rejected_effect_too_small_mean=+0.0001<0.0150",
         "greedy_would_accept": false,
         "llm_calls": [
           {
             "model": "gpt-6-luna",
-            "prompt_tokens": 7626,
-            "completion_tokens": 8645,
-            "cost_usd": 0.005085,
-            "meta_version": "meta_v4"
+            "prompt_tokens": 7953,
+            "completion_tokens": 8228,
+            "cost_usd": 0.004909,
+            "meta_version": "meta_v6"
           }
         ],
-        "elapsed_s": 117.97
+        "elapsed_s": 118.25
       },
       {
-        "step": 4,
-        "candidate_id": "l4v4_004",
-        "parent_id": "l4v4_003",
-        "secondary_parent_id": "l4v4_002",
+        "step": 3,
+        "candidate_id": "l4v6_003",
+        "parent_id": "l4v6_002",
+        "secondary_parent_id": "l4v6_001",
         "mode": "hybridize",
-        "hypothesis": "The kernel preserves the parent\u2019s timing and phase scores, WARP warmup and gates, Shiryaev\u2013Roberts calibration, and B threshold, while adding the explicitly gated heartbeat and persistent motor-asymmetry branches. It propagates attitude and covariance on every MEKF frame with conservative gravity correction, and recovery uses live lateral state, bounded wall response, and an exact nominal-accelera",
+        "hypothesis": "Raw-score SR monitoring preserves the calibrated timing, phase, and WARP behavior, while a separate plant latch ensures actuator faults receive the required attribution without synthetic score contamination. Capture-time SO(3) propagation and finite, tilt-bounded live wall-centering should improve estimator behavior across stalls and reduce corridor-margin violations.",
         "hard_safety_passed": true,
         "pareto": {
-          "silicon_eff": 0.473267,
-          "bbl_utility": 0.857143,
-          "mekf_utility": 0.938641,
-          "sitl_utility": 0.796088,
-          "composite_score": 0.841029,
-          "pareto_hypervolume": 0.471808
+          "silicon_eff": 0.482788,
+          "bbl_utility": 1.0,
+          "mekf_utility": 0.99678,
+          "sitl_utility": 0.79742,
+          "composite_score": 0.90227,
+          "pareto_hypervolume": 0.589299
         },
         "sgm_certified": false,
         "sgm_max_e": 1.0,
         "sgm_threshold": 131.5947,
-        "sgm_mean_diff": -0.004797,
-        "sgm_reason": "sgm_rejected_effect_too_small_mean=-0.0048<0.0150",
+        "sgm_mean_diff": -3.6e-05,
+        "sgm_reason": "sgm_rejected_effect_too_small_mean=-0.0000<0.0150",
         "greedy_would_accept": false,
         "llm_calls": [
           {
             "model": "gpt-6-luna",
-            "prompt_tokens": 13648,
-            "completion_tokens": 7894,
-            "cost_usd": 0.005312,
-            "meta_version": "meta_v4"
+            "prompt_tokens": 14140,
+            "completion_tokens": 8038,
+            "cost_usd": 0.005433,
+            "meta_version": "meta_v6"
           }
         ],
-        "elapsed_s": 153.47
+        "elapsed_s": 117.96
+      },
+      {
+        "step": 4,
+        "candidate_id": "l4v6_004",
+        "parent_id": "l4v6_002",
+        "secondary_parent_id": "l4v6_001",
+        "mode": "hybridize",
+        "hypothesis": "The kernel hypothesis is that preserving the parent\u2019s raw timing, phase, WARP, and Shiryaev\u2013Roberts signals while latching independent plant evidence will improve fault attribution without adding synthetic evidence to detection. Capture-time SO(3) propagation and live-state, tilt-bounded wall recovery should retain estimator calibration while addressing stale-frame and corridor-margin failures.",
+        "hard_safety_passed": true,
+        "pareto": {
+          "silicon_eff": 0.483276,
+          "bbl_utility": 1.0,
+          "mekf_utility": 0.99678,
+          "sitl_utility": 0.79279,
+          "composite_score": 0.900674,
+          "pareto_hypervolume": 0.58607
+        },
+        "sgm_certified": false,
+        "sgm_max_e": 1.0,
+        "sgm_threshold": 131.5947,
+        "sgm_mean_diff": -0.001147,
+        "sgm_reason": "sgm_rejected_effect_too_small_mean=-0.0011<0.0150",
+        "greedy_would_accept": false,
+        "llm_calls": [
+          {
+            "model": "gpt-6-luna",
+            "prompt_tokens": 14139,
+            "completion_tokens": 8425,
+            "cost_usd": 0.005626,
+            "meta_version": "meta_v6"
+          }
+        ],
+        "elapsed_s": 152.76
       }
     ]
   },
   "l4_object_sgm_certification": {
     "n_pairs": 25,
-    "mean_diff": 0.40868,
+    "mean_diff": 0.472146,
     "min_diff": 0.0,
     "max_diff": 1.0,
-    "e_value": 433.756081,
-    "max_e_value": 433.756081,
+    "e_value": 1127.138836,
+    "max_e_value": 1127.138836,
+    "threshold_inv_alpha": 131.5947,
+    "alpha_level": 0.00759909,
+    "certified": true,
+    "early_stopped": false,
+    "confirmation_index": 2,
+    "reason": "sgm_certified_e=1127.139>=131.59_mean_gain=+0.4721",
+    "per_pair_diffs": [
+      0.995843,
+      0.086781,
+      0.0,
+      0.843401,
+      0.061973,
+      0.0,
+      0.996494,
+      0.008437,
+      0.0,
+      0.557409,
+      0.7,
+      1.0,
+      0.650675,
+      0.0,
+      0.0,
+      0.732402,
+      0.0,
+      0.0,
+      0.401419,
+      1.0,
+      0.648292,
+      0.889681,
+      0.64367,
+      0.885301,
+      0.701862
+    ],
+    "e_trajectory": [
+      1.238172,
+      1.307096,
+      1.307096,
+      2.049013,
+      2.138749,
+      2.138749,
+      3.652368,
+      3.675315,
+      3.675315,
+      5.201802,
+      7.99223,
+      14.298974,
+      21.875582,
+      21.875582,
+      21.875582,
+      35.188523,
+      35.188523,
+      35.188523,
+      47.148639,
+      87.497909,
+      136.889201,
+      244.109341,
+      384.042372,
+      689.247436,
+      1127.138836
+    ]
+  },
+  "l4_meta_sgm_vs_l3": {
+    "n_pairs": 25,
+    "mean_diff": 0.223818,
+    "min_diff": 0.0,
+    "max_diff": 0.7,
+    "e_value": 35.41447,
+    "max_e_value": 35.41447,
     "threshold_inv_alpha": 32.8987,
     "alpha_level": 0.03039636,
     "certified": true,
     "early_stopped": false,
     "confirmation_index": 1,
-    "reason": "sgm_certified_e=433.756>=32.90_mean_gain=+0.4087",
+    "reason": "sgm_certified_e=35.414>=32.90_mean_gain=+0.2238",
     "per_pair_diffs": [
-      0.947779,
-      0.08634,
+      0.356902,
+      0.085743,
       0.0,
-      0.795404,
-      0.052641,
+      0.348866,
+      0.060047,
       0.0,
-      0.948377,
-      0.008844,
+      0.35425,
+      0.010726,
       0.0,
-      0.50922,
+      0.346674,
       0.7,
-      0.0,
-      0.602592,
-      0.0,
-      0.0,
-      0.684309,
+      0.45,
+      0.369514,
       0.0,
       0.0,
-      0.353291,
-      1.0,
-      0.600203,
-      0.841723,
-      0.59526,
-      0.837343,
-      0.653672
+      0.350276,
+      0.0,
+      0.0,
+      0.350708,
+      0.0,
+      0.362999,
+      0.359807,
+      0.360198,
+      0.364053,
+      0.364687
     ],
     "e_trajectory": [
-      1.226677,
-      1.297307,
-      1.297307,
-      1.991172,
-      2.065056,
-      2.065056,
-      3.451467,
-      3.474104,
-      3.474104,
-      4.786878,
-      7.340782,
-      7.340782,
-      10.814893,
-      10.814893,
-      10.814893,
-      16.766513,
-      16.766513,
-      16.766513,
-      21.638975,
-      39.657576,
-      59.92329,
-      103.448594,
-      157.357906,
-      273.841463,
-      433.756081
-    ]
-  },
-  "l4_meta_sgm_vs_l3": {
-    "n_pairs": 25,
-    "mean_diff": 0.160352,
-    "min_diff": -0.55,
-    "max_diff": 0.7,
-    "e_value": 9.665441,
-    "max_e_value": 9.665441,
-    "threshold_inv_alpha": 131.5947,
-    "alpha_level": 0.00759909,
-    "certified": false,
-    "early_stopped": false,
-    "confirmation_index": 2,
-    "reason": "sgm_rejected_insufficient_evidence_e=9.665<131.59",
-    "per_pair_diffs": [
-      0.308838,
-      0.085302,
-      0.0,
-      0.300869,
-      0.050715,
-      0.0,
-      0.306133,
-      0.011133,
-      0.0,
-      0.298485,
-      0.7,
-      -0.55,
-      0.321431,
-      0.0,
-      0.0,
-      0.302183,
-      0.0,
-      0.0,
-      0.30258,
-      0.0,
-      0.31491,
-      0.311849,
-      0.311788,
-      0.316095,
-      0.316497
-    ],
-    "e_trajectory": [
-      1.073864,
-      1.133947,
-      1.133947,
-      1.359474,
-      1.406145,
-      1.406145,
-      1.698853,
-      1.712011,
-      1.712011,
-      2.067877,
-      3.097647,
-      1.838565,
-      2.24511,
-      2.24511,
-      2.24511,
-      2.722613,
-      2.722613,
-      2.722613,
-      3.314523,
-      3.314523,
-      4.079307,
-      5.029367,
-      6.221465,
-      7.741568,
-      9.665441
+      1.085359,
+      1.14649,
+      1.14649,
+      1.411283,
+      1.468904,
+      1.468904,
+      1.824587,
+      1.838309,
+      1.838309,
+      2.285574,
+      3.435259,
+      4.588,
+      5.883058,
+      5.883058,
+      5.883058,
+      7.487337,
+      7.487337,
+      7.487337,
+      9.566134,
+      9.566134,
+      12.357954,
+      15.985301,
+      20.745016,
+      27.06402,
+      35.41447
     ]
   },
   "harness_shift": {
     "l4_vs_gen0": {
-      "preservation_ok": true,
-      "preserved": 9,
+      "total_cases": 25,
+      "disagreement_cases": [
+        "bbl::bf_issue13819_f745_8k_overload",
+        "bbl::bf_issue15816_fc_freeze_02",
+        "mekf::uzh_fwd5_back_to_back",
+        "mekf::uzh_fwd5_dense_micro",
+        "mekf::uzh_fwd5_double_500ms",
+        "mekf::uzh_fwd5_high_g_sweep",
+        "mekf::uzh_fwd5_late_heavy",
+        "mekf::uzh_fwd5_quad_jitter",
+        "mekf::uzh_fwd5_stall_200ms_early",
+        "mekf::uzh_fwd5_stall_250ms",
+        "mekf::uzh_fwd5_stall_350ms_turn",
+        "mekf::uzh_fwd5_stall_450ms",
+        "mekf::uzh_fwd5_stall_520ms_peak",
+        "mekf::uzh_fwd5_triple_burst",
+        "sitl::bf_compound_stall_motor_sag",
+        "sitl::bf_motor0_loss45"
+      ],
+      "disagreement_fraction": 0.64,
+      "preserved_regressions": 9,
       "total_regressions": 9,
-      "disagreement_fraction": 0.6
+      "preservation_ok": true
     },
     "l4_vs_l3": {
-      "preservation_ok": true,
-      "disagreement_fraction": 0.6,
+      "total_cases": 25,
       "disagreement_cases": [
         "bbl::bf_issue13819_f745_8k_overload",
         "mekf::uzh_fwd5_back_to_back",
@@ -568,13 +596,17 @@
         "mekf::uzh_fwd5_triple_burst",
         "sitl::bf_compound_stall_motor_sag",
         "sitl::bf_motor0_loss45"
-      ]
+      ],
+      "disagreement_fraction": 0.6,
+      "preserved_regressions": 10,
+      "total_regressions": 10,
+      "preservation_ok": true
     }
   },
   "loop2_adversary": {
-    "round1_champion_probed": "l4v4_002",
+    "round1_champion_probed": "l4v6_001",
     "round1_breaches": 3,
-    "round1_worst_margin_m": -0.9874,
+    "round1_worst_margin_m": -1.0162,
     "frozen_witness": "witnesses/witness_r1_adv_s20291_03.json",
     "defense_sgm_overfitting_rejected": true
   },
@@ -587,12 +619,12 @@
     "pareto_hypervolume": 0.339135
   },
   "champion_gold_dev_original_25_pareto": {
-    "silicon_eff": 0.478638,
-    "bbl_utility": 0.857143,
-    "mekf_utility": 0.948674,
-    "sitl_utility": 0.796008,
-    "composite_score": 0.84428,
-    "pareto_hypervolume": 0.478541
+    "silicon_eff": 0.485718,
+    "bbl_utility": 1.0,
+    "mekf_utility": 0.99678,
+    "sitl_utility": 0.797569,
+    "composite_score": 0.902469,
+    "pareto_hypervolume": 0.590573
   },
   "l5_transfer": {
     "transfer_scenario": {
@@ -628,22 +660,23 @@
       "compile_or_silicon_fails": 1
     },
     "meta_v_star": {
-      "sgm_champion_id": "l5_meta_v_star_001",
+      "meta_version": "meta_v6",
+      "sgm_champion_id": "l5_meta_v6_001",
       "sgm_champion_pareto": {
-        "silicon_eff": 0.488159,
-        "bbl_utility": 0.857143,
-        "mekf_utility": 0.948673,
-        "sitl_utility": 0.77921,
-        "composite_score": 0.838876,
-        "pareto_hypervolume": 0.471459
+        "silicon_eff": 0.483276,
+        "bbl_utility": 1.0,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.789781,
+        "composite_score": 0.899621,
+        "pareto_hypervolume": 0.583846
       },
-      "transfer_scenario_utility": 0.745162,
+      "transfer_scenario_utility": 0.749629,
       "sgm_accepts": 1,
       "preflight_catches": 0,
       "compile_or_silicon_fails": 0
     },
-    "delta_composite_v_star_minus_v0": 0.314886,
-    "delta_transfer_utility": 0.507537
+    "delta_composite_v_star_minus_v0": 0.375631,
+    "delta_transfer_utility": 0.512004
   },
   "sealed_blind_eval": {
     "gen_000": {
@@ -791,24 +824,24 @@
       "z3_all_proven": true
     },
     "l4_sgm_champion": {
-      "source_candidate_id": "champion_gold",
+      "source_candidate_id": "l4v6_001",
       "hard_safety_passed": true,
       "pareto": {
-        "silicon_eff": 0.478638,
-        "bbl_utility": 0.833307,
-        "mekf_utility": 0.989906,
-        "sitl_utility": 0.568113,
-        "composite_score": 0.769735,
-        "pareto_hypervolume": 0.34647
+        "silicon_eff": 0.485718,
+        "bbl_utility": 0.832995,
+        "mekf_utility": 0.962008,
+        "sitl_utility": 0.562611,
+        "composite_score": 0.759701,
+        "pareto_hypervolume": 0.334916
       },
       "bbl_summary": {
-        "mean_nominal_fpr_pct": 0.0003,
+        "mean_nominal_fpr_pct": 0.0034,
         "faults_detected": 2,
         "faults_cause_matched": 2,
         "fault_count": 3,
         "per_flight_utilities": {
           "bf_2026_fpvpidlab_03": 1.0,
-          "bf_2026_fpvpidlab_04": 0.999844,
+          "bf_2026_fpvpidlab_04": 0.997973,
           "bf_issue15742_bmi423_freestyle": 1.0,
           "bf_martian2_sd_gap": 1.0,
           "bf_issue15816_fc_freeze_01": 0.0,
@@ -816,51 +849,84 @@
         }
       },
       "mekf_summary": {
-        "mean_rmse_deg": 1.989,
-        "mean_nees": 2.391,
+        "mean_rmse_deg": 2.002,
+        "mean_nees": 7.054,
         "elodin_db_tcp_verified": true,
         "per_case_utilities": {
-          "uzh_45_2_stall_250ms": 0.989234,
-          "uzh_45_2_stall_300ms": 0.990249,
-          "uzh_45_2_stall_450ms": 0.988908,
-          "uzh_45_2_stall_520ms": 0.991484,
-          "uzh_45_2_triple_burst": 0.990538,
-          "uzh_45_2_back_to_back": 0.989021
+          "uzh_45_2_stall_250ms": 0.962544,
+          "uzh_45_2_stall_300ms": 0.961704,
+          "uzh_45_2_stall_450ms": 0.96245,
+          "uzh_45_2_stall_520ms": 0.960867,
+          "uzh_45_2_triple_burst": 0.961283,
+          "uzh_45_2_back_to_back": 0.963199
         }
       },
       "sitl_summary": {
         "scenarios_passed": 2,
         "scenarios_run": 4,
-        "worst_corridor_margin_m": -0.6333,
+        "worst_corridor_margin_m": -0.6474,
         "zero_nominal_perturbation": true,
         "per_scenario_utilities": {
-          "l5_wind_shear_offset_gate": 0.133333,
-          "l5_heavy_battery_sag_550ms": 0.799565,
-          "l5_double_burst_motor_loss": 0.339553,
+          "l5_wind_shear_offset_gate": 0.1,
+          "l5_heavy_battery_sag_550ms": 0.801565,
+          "l5_double_burst_motor_loss": 0.34888,
           "l5_unseen_nominal_agile": 1.0
         }
       },
       "cortex_m7": {
         "target_triple": "thumbv7em-none-eabihf",
-        "flash_bytes": 17084,
-        "dtcm_bytes": 609,
-        "flash_pct_1mb": 1.6293,
-        "dtcm_pct_128kb": 0.4646,
+        "flash_bytes": 16852,
+        "dtcm_bytes": 601,
+        "flash_pct_1mb": 1.6071,
+        "dtcm_pct_128kb": 0.4585,
         "step_guard_stack_bytes": 256,
         "step_mekf_stack_bytes": 240,
-        "fpu_vfp_instructions": 1338,
+        "fpu_vfp_instructions": 1320,
         "reachable_panic_symbols": []
       },
       "unicorn_cortex_m7_exec": {
-        "m7_exec_hash_hex": "0x7356855c5207e223",
-        "m7_exec_hash_u64": 8310976793918562851,
+        "m7_exec_hash_hex": "0x356b22ea45b7fda8",
+        "m7_exec_hash_u64": 3849208696105598376,
         "entry_addr_hex": "0x8000111",
-        "instructions_executed_2000_ticks": 9399739,
-        "avg_instructions_per_tick": 4699.87,
-        "host_arm64_hash_hex": "0x7356855c5207e223",
+        "instructions_executed_2000_ticks": 8772345,
+        "avg_instructions_per_tick": 4386.17,
+        "host_arm64_hash_hex": "0x356b22ea45b7fda8",
         "bit_exact_m7_vs_arm64": true
       },
-      "z3_all_proven": true
+      "z3_all_proven": true,
+      "uma_wcet": {
+        "provenance": "host_arm64_uma_measured",
+        "genome_tag": "l4v6_001",
+        "struct_bytes": 608,
+        "cache_lines_64b": 10,
+        "selftest_hash_hex": "0x356b22ea45b7fda8",
+        "iterations": 20000,
+        "idle": {
+          "p50_us": 0.083,
+          "p99_us": 0.125,
+          "p999_us": 0.125,
+          "max_us": 26.75
+        },
+        "contended_4x64mib": {
+          "p50_us": 0.125,
+          "p99_us": 0.166,
+          "p999_us": 0.167,
+          "max_us": 2.625
+        },
+        "within_8khz_125us_budget": true,
+        "within_50us_tcb_gate": true
+      },
+      "silicon_checks": {
+        "zero_panic_symbols": true,
+        "flash_within_32kb": true,
+        "dtcm_within_8kb": true,
+        "hot_stack_within_1kb": true,
+        "unicorn_m7_bit_exact": true,
+        "z3_smt_all_proven": true,
+        "wcet_within_50us": true,
+        "aarch64_orin_compiles": true
+      }
     }
-  }
+  },
+  "meta_v6_finalize_elapsed_s": 678.16
 }

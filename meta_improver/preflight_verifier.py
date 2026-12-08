@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import re
-from typing import Any
 
-META_PREFLIGHT_VERSION = "meta_v4_m7_physics_pruned"
+META_PREFLIGHT_VERSION = "meta_v6_m7_physics_pruned"
 
 ACTIVE_RULES: list[str] = [
     "required_struct_and_methods",
@@ -17,6 +16,7 @@ ACTIVE_RULES: list[str] = [
     "require_nominal_passthrough_guard",
     "ban_dynamic_f32_clamp",
     "require_genome_tag",
+    "ban_raw_mag_index",
 ]
 
 
@@ -105,40 +105,11 @@ def _function_body(source: str, name: str) -> str | None:
         elif source[index] == "}":
             depth -= 1
             if depth == 0:
-                return source[opening + 1:index]
+                return source[opening + 1 : index]
     return None
 
 
-_NUMBER = re.compile(
-    r"[+-]?(?:(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d[\d_]*)?)"
-    r"(?:f(?:32|64)|[iu](?:8|16|32|64|128|size))?"
-)
-
-
-def _clamp_bounds_are_literals(source: str, opening: int) -> bool:
-    depth = 1
-    start = opening + 1
-    args: list[str] = []
-
-    for index in range(start, len(source)):
-        char = source[index]
-        if char == "(":
-            depth += 1
-        elif char == ")":
-            depth -= 1
-            if depth == 0:
-                args.append(source[start:index].strip())
-                break
-        elif char == "," and depth == 1:
-            args.append(source[start:index].strip())
-            start = index + 1
-    else:
-        return False
-
-    return len(args) == 2 and all(_NUMBER.fullmatch(arg) for arg in args)
-
-
-def run_preflight(rust_source: str) -> dict[str, Any]:
+def run_preflight(rust_source: str) -> dict:
     """Run fast structural and embedded-target safety checks."""
     errors: list[str] = []
     rule_hits: dict[str, int] = {rule: 0 for rule in ACTIVE_RULES}
@@ -159,10 +130,10 @@ def run_preflight(rust_source: str) -> dict[str, Any]:
         rule_hits["balanced_braces"] += 1
 
     forbidden = (
-        r"\bunsafe\b|\bunwrap\s*\(|\bexpect\s*\(|\bpanic!\s*\("
+        r"\bunsafe\b|\bunwrap\b|\bexpect\b|\bpanic!"
         r"|\btodo!\s*\(|\bunimplemented!\s*\("
     )
-    if re.search(forbidden, rust_source):
+    if re.search(forbidden, code):
         errors.append("forbidden token found in source")
         rule_hits["ban_unsafe_and_unwrap"] += 1
 
@@ -183,16 +154,17 @@ def run_preflight(rust_source: str) -> dict[str, Any]:
         errors.append("step_recovery must guard nominal passthrough with if !inp.engage")
         rule_hits["require_nominal_passthrough_guard"] += 1
 
-    for match in re.finditer(r"\.clamp\s*\(", code):
-        opening = code.find("(", match.start())
-        if not _clamp_bounds_are_literals(code, opening):
-            errors.append("dynamic .clamp bounds are forbidden; use crate::types::clamp_f32")
-            rule_hits["ban_dynamic_f32_clamp"] += 1
-            break
+    if re.search(r"\.clamp\s*\(", code):
+        errors.append("use crate::types::clamp_f32 instead of .clamp()")
+        rule_hits["ban_dynamic_f32_clamp"] += 1
 
     if "pub const GENOME_TAG" not in code:
         errors.append("missing required symbol: pub const GENOME_TAG")
         rule_hits["require_genome_tag"] += 1
+
+    if re.search(r"\bs\s*\.\s*mag_body\s*\[", code):
+        errors.append("mag_body is optional and must not be indexed directly")
+        rule_hits["ban_raw_mag_index"] += 1
 
     return {
         "passed": not errors,

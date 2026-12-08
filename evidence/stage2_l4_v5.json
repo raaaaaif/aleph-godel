@@ -1,0 +1,194 @@
+{
+  "stage_prefix": "l4v5",
+  "meta_version": "meta_v5",
+  "start_candidate_id": "gen_000",
+  "sgm_champion_id": "l4v5_001",
+  "sgm_champion_pareto": {
+    "silicon_eff": 0.474243,
+    "bbl_utility": 0.851779,
+    "mekf_utility": 0.99678,
+    "sitl_utility": 0.796352,
+    "composite_score": 0.857003,
+    "pareto_hypervolume": 0.498391
+  },
+  "greedy_champion_id": "l4v5_001",
+  "greedy_champion_pareto": {
+    "silicon_eff": 0.474243,
+    "bbl_utility": 0.851779,
+    "mekf_utility": 0.99678,
+    "sitl_utility": 0.796352,
+    "composite_score": 0.857003,
+    "pareto_hypervolume": 0.498391
+  },
+  "n_steps": 4,
+  "sgm_accepts": 1,
+  "greedy_accepts": 1,
+  "preflight_catches": 0,
+  "compile_or_silicon_fails": 3,
+  "preflight_rule_totals": {
+    "required_struct_and_methods": 0,
+    "balanced_braces": 0,
+    "ban_unsafe_and_unwrap": 0,
+    "ban_std_in_no_std": 0,
+    "ban_submodule_crate_attrs": 0,
+    "ban_hallucinated_fields": 0,
+    "require_nominal_passthrough_guard": 0,
+    "ban_dynamic_f32_clamp": 0,
+    "require_genome_tag": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "candidate_id": "l4v5_001",
+      "parent_id": "gen_000",
+      "secondary_parent_id": null,
+      "mode": "reaction_norm",
+      "hypothesis": "The BBL changes preserve the parent\u2019s timing, phase, WARP, and SR calibration paths while adding independent persistence-based actuator trips and exact heartbeat classification. The MEKF now propagates on capture-time intervals across skipped frames, and recovery uses live corridor state with finite, tilt-bounded acceleration while preserving exact disengaged passthrough.",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.474243,
+        "bbl_utility": 0.851779,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.796352,
+        "composite_score": 0.857003,
+        "pareto_hypervolume": 0.498391
+      },
+      "sgm_certified": true,
+      "sgm_max_e": 577.718388,
+      "sgm_threshold": 32.8987,
+      "sgm_mean_diff": 0.430352,
+      "sgm_reason": "sgm_certified_e=577.718>=32.90_mean_gain=+0.4304",
+      "greedy_would_accept": true,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6720,
+          "completion_tokens": 8417,
+          "cost_usd": 0.004881,
+          "meta_version": "meta_v5"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6914,
+          "completion_tokens": 8629,
+          "cost_usd": 0.005006,
+          "meta_version": "meta_v5"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 6906,
+          "completion_tokens": 8474,
+          "cost_usd": 0.004928,
+          "meta_version": "meta_v5"
+        }
+      ],
+      "elapsed_s": 117.82
+    },
+    {
+      "step": 2,
+      "candidate_id": "l4v5_002",
+      "parent_id": "l4v5_001",
+      "secondary_parent_id": null,
+      "mode": "clonal",
+      "hypothesis": "The SITL margin loss is most consistent with stale lateral recovery commands failing to center the vehicle against the live corridor state, while the archived MEKF error points to insufficient capture-time pre-integration and overconfident attitude covariance. This kernel preserves the parent\u2019s timing, phase, WARP, and Shiryaev\u2013Roberts mechanisms while adding the requested independent plant trips ",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.460571,
+        "bbl_utility": 0.851779,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.79867,
+        "composite_score": 0.857131,
+        "pareto_hypervolume": 0.495207
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 1.000493,
+      "sgm_threshold": 131.5947,
+      "sgm_mean_diff": 0.000556,
+      "sgm_reason": "sgm_rejected_effect_too_small_mean=+0.0006<0.0150",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 7803,
+          "completion_tokens": 8279,
+          "cost_usd": 0.00492,
+          "meta_version": "meta_v5"
+        }
+      ],
+      "elapsed_s": 118.38
+    },
+    {
+      "step": 3,
+      "candidate_id": "l4v5_003",
+      "parent_id": "l4v5_002",
+      "secondary_parent_id": "l4v5_001",
+      "mode": "hybridize",
+      "hypothesis": "The kernel combines the parents\u2019 calibrated timing, phase, WARP, and Shiryaev\u2013Roberts paths with independent persistent plant-fault trips, while keeping heartbeat silence tied strictly to the specified capture-time condition. The MEKF pre-integrates on SO(3) across live and skipped frames, and engaged recovery centers from live state with finite, tilt-bounded acceleration.",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.458618,
+        "bbl_utility": 0.851779,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.797977,
+        "composite_score": 0.856791,
+        "pareto_hypervolume": 0.494115
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 1.000334,
+      "sgm_threshold": 131.5947,
+      "sgm_mean_diff": 0.00039,
+      "sgm_reason": "sgm_rejected_effect_too_small_mean=+0.0004<0.0150",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 14306,
+          "completion_tokens": 7856,
+          "cost_usd": 0.005359,
+          "meta_version": "meta_v5"
+        }
+      ],
+      "elapsed_s": 118.64
+    },
+    {
+      "step": 4,
+      "candidate_id": "l4v5_004",
+      "parent_id": "l4v5_002",
+      "secondary_parent_id": "l4v5_001",
+      "mode": "hybridize",
+      "hypothesis": "The hybrid keeps the parent\u2019s timing, phase, WARP, and Shiryaev\u2013Roberts calibration paths intact while adding independent, persistence-based actuator trips to improve fault detection without changing nominal classification. Capture-time SO(3) propagation and uncertainty growth preserve attitude through skipped frames, while live wall-centering and bounded acceleration improve corridor recovery wit",
+      "hard_safety_passed": true,
+      "pareto": {
+        "silicon_eff": 0.455933,
+        "bbl_utility": 0.851779,
+        "mekf_utility": 0.99678,
+        "sitl_utility": 0.797086,
+        "composite_score": 0.856344,
+        "pareto_hypervolume": 0.492655
+      },
+      "sgm_certified": false,
+      "sgm_max_e": 1.00015,
+      "sgm_threshold": 131.5947,
+      "sgm_mean_diff": 0.000176,
+      "sgm_reason": "sgm_rejected_effect_too_small_mean=+0.0002<0.0150",
+      "greedy_would_accept": false,
+      "llm_calls": [
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 14306,
+          "completion_tokens": 8969,
+          "cost_usd": 0.005915,
+          "meta_version": "meta_v5"
+        },
+        {
+          "model": "gpt-6-luna",
+          "prompt_tokens": 14519,
+          "completion_tokens": 7932,
+          "cost_usd": 0.005418,
+          "meta_version": "meta_v5"
+        }
+      ],
+      "elapsed_s": 164.46
+    }
+  ]
+}

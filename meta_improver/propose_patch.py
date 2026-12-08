@@ -1,4 +1,4 @@
-"""Meta-Genome Module 4: Hypothesis-to-Rust-Kernel Patch Synthesizer."""
+"""Meta-Genome Module 6: Mendelian Physics Kernel Synthesizer."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import Any
 
 from tcb.config import DEFAULT_MAX_USD_BUDGET, DEFAULT_SMALL_MODEL, load_openai_api_key
 
-META_PROPOSE_VERSION = "meta_v4_mendelian_physics_synthesizer"
+META_PROPOSE_VERSION = "meta_v6_mendelian_physics_synthesizer"
 
 # Pricing table ($ per 1M tokens) matching Foundry's gpt-6-luna / OpenAI billing
 MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
@@ -159,58 +159,64 @@ def propose_evolved_kernel(
         "Ground-truth APIs from types.rs: "
         "`crate::baseline_gen0::{cross3, quat_integrate_body, quat_normalize, "
         "quat_propagate, quat_rotate_inv}`, `crate::types::clamp_f32`, "
-        "`libm::{expf, fabsf, sqrtf, tanf}`.\n"
+        "`libm::{expf, fabsf, sqrtf, tanf}`. Use exact types and fields from types.rs. "
         "`RootCause::{Nominal, NominalDynamic, TimingStaleDrift, ActuatorPlantFault, "
         "CompoundFault, HeartbeatSilence, InvalidInput}`.\n"
-        "`RecoveryInput` fields (`engage`, `root_cause`, `aoi_ms`, `sr_wealth`, "
-        "`plant_score`, `pos_err_xy`, `vel_xy`, `nominal_accel_xy`, "
-        "`corridor_half_width_m`, `gravity_mps2`, `max_tilt_rad`).\n"
-        "`MekfSample` fields (`capture_us`, `rx_us`, `gyro_rad_s`, `accel_mps2`, "
-        "`mag_body`, `is_skipped_preint`).\n"
         "Preserve exact public signatures: `GENOME_TAG`, `new(KernelConfig)`, "
         "`step_guard(&mut self, GuardSample) -> GuardVerdict`, "
         "`step_mekf(&mut self, MekfSample) -> MekfOutput`, and "
-        "`step_recovery(&self, RecoveryInput) -> RecoveryCmd`. Use exact types and fields.\n"
-        "Output constraints: (a) NEVER write `#![no_std]` or `#![forbid(...)]` inside "
-        "evolved.rs; it is a submodule, not crate root. (b) NEVER write the words "
-        "`unsafe`, `unwrap(`, `expect(`, or `panic!` ANYWHERE in the Rust file, including "
-        "comments. (c) ALWAYS use `crate::types::clamp_f32(x, lo, hi)` instead of "
-        "`.clamp()`. (d) Keep evolved.rs concise (<480 lines, minimal comments) so it "
-        "completes well inside max_tokens=12000 with reasoning_effort='medium'. Pass "
-        "`cargo clippy --workspace --all-targets -- -D warnings`; avoid ambiguous float "
-        "types and nested conditionals that trigger collapsible-if warnings.\n"
-        "Preserve the primary parent's exact timing_score, phase_score, WARP logic "
-        "(including `m_avg > 0.16` and `warp_active_n < 600`, without adding an "
-        "excitation gate), Shiryaev-Roberts calibration, and B threshold. Do not alter "
-        "these mechanisms or introduce nominal-flight false alarms. Add only orthogonal "
-        "fault branches. Classify heartbeat silence only when "
-        "`s.capture_time_us.is_none() && s.heartbeat_gap_ms >= 180.0`; dual-clock stalls "
-        "remain TimingStaleDrift. For motor-loss detection, track filtered motor values, "
-        "`peak_idx = argmax(motor_filt)`, and `m_min`. Require the same peak index "
-        "continuously for at least 450_000 us while "
-        "`m_avg > 0.10 && m_max > 1.42 * m_avg && (m_max - m_min) > 0.09 && excit < 1.2`; "
-        "then set `plant_score = 3.5` and alarm with ActuatorPlantFault. Reset persistence "
-        "when these conditions or the peak index change.\n"
-        "MEKF: propagate every frame, including skipped preintegration frames, on SO(3) "
-        "using actual capture-time dt, bounded to [1e-4, 0.05]. Initialize diagonal "
-        "attitude covariance to [0.00035, 0.00035, 0.00035]. On every live and skipped "
-        "frame propagate each diagonal with `p_diag[i] += (0.0045 * 0.0045) * dt`, "
-        "clamped to [1e-6, 0.5]. Use "
-        "`r_acc = 8.0 + 80.0*(anorm-9.81)^2 + 20.0*gyro_norm^2` for a small, "
-        "conservative gravity correction. Racing thrust accelerations must not pull "
-        "attitude toward level. Read `MekfSample.mag_body` exactly.\n"
-        "Recovery: when disengaged, return exact unmodified `inp.nominal_accel_xy`. "
-        "When engaged, discard stale FIFO `nominal_accel_xy[1]`; use live centering, "
-        "velocity damping, and wall boost with "
-        "`ay = -9.0 * y - 5.5 * vy - wall_boost`. Near walls brake forward motion with "
-        "`ax = -2.5 * vx.max(0.0)`. Respect corridor and tilt bounds and finite outputs.\n"
+        "`step_recovery(&self, RecoveryInput) -> RecoveryCmd`.\n"
+        "BBL: Keep the primary parent's timing_score, phase_score, WARP logic and "
+        "Shiryaev-Roberts calculation exactly intact, including WARP `m_avg > 0.16` "
+        "and `warp_active_n < 600`. Do not alter the parent's timing, phase, WARP, "
+        "SR, or threshold calibration. Add `plant_latched: bool` to `EvolvedKernel`, "
+        "initialized to false. Compute raw "
+        "`warp_plant_trip = self.warp_active_n >= 600 && plant_score >= 2.85`. "
+        "Preserve the hover motor-asymmetry detector: "
+        "`m_avg > 0.10 && m_max > 1.42 * m_avg && (m_max - m_min) > 0.09 && excit < 1.2`, "
+        "sustained on the same `peak_idx` for at least `450_000 us`; reset persistence "
+        "when conditions or peak index change. Compute "
+        "`combined = timing_score + phase_score + plant_score` before any synthetic "
+        "boost, so SR always receives only raw scores. When "
+        "`warp_plant_trip || asym_trip`, set `self.alarm_active = true` and "
+        "`self.plant_latched = true`; return `plant_score.max(3.5)` in GuardVerdict "
+        "only, never as input to SR. Clear `self.plant_latched = false` whenever "
+        "`self.alarm_active` clears on `clean_streak >= 20`. Preserve exactly "
+        "`heartbeat_silence = s.capture_time_us.is_none() && s.heartbeat_gap_ms >= 180.0`; "
+        "heartbeat silence sets `self.alarm_active = true`. For an alarmed verdict, "
+        "root-cause priority is: heartbeat silence -> `HeartbeatSilence`; then "
+        "`self.plant_latched` -> `CompoundFault` if "
+        "`timing_score >= 0.75 || aoi_ms >= 25.0 || phase_score >= 0.75`, otherwise "
+        "`ActuatorPlantFault`; then the parent's standard SR attribution.\n"
+        "MEKF: Propagate every live and skipped frame on SO(3) using capture-time "
+        "`dt = clamp_f32((capture_us - prev)*1e-6, 1e-4, 0.05)`. Initialize "
+        "`p_diag: [0.00012; 3]`; on every frame set "
+        "`p_diag[i] = clamp_f32(p_diag[i] + (0.0026 * 0.0026) * dt, 1e-6, 0.5)`. "
+        "On non-skipped frames use exactly "
+        "`r_acc = 8.0 + 80.0*(anorm-9.81)^2 + 20.0*gyro_norm^2`. Ignore the "
+        "magnetometer with exactly `let _ = s.mag_body;`; never index `s.mag_body[0]`.\n"
+        "Recovery: If `!inp.engage`, return exact passthrough of "
+        "`inp.nominal_accel_xy`. When engaged, discard stale "
+        "`nominal_accel_xy[1]` and use live centering. Set `wall_width` from the "
+        "corridor half-width; activate wall boost at `0.45*wall_width`, using "
+        "`wall_fraction = clamp_f32((fabsf(predicted_y) - 0.45*wall_width) / "
+        "(0.55*wall_width), 0.0, 1.0)` and "
+        "`wall_boost = wall_sign * 9.5 * wall_fraction`. Use exactly "
+        "`ay = -11.0*y - 6.5*vy - wall_boost` and "
+        "`ax = -3.0*vx.max(0.0)` near walls. Saturate to "
+        "`a_max = gravity * tanf(tilt)` and ensure finite, tilt-bounded output.\n"
+        "Rust safety and lint requirements: never use unsafe code, unwrap/expect calls, "
+        "or panic macros. Do not add `#![no_std]` or other crate-level attributes. "
+        "Always use `crate::types::clamp_f32(x, lo, hi)`; never use `.clamp(`. "
+        "Avoid dead fields and collapsible conditionals. Keep the module under 450 "
+        "lines and pass `cargo clippy --workspace --all-targets -- -D warnings`.\n"
         "Return a two-sentence engineering hypothesis followed by the COMPLETE updated "
         "evolved.rs inside a single ```rust ... ``` code fence."
     )
 
     mode = "hybridize" if secondary_rust_source is not None else breeding_plan.get("mode")
     user_parts = [
-        "Meta version tag: `meta_v4`.",
+        "Meta version tag: meta_v6",
         f"Target genome tag: `{candidate_tag}` "
         f"(set `pub const GENOME_TAG: &'static str = \"{candidate_tag}\";`).",
         f"Breeding mode: {mode} | Focus: {breeding_plan.get('target_focus')}",
@@ -241,5 +247,5 @@ def propose_evolved_kernel(
     )
     code = extract_rust_code(reply)
     hypothesis = reply.split("```")[0].strip()[:400]
-    meta["meta_version"] = "meta_v4"
+    meta["meta_version"] = "meta_v6"
     return code, hypothesis, meta

@@ -13,26 +13,26 @@
     "aarch64_orin_compiles": true
   },
   "proptest_cases": 10000,
-  "struct_bytes": 624,
-  "host_arm64_hash_hex": "0x7356855c5207e223",
+  "struct_bytes": 608,
+  "host_arm64_hash_hex": "0x356b22ea45b7fda8",
   "cortex_m7": {
     "target_triple": "thumbv7em-none-eabihf",
-    "flash_bytes": 17084,
-    "dtcm_bytes": 609,
-    "flash_pct_1mb": 1.6293,
-    "dtcm_pct_128kb": 0.4646,
+    "flash_bytes": 16852,
+    "dtcm_bytes": 601,
+    "flash_pct_1mb": 1.6071,
+    "dtcm_pct_128kb": 0.4585,
     "step_guard_stack_bytes": 256,
     "step_mekf_stack_bytes": 240,
-    "fpu_vfp_instructions": 1338,
+    "fpu_vfp_instructions": 1320,
     "reachable_panic_symbols": []
   },
   "unicorn_cortex_m7_exec": {
-    "m7_exec_hash_hex": "0x7356855c5207e223",
-    "m7_exec_hash_u64": 8310976793918562851,
+    "m7_exec_hash_hex": "0x356b22ea45b7fda8",
+    "m7_exec_hash_u64": 3849208696105598376,
     "entry_addr_hex": "0x8000111",
-    "instructions_executed_2000_ticks": 9399739,
-    "avg_instructions_per_tick": 4699.87,
-    "host_arm64_hash_hex": "0x7356855c5207e223",
+    "instructions_executed_2000_ticks": 8772345,
+    "avg_instructions_per_tick": 4386.17,
+    "host_arm64_hash_hex": "0x356b22ea45b7fda8",
     "bit_exact_m7_vs_arm64": true
   },
   "z3_smt_proofs": {
@@ -45,25 +45,25 @@
   },
   "uma_wcet": {
     "provenance": "host_arm64_uma_measured",
-    "genome_tag": "l4v4_002",
-    "struct_bytes": 624,
+    "genome_tag": "l4v6_001",
+    "struct_bytes": 608,
     "cache_lines_64b": 10,
-    "selftest_hash_hex": "0x7356855c5207e223",
+    "selftest_hash_hex": "0x356b22ea45b7fda8",
     "iterations": 20000,
     "idle": {
-      "p50_us": 0.084,
+      "p50_us": 0.083,
       "p99_us": 0.125,
-      "p999_us": 0.166,
-      "max_us": 0.458
+      "p999_us": 0.125,
+      "max_us": 0.5
     },
     "contended_4x64mib": {
       "p50_us": 0.125,
-      "p99_us": 0.167,
-      "p999_us": 0.209,
-      "max_us": 21.375
+      "p99_us": 0.166,
+      "p999_us": 0.167,
+      "max_us": 2.0
     },
     "within_8khz_125us_budget": true,
     "within_50us_tcb_gate": true
   },
-  "elapsed_s": 3.832
+  "elapsed_s": 10.486
 }

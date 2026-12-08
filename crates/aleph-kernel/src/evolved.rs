@@ -1,10 +1,14 @@
+//! MUTABLE OBJECT GENOME (`aleph-godel` Loop 1 RSI Target).
+//!
+//! Initialized identically to frozen `gen_000` (`baseline_gen0.rs`).
+
 use crate::baseline_gen0::{
     cross3, quat_integrate_body, quat_normalize, quat_propagate, quat_rotate_inv,
 };
 use crate::clock::ClockSkewFilter;
 use crate::types::{
-    GuardSample, GuardVerdict, KernelConfig, MekfOutput, MekfSample, RecoveryCmd, RecoveryInput,
-    RootCause,
+    clamp_f32, GuardSample, GuardVerdict, KernelConfig, MekfOutput, MekfSample, RecoveryCmd,
+    RecoveryInput, RootCause,
 };
 use libm::{expf, fabsf, sqrtf, tanf};
 
@@ -27,8 +31,8 @@ pub struct EvolvedKernel {
     has_prev_phase: bool,
     outer_rev_ema: f32,
     motor_filt: [f32; 4],
-    motor_peak_idx: Option<usize>,
-    motor_peak_since_us: Option<u64>,
+    asym_peak_idx: Option<usize>,
+    asym_since_us: Option<u64>,
     warp_prev_gyro: [f32; 3],
     warp_has_prev: bool,
     warp_active_n: u32,
@@ -44,25 +48,17 @@ pub struct EvolvedKernel {
     sr_wealth: f32,
     clean_streak: u16,
     alarm_active: bool,
+    plant_latched: bool,
     q_hat: [f32; 4],
     b_hat: [f32; 3],
     p_diag: [f32; 3],
-    b_diag: [f32; 3],
     mekf_skew: ClockSkewFilter,
-    mekf_preint_count: u32,
     mekf_prev_capture_us: Option<u64>,
-}
-
-fn finite_or(value: f32, fallback: f32) -> f32 {
-    if value.is_finite() {
-        value
-    } else {
-        fallback
-    }
+    mekf_preint_count: u32,
 }
 
 impl EvolvedKernel {
-    pub const GENOME_TAG: &'static str = "l4v4_002";
+    pub const GENOME_TAG: &'static str = "l4v6_001";
 
     pub fn new(cfg: KernelConfig) -> Self {
         let hz = if cfg.sample_hz > 10.0 {
@@ -86,8 +82,8 @@ impl EvolvedKernel {
             has_prev_phase: false,
             outer_rev_ema: 0.0,
             motor_filt: [0.0; 4],
-            motor_peak_idx: None,
-            motor_peak_since_us: None,
+            asym_peak_idx: None,
+            asym_since_us: None,
             warp_prev_gyro: [0.0; 3],
             warp_has_prev: false,
             warp_active_n: 0,
@@ -103,13 +99,13 @@ impl EvolvedKernel {
             sr_wealth: 0.0,
             clean_streak: 0,
             alarm_active: false,
+            plant_latched: false,
             q_hat: [0.0, 0.0, 0.0, 1.0],
             b_hat: [0.0; 3],
-            p_diag: [0.00035; 3],
-            b_diag: [0.002; 3],
+            p_diag: [0.00012; 3],
             mekf_skew: ClockSkewFilter::new(200),
-            mekf_preint_count: 0,
             mekf_prev_capture_us: None,
+            mekf_preint_count: 0,
         }
     }
 
@@ -149,8 +145,7 @@ impl EvolvedKernel {
         let dt_ratio = dt_us / self.nominal_dt_us;
         let overrun = if dt_ratio > 1.35 { 1u8 } else { 0u8 };
         let idx = self.wh_idx & (WH_K - 1);
-        self.wh_sum = self
-            .wh_sum
+        self.wh_sum = self.wh_sum
             .saturating_sub(self.wh_ring[idx])
             .saturating_add(overrun);
         self.wh_ring[idx] = overrun;
@@ -166,16 +161,14 @@ impl EvolvedKernel {
         };
         let excess_aoi = (aoi_ms - self.cfg.nominal_aoi_ms).max(0.0);
         let emc_p = match s.emc_mhz {
-            Some(e) if e.is_finite() && e > 0.0 => {
-                crate::types::clamp_f32((1600.0 - e) / 1600.0, 0.0, 1.0)
-            }
+            Some(e) if e.is_finite() && e > 0.0 => clamp_f32((1600.0 - e) / 1600.0, 0.0, 1.0),
             _ => 0.0,
         };
         let timing_score =
             (dt_ratio - 1.0).max(0.0) + (self.wh_sum as f32) / 6.0 + excess_aoi / 25.0
                 + 0.5 * emc_p;
 
-        let dt_s = crate::types::clamp_f32(dt_us * 1e-6, 1e-4, 0.05);
+        let dt_s = clamp_f32(dt_us * 1e-6, 1e-4, 0.05);
         let mut excit = 0.0_f32;
         for i in 0..3 {
             excit += s.gyro_rad_s[i] * s.gyro_rad_s[i]
@@ -225,16 +218,16 @@ impl EvolvedKernel {
             }
         }
 
-        let alpha_m = crate::types::clamp_f32(dt_s / (0.020 + dt_s), 0.01, 0.95);
+        let alpha_m = clamp_f32(dt_s / (0.020 + dt_s), 0.01, 0.95);
         let mut m_sum = 0.0_f32;
         for i in 0..4 {
-            let u = crate::types::clamp_f32(s.motors_norm[i], 0.0, 1.0);
+            let u = clamp_f32(s.motors_norm[i], 0.0, 1.0);
             self.motor_filt[i] += alpha_m * (u - self.motor_filt[i]);
             m_sum += self.motor_filt[i];
         }
         let m_avg = 0.25 * m_sum;
-        let mut m_min = self.motor_filt[0];
         let mut m_max = self.motor_filt[0];
+        let mut m_min = self.motor_filt[0];
         let mut peak_idx = 0usize;
         for i in 1..4 {
             if self.motor_filt[i] > m_max {
@@ -244,6 +237,28 @@ impl EvolvedKernel {
             if self.motor_filt[i] < m_min {
                 m_min = self.motor_filt[i];
             }
+        }
+        let asym_conditions = m_avg > 0.10
+            && m_max > 1.42 * m_avg
+            && (m_max - m_min) > 0.09
+            && excit < 1.2;
+        let asym_trip = if asym_conditions {
+            if self.asym_peak_idx == Some(peak_idx) {
+                let since = self.asym_since_us.unwrap_or(s.time_us);
+                s.time_us.saturating_sub(since) >= 450_000
+            } else {
+                self.asym_peak_idx = Some(peak_idx);
+                self.asym_since_us = Some(s.time_us);
+                false
+            }
+        } else {
+            self.asym_peak_idx = None;
+            self.asym_since_us = None;
+            false
+        };
+        if asym_conditions && self.asym_since_us.is_none() {
+            self.asym_peak_idx = Some(peak_idx);
+            self.asym_since_us = Some(s.time_us);
         }
 
         let mut plant_score = 0.0_f32;
@@ -272,36 +287,18 @@ impl EvolvedKernel {
                 let var = (self.warp_base_m2 / 599.0).max(0.04);
                 let z = (res_mag - self.warp_base_mean) / sqrtf(var);
                 if z > 2.2 {
-                    plant_score = crate::types::clamp_f32((z - 2.2) / 3.0, 0.0, 8.0);
+                    plant_score = clamp_f32((z - 2.2) / 3.0, 0.0, 8.0);
                 }
             }
         }
         self.warp_prev_gyro = s.gyro_rad_s;
         self.warp_has_prev = true;
 
-        let motor_conditions =
-            m_avg > 0.10 && m_max > 1.42 * m_avg && (m_max - m_min) > 0.09 && excit < 1.2;
-        if motor_conditions {
-            if self.motor_peak_idx == Some(peak_idx) {
-                if let Some(since) = self.motor_peak_since_us {
-                    if s.time_us >= since && s.time_us - since >= 450_000 {
-                        plant_score = 3.5;
-                    }
-                    if s.time_us < since {
-                        self.motor_peak_since_us = Some(s.time_us);
-                    }
-                } else {
-                    self.motor_peak_since_us = Some(s.time_us);
-                }
-            } else {
-                self.motor_peak_idx = Some(peak_idx);
-                self.motor_peak_since_us = Some(s.time_us);
-            }
-        } else {
-            self.motor_peak_idx = None;
-            self.motor_peak_since_us = None;
+        let warp_plant_trip = self.warp_active_n >= 600 && plant_score >= 2.85;
+        if warp_plant_trip || asym_trip {
+            self.alarm_active = true;
+            self.plant_latched = true;
         }
-        let motor_fault = plant_score == 3.5 && motor_conditions;
 
         let combined = timing_score + phase_score + plant_score;
         self.block_elapsed_us = self.block_elapsed_us.saturating_add(dt_us as u64);
@@ -329,11 +326,11 @@ impl EvolvedKernel {
                 let var = (self.calib_m2 / 19.0).max(0.09);
                 let sigma = sqrtf(var) * (1.0 + 0.08 * b_ex);
                 let mu0 = self.calib_mean.max(0.32) + 0.04 * b_ex;
-                let z = crate::types::clamp_f32((b_mean - mu0) / sigma, -3.0, 8.0);
+                let z = clamp_f32((b_mean - mu0) / sigma, -3.0, 8.0);
                 let e1 = expf(0.35 * z - 0.5 * 0.35 * 0.35);
                 let e2 = expf(0.75 * z - 0.5 * 0.75 * 0.75);
                 let e3 = expf(1.35 * z - 0.5 * 1.35 * 1.35);
-                let e_val = crate::types::clamp_f32((e1 + e2 + e3) / 3.0, 0.05, 500.0);
+                let e_val = clamp_f32((e1 + e2 + e3) / 3.0, 0.05, 500.0);
                 self.sr_wealth = (e_val * (1.0 + self.sr_wealth)).min(1.0e9);
                 if e_val < 0.75 {
                     self.clean_streak = self.clean_streak.saturating_add(1);
@@ -349,24 +346,35 @@ impl EvolvedKernel {
                     && self.sr_wealth < 0.25 * self.cfg.arl_threshold_b
                 {
                     self.alarm_active = false;
+                    self.plant_latched = false;
                 }
             }
         }
 
         let heartbeat_silence =
             s.capture_time_us.is_none() && s.heartbeat_gap_ms >= 180.0;
-        if heartbeat_silence || motor_fault {
+        if heartbeat_silence {
             self.alarm_active = true;
         }
-        let root_cause = if heartbeat_silence {
-            RootCause::HeartbeatSilence
-        } else if motor_fault {
-            RootCause::ActuatorPlantFault
-        } else if !self.alarm_active {
+
+        let reported_plant_score = if warp_plant_trip || asym_trip {
+            plant_score.max(3.5)
+        } else {
+            plant_score
+        };
+        let root_cause = if !self.alarm_active {
             if excit > 3.5 {
                 RootCause::NominalDynamic
             } else {
                 RootCause::Nominal
+            }
+        } else if heartbeat_silence {
+            RootCause::HeartbeatSilence
+        } else if self.plant_latched {
+            if timing_score >= 0.75 || aoi_ms >= 25.0 || phase_score >= 0.75 {
+                RootCause::CompoundFault
+            } else {
+                RootCause::ActuatorPlantFault
             }
         } else {
             let t_act = timing_score >= 0.75 || aoi_ms >= 25.0 || phase_score >= 0.75;
@@ -391,7 +399,7 @@ impl EvolvedKernel {
             sr_wealth: self.sr_wealth,
             timing_score,
             phase_score,
-            plant_score,
+            plant_score: reported_plant_score,
             combined_score: combined,
             clock_skew_ppm: skew_ppm,
             root_cause,
@@ -402,70 +410,81 @@ impl EvolvedKernel {
     pub fn step_mekf(&mut self, s: MekfSample) -> MekfOutput {
         let clk = self.mekf_skew.update(s.capture_us, s.rx_us);
         let dt = match self.mekf_prev_capture_us {
-            Some(prev) if s.capture_us >= prev => {
-                crate::types::clamp_f32((s.capture_us - prev) as f32 * 1e-6, 1e-4, 0.05)
+            Some(prev) => {
+                let elapsed_us = if s.capture_us > prev {
+                    (s.capture_us - prev) as f32
+                } else {
+                    0.0
+                };
+                clamp_f32(elapsed_us * 1e-6, 1e-4, 0.05)
             }
-            Some(_) => crate::types::clamp_f32(self.cfg.mekf_dt_s, 1e-4, 0.05),
-            None => crate::types::clamp_f32(self.cfg.mekf_dt_s, 1e-4, 0.05),
+            None => clamp_f32(self.cfg.mekf_dt_s, 1e-4, 0.05),
         };
         self.mekf_prev_capture_us = Some(s.capture_us);
 
-        let gyro = [
-            finite_or(s.gyro_rad_s[0], 0.0),
-            finite_or(s.gyro_rad_s[1], 0.0),
-            finite_or(s.gyro_rad_s[2], 0.0),
-        ];
         let omega = [
-            gyro[0] - self.b_hat[0],
-            gyro[1] - self.b_hat[1],
-            gyro[2] - self.b_hat[2],
+            s.gyro_rad_s[0] - self.b_hat[0],
+            s.gyro_rad_s[1] - self.b_hat[1],
+            s.gyro_rad_s[2] - self.b_hat[2],
         ];
-        self.q_hat = quat_normalize(quat_propagate(self.q_hat, omega, dt));
+        self.q_hat = quat_propagate(self.q_hat, omega, dt);
         for i in 0..3 {
-            self.p_diag[i] = crate::types::clamp_f32(
-                self.p_diag[i] + (0.0045 * 0.0045) * dt,
+            self.p_diag[i] = clamp_f32(
+                self.p_diag[i] + (0.0026 * 0.0026) * dt,
                 1e-6,
                 0.5,
             );
-            let q_bias = self.cfg.mekf_bias_sigma * self.cfg.mekf_bias_sigma * dt;
-            self.b_diag[i] =
-                crate::types::clamp_f32(self.b_diag[i] + q_bias, 1e-7, 1.0);
         }
 
-        let _mag_body = s.mag_body;
         if s.is_skipped_preint {
             self.mekf_preint_count = self.mekf_preint_count.saturating_add(1);
-        } else {
-            let accel = [
-                finite_or(s.accel_mps2[0], 0.0),
-                finite_or(s.accel_mps2[1], 0.0),
-                finite_or(s.accel_mps2[2], 0.0),
-            ];
-            let anorm = sqrtf(
-                accel[0] * accel[0] + accel[1] * accel[1] + accel[2] * accel[2],
-            );
-            let gyro_norm = sqrtf(gyro[0] * gyro[0] + gyro[1] * gyro[1] + gyro[2] * gyro[2]);
-            if anorm > 1e-3 {
-                let a_meas = [accel[0] / anorm, accel[1] / anorm, accel[2] / anorm];
-                let g_pred = quat_rotate_inv(self.q_hat, [0.0, 0.0, 1.0]);
-                let err = cross3(a_meas, g_pred);
-                let da = anorm - 9.81;
-                let r_acc = 8.0 + 80.0 * da * da + 20.0 * gyro_norm * gyro_norm;
-                let mut dtheta = [0.0_f32; 3];
-                for i in 0..3 {
-                    let k = self.p_diag[i] / (self.p_diag[i] + r_acc);
-                    dtheta[i] = k * err[i];
-                    self.p_diag[i] =
-                        crate::types::clamp_f32((1.0 - k) * self.p_diag[i], 1e-6, 0.5);
-                }
-                self.q_hat = quat_normalize(quat_integrate_body(self.q_hat, dtheta));
-            }
+            return MekfOutput {
+                q_hat: quat_normalize(self.q_hat),
+                b_hat: self.b_hat,
+                cov_packed6: [
+                    self.p_diag[0],
+                    0.0,
+                    0.0,
+                    self.p_diag[1],
+                    0.0,
+                    self.p_diag[2],
+                ],
+                aoi_ms: clk.true_aoi_ms,
+                preint_count: self.mekf_preint_count,
+            };
         }
 
-        let preint_count = self.mekf_preint_count;
-        if !s.is_skipped_preint {
-            self.mekf_preint_count = 0;
+        self.mekf_preint_count = 0;
+        let _ = s.mag_body;
+        let anorm = sqrtf(
+            s.accel_mps2[0] * s.accel_mps2[0]
+                + s.accel_mps2[1] * s.accel_mps2[1]
+                + s.accel_mps2[2] * s.accel_mps2[2],
+        );
+        let gyro_norm = sqrtf(
+            s.gyro_rad_s[0] * s.gyro_rad_s[0]
+                + s.gyro_rad_s[1] * s.gyro_rad_s[1]
+                + s.gyro_rad_s[2] * s.gyro_rad_s[2],
+        );
+        if anorm > 1e-3 {
+            let a_meas = [
+                s.accel_mps2[0] / anorm,
+                s.accel_mps2[1] / anorm,
+                s.accel_mps2[2] / anorm,
+            ];
+            let g_pred = quat_rotate_inv(self.q_hat, [0.0, 0.0, 1.0]);
+            let err = cross3(a_meas, g_pred);
+            let r_acc = 8.0 + 80.0 * (anorm - 9.81) * (anorm - 9.81)
+                + 20.0 * gyro_norm * gyro_norm;
+            let mut dtheta = [0.0_f32; 3];
+            for i in 0..3 {
+                let k = self.p_diag[i] / (self.p_diag[i] + r_acc);
+                dtheta[i] = k * err[i];
+                self.p_diag[i] = ((1.0 - k) * self.p_diag[i]).max(1e-6);
+            }
+            self.q_hat = quat_integrate_body(self.q_hat, dtheta);
         }
+
         MekfOutput {
             q_hat: quat_normalize(self.q_hat),
             b_hat: self.b_hat,
@@ -478,7 +497,7 @@ impl EvolvedKernel {
                 self.p_diag[2],
             ],
             aoi_ms: clk.true_aoi_ms,
-            preint_count,
+            preint_count: 0,
         }
     }
 
@@ -488,48 +507,71 @@ impl EvolvedKernel {
                 engaged: false,
                 accel_xy: inp.nominal_accel_xy,
                 lift_margin: 1.0,
-                barrier_value: inp.corridor_half_width_m - fabsf(inp.pos_err_xy[1]),
+                barrier_value: inp.corridor_half_width_m - inp.pos_err_xy[1].abs(),
             };
         }
 
-        let y = finite_or(inp.pos_err_xy[1], 0.0);
-        let vy = finite_or(inp.vel_xy[1], 0.0);
-        let vx = finite_or(inp.vel_xy[0], 0.0);
-        let age_s = crate::types::clamp_f32(finite_or(inp.aoi_ms, 0.0) * 1e-3, 0.0, 2.0);
-        let half_width = finite_or(inp.corridor_half_width_m, 0.0).max(0.0);
-        let wall_width = half_width.max(0.1);
-        let predicted_y = y + vy * age_s;
-        let wall_fraction = crate::types::clamp_f32(
-            (fabsf(predicted_y) - 0.65 * wall_width) / (0.35 * wall_width),
-            0.0,
-            1.0,
-        );
-        let wall_sign = if predicted_y < 0.0 { -1.0 } else { 1.0 };
-        let wall_boost = if wall_fraction > 0.0 {
-            wall_sign * 8.0 * wall_fraction
+        let y = if inp.pos_err_xy[1].is_finite() {
+            inp.pos_err_xy[1]
         } else {
             0.0
         };
-        let mut ay = -9.0 * y - 5.5 * vy - wall_boost;
-        let near_wall = fabsf(predicted_y) >= 0.65 * wall_width;
-        let mut ax = finite_or(inp.nominal_accel_xy[0], 0.0);
-        if near_wall {
-            ax = -2.5 * vx.max(0.0);
-        }
+        let vy = if inp.vel_xy[1].is_finite() {
+            inp.vel_xy[1]
+        } else {
+            0.0
+        };
+        let vx = if inp.vel_xy[0].is_finite() {
+            inp.vel_xy[0]
+        } else {
+            0.0
+        };
+        let age_s = if inp.aoi_ms.is_finite() {
+            clamp_f32(inp.aoi_ms * 1e-3, 0.0, 2.0)
+        } else {
+            0.0
+        };
+        let predicted_y = y + vy * age_s;
+        let wall_width = if inp.corridor_half_width_m.is_finite() {
+            inp.corridor_half_width_m.max(0.0)
+        } else {
+            0.0
+        };
+        let safe_wall_width = wall_width.max(1e-3);
+        let wall_fraction = clamp_f32(
+            (fabsf(predicted_y) - 0.45 * wall_width) / (0.55 * safe_wall_width),
+            0.0,
+            1.0,
+        );
+        let wall_sign = if predicted_y >= 0.0 { 1.0 } else { -1.0 };
+        let wall_boost = wall_sign * 9.5 * wall_fraction;
+        let mut ay = -11.0 * y - 6.5 * vy - wall_boost;
+        let mut ax = if wall_fraction > 0.0 {
+            -3.0 * vx.max(0.0)
+        } else {
+            0.0
+        };
 
-        let gravity = finite_or(inp.gravity_mps2, 9.81).max(1.0);
-        let tilt = crate::types::clamp_f32(finite_or(inp.max_tilt_rad, 0.1), 0.1, 0.58);
+        let gravity = if inp.gravity_mps2.is_finite() {
+            inp.gravity_mps2.max(1.0)
+        } else {
+            1.0
+        };
+        let tilt = if inp.max_tilt_rad.is_finite() {
+            clamp_f32(inp.max_tilt_rad, 0.1, 0.58)
+        } else {
+            0.1
+        };
         let a_max = gravity * tanf(tilt);
-        ay = crate::types::clamp_f32(ay, -a_max, a_max);
+        ay = clamp_f32(ay, -a_max, a_max);
         let ax_rem = sqrtf((a_max * a_max - ay * ay).max(0.0));
-        ax = crate::types::clamp_f32(ax, -ax_rem, ax_rem);
+        ax = clamp_f32(ax, -ax_rem, ax_rem);
         let mag = sqrtf(ax * ax + ay * ay);
-
         RecoveryCmd {
             engaged: true,
-            accel_xy: [finite_or(ax, 0.0), finite_or(ay, 0.0)],
-            lift_margin: finite_or(gravity / sqrtf(gravity * gravity + mag * mag), 0.0),
-            barrier_value: half_width - fabsf(y),
+            accel_xy: [ax, ay],
+            lift_margin: gravity / sqrtf(gravity * gravity + mag * mag),
+            barrier_value: wall_width - fabsf(y),
         }
     }
 }

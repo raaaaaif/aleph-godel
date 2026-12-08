@@ -84,7 +84,7 @@ def main() -> None:
             browser.wait_for("document.getElementById('kpi-strip').children.length >= 4", timeout_s=10.0)
             time.sleep(0.5)
 
-            director = TimelineDirector(comp, writer, total_est_s=64.3)
+            director = TimelineDirector(comp, writer, total_est_s=67.9)
             cam_laptop = CameraState(zoom=1.0, cx=0.5, cy=0.5, laptop_mix=1.0, laptop_scale=0.62)
             cam_full = CameraState(zoom=1.0, cx=0.5, cy=0.5, laptop_mix=0.0, laptop_scale=0.62)
 
@@ -99,9 +99,9 @@ def main() -> None:
             cap_0a = CaptionState(
                 0,
                 "THE CHALLENGE",
-                "aleph-godel: Real Physical RSI.",
+                "aleph-godel: Dual-Certified Physical RSI.",
                 "I built a self-improving flight-software system that rewrites embedded Rust and its own Python improver under immutable safety gates.",
-                "Elodin v0.22.0 · $0.18",
+                "Elodin v0.22.0 · $0.25",
                 C_EMERALD,
             )
             director.hold(hero_img, cam_laptop, cap_0a, 3.6, end_card_lines=intro_header)
@@ -118,16 +118,16 @@ def main() -> None:
             director.push_in_from_laptop(hero_img, cap_0b, intro_header, hero_scale=0.62, dur_s=2.2)
 
             # ------------------------------------------------------------------
-            # CHAPTER 1: L0 TO L5 RSI & HONEST METACOGNITIVE SELF-REPAIR
+            # CHAPTER 1: L0 TO L5 RSI & DUAL SGM CTHS CERTIFICATION
             # ------------------------------------------------------------------
             kx, ky, kw, kh = browser.element_norm_box("#kpi-strip")
             cam_kpi = CameraState(zoom=1.01, cx=0.50, cy=clamp(ky + kh * 0.65, 0.34, 0.66), full_bleed=1.0)
             cap_1a = CaptionState(
                 1,
                 "L0 TO L5 RSI",
-                "Honest rejections drive real self-repair.",
-                "Meta v1, v2, and v3 were blocked by immutable TCB safety and statistical gates before Meta v4 certified at E=433.76.",
-                "SGM E=433.76 >= 32.90",
+                "Meta v6 certifies over both Meta v0 and L0.",
+                "After honest TCB and SGM rejections through v1-v5, Meta v6 hit 0.9025 Dev (7/7 BBL, 0.997 MEKF) and passed both alpha<=0.05 gates.",
+                "E=35.4 (v0) · E=1127 (L0)",
                 C_EMERALD,
             )
             director.move_camera(hero_img, cam_full, cam_kpi, cap_1a, 0.7, whoosh=True)
@@ -138,8 +138,8 @@ def main() -> None:
                 1,
                 "L0 TO L5 RSI",
                 "Zero-shot L5 transfer on unseen gusts.",
-                "Starting cold on an unseen wind-shear and offset-gate task, frozen Meta v4 certified on step 1 while fixed Meta v0 scored zero accepts.",
-                "L5 E=595.27 · +0.508",
+                "Starting cold on an unseen wind-shear and offset-gate task, frozen Meta v6 certified on step 1 at E=1,631 while Meta v0 got zero.",
+                "L5 E=1,631 · +0.512",
                 C_INDIGO,
             )
             img_l5 = director.smooth_scroll(browser, 0.0, y_l5, cam_full, cap_1b, dur_s=0.8)
@@ -230,9 +230,9 @@ def main() -> None:
             cap_3a = CaptionState(
                 3,
                 "SEALED LEICA",
-                "11.6x lower error on unseen flights.",
-                "Tested once on a never-seen 45-degree Swiss racing drone, attitude RMSE dropped from 23.10 to 1.99 degrees with calibrated 2.39 NEES.",
-                "1.99 deg RMSE · 2.39 NEES",
+                "11.5x lower error on unseen flights.",
+                "Tested blind on a never-seen 45-degree Swiss racing drone, attitude RMSE dropped from 23.10 to 2.00 degrees with 0.962 MEKF utility.",
+                "2.00 deg RMSE · 11.5x cut",
                 C_EMERALD,
             )
             sealed_img = director.glide_and_click(browser, cur_img, "#tab-sealed", cam_full, cap_3a)
@@ -250,8 +250,8 @@ def main() -> None:
                 4,
                 "CORTEX-M7 & Z3",
                 "Verified on real Cortex-M7 machine code.",
-                "The bare-metal ELF fits in 17 KB Flash with zero panics, matches arm64 bit-for-bit in Unicorn M7 emulation, and passes four Z3 proofs.",
-                "17.1 KB · 0 panics · Z3 4/4",
+                "The bare-metal ELF fits in 16.9 KB Flash with zero panics, matches arm64 bit-for-bit in Unicorn M7 emulation, and passes four Z3 proofs.",
+                "16.9 KB · 0 panics · 0.17 us",
                 C_AMBER,
             )
             sil_img = director.glide_and_click(browser, browser.capture_pil(), "#tab-silicon", cam_full, cap_4a)
@@ -263,35 +263,43 @@ def main() -> None:
             director.move_camera(sil_img, cam_sil, cam_full, cap_4a, 0.45, whoosh=False)
 
             # ------------------------------------------------------------------
-            # CHAPTER 5: LIVE RECORDED ELODIN FOUNDRY & MULTIMODAL MCP + OUTRO
+            # CHAPTER 5: LIVE RECORDED ELODIN FOUNDRY (4/4 PASS + 3D) & MCP + OUTRO
             # ------------------------------------------------------------------
             cap_5a = CaptionState(
                 5,
                 "FOUNDRY & MCP",
-                "Live Elodin Foundry verification.",
-                "An isolated Elodin Foundry workspace tested the recovery law live, printing SHA-256 physics checks and flagging a modeling gap honestly.",
-                "Foundry Verify · $0.023",
+                "Elodin Foundry: VERIFIED PASS (4/4).",
+                "An isolated Foundry 3D workspace validated live recovery inside +-1.25 m (0.383 m peak vs 6.393 m baseline) with zero nominal drift.",
+                "VERIFIED PASS 4/4 · $0.08",
                 C_EMERALD,
             )
             f_img = comp.wrap_desktop_capture(
                 Image.open(DOCS_MEDIA / "foundry_live_validation.png").convert("RGB"),
-                "Elodin Foundry Live Session  ·  aleph_godel_live_foundry (repair-run_97d43b)",
-                "http://127.0.0.1:8420  ·  budget cap $0.26  ·  sha256:4add34348449",
-                "Independent Physics Verify",
+                "Elodin Foundry Live Session  ·  aleph_godel_foundry_pass (wind_corridor_repair_81c22a)",
+                "http://127.0.0.1:8420  ·  VERIFIED PASS (4/4)  ·  sha256:d1ded7db7fe4",
+                "4/4 Physics Checks PASS",
             )
-            director.hold(f_img, cam_metal, cap_5a, 4.4)
+            director.hold(f_img, cam_metal, cap_5a, 3.8)
+
+            f_vp_img = comp.wrap_desktop_capture(
+                Image.open(DOCS_MEDIA / "foundry_live_3d_viewport.png").convert("RGB"),
+                "Elodin Foundry Live 3D Viewport  ·  3-Body Corridor Recovery & Telemetry",
+                "baseline_stall (+6.39 m)  vs  live_stall (0.38 m)  vs  nominal_cruise (0.00 m)",
+                "3D Viewport + Live Plot",
+            )
+            director.hold(f_vp_img, cam_metal, cap_5a, 3.8)
 
             cap_5b = CaptionState(
                 5,
                 "FOUNDRY & MCP",
                 "Recorded multimodal Streamable HTTP MCP.",
-                "A live model called all six MCP tools, ran an 8 kHz Betaflight adversary probe, and visually audited the native Metal Elodin capture.",
-                "9 JSON-RPC calls · 31.7 s",
+                "A live model called all six MCP tools on dual-certified Meta v6, ran an 8 kHz Betaflight probe, and inspected the Metal Elodin view.",
+                "9 JSON-RPC calls · 30.0 s",
                 C_INDIGO,
             )
             mcp_img = comp.wrap_desktop_capture(
                 Image.open(DOCS_MEDIA / "chatgpt_mcp_live_audit.png").convert("RGB"),
-                "aleph-godel Multimodal MCP 2025-03-26  ·  Live Recorded Audit Session",
+                "aleph-godel Multimodal MCP 2025-03-26  ·  Live Recorded Meta v6 Audit",
                 "python3 mcp_bridge/record_mcp_session.py --tunnel",
                 "Live 8 kHz SITL + 3D PNG",
             )

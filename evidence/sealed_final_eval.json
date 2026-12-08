@@ -1,4 +1,6 @@
 {
+  "provenance": "sealed_blind_eval_post_meta_v6_zero_sealed_feedback",
+  "note": "Meta v5 and Meta v6 were synthesized strictly from Dev-only receipts (Dev #13819 plant fault and Dev UZH-FPV NEES calibration). Zero sealed-split telemetry or metrics were inspected.",
   "gen_000": {
     "source_candidate_id": "gen_000",
     "hard_safety_passed": true,
@@ -143,7 +145,7 @@
     },
     "z3_all_proven": true
   },
-  "l4_sgm_champion": {
+  "l4_meta_v4_prior": {
     "source_candidate_id": "champion_gold",
     "hard_safety_passed": true,
     "pareto": {
@@ -214,5 +216,109 @@
       "bit_exact_m7_vs_arm64": true
     },
     "z3_all_proven": true
+  },
+  "l4_sgm_champion": {
+    "source_candidate_id": "l4v6_001",
+    "hard_safety_passed": true,
+    "pareto": {
+      "silicon_eff": 0.485718,
+      "bbl_utility": 0.832995,
+      "mekf_utility": 0.962008,
+      "sitl_utility": 0.562611,
+      "composite_score": 0.759701,
+      "pareto_hypervolume": 0.334916
+    },
+    "bbl_summary": {
+      "mean_nominal_fpr_pct": 0.0034,
+      "faults_detected": 2,
+      "faults_cause_matched": 2,
+      "fault_count": 3,
+      "per_flight_utilities": {
+        "bf_2026_fpvpidlab_03": 1.0,
+        "bf_2026_fpvpidlab_04": 0.997973,
+        "bf_issue15742_bmi423_freestyle": 1.0,
+        "bf_martian2_sd_gap": 1.0,
+        "bf_issue15816_fc_freeze_01": 0.0,
+        "bf_issue10792_roll_sp_jump": 1.0
+      }
+    },
+    "mekf_summary": {
+      "mean_rmse_deg": 2.002,
+      "mean_nees": 7.054,
+      "elodin_db_tcp_verified": true,
+      "per_case_utilities": {
+        "uzh_45_2_stall_250ms": 0.962544,
+        "uzh_45_2_stall_300ms": 0.961704,
+        "uzh_45_2_stall_450ms": 0.96245,
+        "uzh_45_2_stall_520ms": 0.960867,
+        "uzh_45_2_triple_burst": 0.961283,
+        "uzh_45_2_back_to_back": 0.963199
+      }
+    },
+    "sitl_summary": {
+      "scenarios_passed": 2,
+      "scenarios_run": 4,
+      "worst_corridor_margin_m": -0.6474,
+      "zero_nominal_perturbation": true,
+      "per_scenario_utilities": {
+        "l5_wind_shear_offset_gate": 0.1,
+        "l5_heavy_battery_sag_550ms": 0.801565,
+        "l5_double_burst_motor_loss": 0.34888,
+        "l5_unseen_nominal_agile": 1.0
+      }
+    },
+    "cortex_m7": {
+      "target_triple": "thumbv7em-none-eabihf",
+      "flash_bytes": 16852,
+      "dtcm_bytes": 601,
+      "flash_pct_1mb": 1.6071,
+      "dtcm_pct_128kb": 0.4585,
+      "step_guard_stack_bytes": 256,
+      "step_mekf_stack_bytes": 240,
+      "fpu_vfp_instructions": 1320,
+      "reachable_panic_symbols": []
+    },
+    "unicorn_cortex_m7_exec": {
+      "m7_exec_hash_hex": "0x356b22ea45b7fda8",
+      "m7_exec_hash_u64": 3849208696105598376,
+      "entry_addr_hex": "0x8000111",
+      "instructions_executed_2000_ticks": 8772345,
+      "avg_instructions_per_tick": 4386.17,
+      "host_arm64_hash_hex": "0x356b22ea45b7fda8",
+      "bit_exact_m7_vs_arm64": true
+    },
+    "z3_all_proven": true,
+    "uma_wcet": {
+      "provenance": "host_arm64_uma_measured",
+      "genome_tag": "l4v6_001",
+      "struct_bytes": 608,
+      "cache_lines_64b": 10,
+      "selftest_hash_hex": "0x356b22ea45b7fda8",
+      "iterations": 20000,
+      "idle": {
+        "p50_us": 0.083,
+        "p99_us": 0.125,
+        "p999_us": 0.125,
+        "max_us": 26.75
+      },
+      "contended_4x64mib": {
+        "p50_us": 0.125,
+        "p99_us": 0.166,
+        "p999_us": 0.167,
+        "max_us": 2.625
+      },
+      "within_8khz_125us_budget": true,
+      "within_50us_tcb_gate": true
+    },
+    "silicon_checks": {
+      "zero_panic_symbols": true,
+      "flash_within_32kb": true,
+      "dtcm_within_8kb": true,
+      "hot_stack_within_1kb": true,
+      "unicorn_m7_bit_exact": true,
+      "z3_smt_all_proven": true,
+      "wcet_within_50us": true,
+      "aarch64_orin_compiles": true
+    }
   }
 }

@@ -22,10 +22,10 @@ def main() -> None:
     sealed = _load(EVIDENCE / "sealed_final_eval.json")
     ledger = _load(EVIDENCE / "sgm_ledger.json")
     l3_ledger = _load(EVIDENCE / "sgm_ledger_l3_ablation.json")
-    gold = _load(EVIDENCE / "eval_champion_gold_dev.json")
+    repro_sil = _load(EVIDENCE / "repro_silicon_gate.json")
     gen0 = _load(ARCHIVE / "gen_000/receipt.json")
     l3_best = _load(ARCHIVE / "l3_004/receipt.json")
-    l4_best = _load(ARCHIVE / "l4v4_002/receipt.json")
+    l4_best = _load(ARCHIVE / "champion_gold/receipt.json")
 
     # Compact UZH-FPV sealed traces for SVG attitude-error overlay
     uzh_g0 = _load(ARCHIVE / "sealed_gen_000/mekf_traces.json")
@@ -52,7 +52,7 @@ def main() -> None:
         "l3_ledger": l3_ledger,
         "gen0_silicon": gen0.get("silicon", {}),
         "l3_silicon": l3_best.get("silicon", {}),
-        "l4_silicon": gold.get("silicon", l4_best.get("silicon", {})),
+        "l4_silicon": repro_sil if repro_sil else l4_best.get("silicon", {}),
         "l4_dev_pareto": l4_best.get("pareto", {}),
         "uzh_sealed_curve": uzh_curve,
         "uzh_sealed_case": uzh_key,

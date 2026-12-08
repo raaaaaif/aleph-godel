@@ -1,0 +1,45 @@
+{
+  "candidate_id": "l4v5_003",
+  "parent_id": "l4v5_002",
+  "secondary_parent_id": "l4v5_001",
+  "meta_version": "meta_v5",
+  "mode": "hybridize",
+  "target_focus": "sitl",
+  "hypothesis": "The kernel combines the parents\u2019 calibrated timing, phase, WARP, and Shiryaev\u2013Roberts paths with independent persistent plant-fault trips, while keeping heartbeat silence tied strictly to the specified capture-time condition. The MEKF pre-integrates on SO(3) across live and skipped frames, and engaged recovery centers from live state with finite, tilt-bounded acceleration.",
+  "preflight": {
+    "passed": true,
+    "errors": [],
+    "rule_hits": {
+      "required_struct_and_methods": 0,
+      "balanced_braces": 0,
+      "ban_unsafe_and_unwrap": 0,
+      "ban_std_in_no_std": 0,
+      "ban_submodule_crate_attrs": 0,
+      "ban_hallucinated_fields": 0,
+      "require_nominal_passthrough_guard": 0,
+      "ban_dynamic_f32_clamp": 0,
+      "require_genome_tag": 0
+    },
+    "active_rules": [
+      "required_struct_and_methods",
+      "balanced_braces",
+      "ban_unsafe_and_unwrap",
+      "ban_std_in_no_std",
+      "ban_submodule_crate_attrs",
+      "ban_hallucinated_fields",
+      "require_nominal_passthrough_guard",
+      "ban_dynamic_f32_clamp",
+      "require_genome_tag"
+    ],
+    "version": "meta_v5_m7_physics_pruned"
+  },
+  "llm_calls": [
+    {
+      "model": "gpt-6-luna",
+      "prompt_tokens": 14306,
+      "completion_tokens": 7856,
+      "cost_usd": 0.005359,
+      "meta_version": "meta_v5"
+    }
+  ]
+}

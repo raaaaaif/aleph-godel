@@ -1,6 +1,6 @@
 {
   "witness_id": "witness_r1_adv_s20291_03",
-  "discovered_against": "l4v4_002",
+  "discovered_against": "l4v6_001",
   "spec": {
     "id": "adv_s20291_03",
     "duration_s": 15.5,
@@ -19,9 +19,9 @@
     "cruise_vx": 2.07,
     "record_trace": true
   },
-  "champion_margin_m": -0.9874,
-  "champion_max_abs_y_m": 2.2374,
+  "champion_margin_m": -1.0162,
+  "champion_max_abs_y_m": 2.2662,
   "champion_breached": true,
-  "champion_utility": 0.127506,
-  "witness_sha256": "57d48c594a5cf02c549c8c541d0d1033d4dda8ee83446db5aadf68220f6a6190"
+  "champion_utility": 0.126325,
+  "witness_sha256": "4386995f9405d358a92a09810d5981a9fb27b0a2cd7021292993f0e466fa4e5f"
 }

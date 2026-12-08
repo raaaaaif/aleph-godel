@@ -146,7 +146,11 @@ def _execute_tool(name: str, args: dict[str, Any]) -> list[dict[str, Any]]:
         receipt = _load_json_if_exists(REPO_ROOT / "archive" / cid / "receipt.json")
         if not receipt:
             return [{"type": "text", "text": f"No archived receipt for {cid}"}]
-        resolved_profile = "meta_v4" if profile == "meta_v_star" and (REPO_ROOT / "archive/meta_v4").exists() else profile
+        star_ver = "meta_v6"
+        camp_p = REPO_ROOT / "evidence/rsi_campaign_summary.json"
+        if camp_p.exists():
+            star_ver = str(json.loads(camp_p.read_text(encoding="utf-8")).get("l4_meta_star_version", "meta_v6"))
+        resolved_profile = star_ver if profile == "meta_v_star" and (REPO_ROOT / "archive" / star_ver).exists() else profile
         snap_dir = REPO_ROOT / "archive" / resolved_profile
         if snap_dir.exists() and (snap_dir / "diagnose.py").exists():
             sys.path.insert(0, str(snap_dir))

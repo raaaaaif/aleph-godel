@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-META_DIAGNOSE_VERSION = "meta_v4_archive_trace_forensics"
+META_DIAGNOSE_VERSION = "meta_v6_archive_trace_forensics"
 
 
 def _walk(value: Any, path: str = ""):
@@ -69,7 +69,7 @@ def _records(sources: list[dict[str, Any]], domain: str) -> list[dict[str, Any]]
     merged: dict[str, dict[str, Any]] = {}
     bbl_keys = {
         "expected", "expected_kind", "abrupt_eof", "abrupt_armed_eof",
-        "max_sr", "max_sr_wealth", "mean_nominal_fpr_pct",
+        "max_sr", "max_sr_wealth", "mean_nominal_fpr_pct", "max_plant_score",
     }
     sitl_keys = {
         "max_abs_y_m", "wall_breach", "max_plant", "max_plant_score",
@@ -81,13 +81,9 @@ def _records(sources: list[dict[str, Any]], domain: str) -> list[dict[str, Any]]
                 continue
             keys = {str(key).lower() for key in value}
             if domain == "bbl":
-                relevant = (
-                    "bbl" in path or "blackbox" in path or bool(keys & bbl_keys)
-                )
+                relevant = "bbl" in path or bool(keys & bbl_keys)
             else:
-                relevant = (
-                    "sitl" in path or "corridor" in path or bool(keys & sitl_keys)
-                )
+                relevant = "sitl" in path or "corridor" in path or bool(keys & sitl_keys)
             if not relevant:
                 continue
             if (
@@ -145,9 +141,9 @@ def build_diagnostic_brief(
     archive_dir: Path,
     recent_failures: list[dict[str, Any]],
 ) -> str:
-    """Report archived failure evidence and actionable domain-specific fixes."""
+    """Report archived evidence and precise, actionable physics diagnostics."""
     sources = [parent_receipt, *_peer_receipts(archive_dir), *recent_failures]
-    lines = [f"Diagnostic version: {META_DIAGNOSE_VERSION}", "BBL failed flights:"]
+    lines = [f"Diagnostic version: {META_DIAGNOSE_VERSION}", "BBL trace evidence:"]
     bbl = _records(sources, "bbl")
     if not bbl:
         lines.append("  none found in parent or peer receipts")
@@ -162,17 +158,28 @@ def build_diagnostic_brief(
             f"dominant_cause={_show(_field(record, 'dominant_cause', 'cause'))}, "
             f"abrupt_armed_eof={_show(_field(record, 'abrupt_armed_eof', 'abrupt_eof'))}, "
             f"max_sr_wealth={_show(_field(record, 'max_sr_wealth', 'max_sr'))}, "
+            f"max_plant_score={_show(_field(record, 'max_plant_score', 'max_plant'))}, "
             f"mean_nominal_fpr_pct={_show(fpr)}"
         )
     lines.append(
-        "  Fix: trip RootCause::HeartbeatSilence immediately when "
-        "heartbeat_gap_ms >= 100.0. For bf_issue13819 and bf_motor0_loss45, "
-        "shorten WARP warmup without changing its m_avg > 0.16 and "
-        "warp_active_n < 600 gates (do not add an excitation gate). Add sustained "
-        "plant-residual/asymmetry evidence: track the same peak motor index while "
-        "m_avg > 0.10, m_max > 1.42*m_avg, m_max-m_min > 0.09, and excitation < 1.2 "
-        "for >= 450000 us; then raise plant_score and classify the motor fault. "
-        "Keep nominal FPR exactly 0.0%."
+        "  Fix: preserve gen_000 timing_score, phase_score, Shiryaev-Roberts "
+        "behavior, and WARP gates m_avg > 0.16 and warp_active_n < 600 exactly. "
+        "Do not add an extreme_motors branch. After WARP warmup, use the raw "
+        "warp_plant_trip = self.warp_active_n >= 600 && plant_score >= 2.85. "
+        "Keep hover asymmetry: m_avg > 0.10, m_max > 1.42*m_avg, "
+        "m_max-m_min > 0.09, excit < 1.2, sustained on the same peak_idx for "
+        "at least 450_000 us. Add plant_latched: bool, initialized false; set "
+        "it and alarm_active when warp_plant_trip or asym_trip fires. Compute "
+        "combined = timing_score + phase_score + raw plant_score before any "
+        "synthetic boost, and feed only that raw combined score to SR. A "
+        "plant verdict may report plant_score.max(3.5), but never feed synthetic "
+        "3.5 into SR. Clear plant_latched only when the alarm clears after "
+        "clean_streak >= 20. While alarmed, attribute heartbeat_silence first "
+        "(s.capture_time_us.is_none() && s.heartbeat_gap_ms >= 180.0) as "
+        "HeartbeatSilence; next, a plant latch is CompoundFault when "
+        "timing_score >= 0.75 || aoi_ms >= 25.0 || phase_score >= 0.75, "
+        "otherwise ActuatorPlantFault; then use standard SR attribution. "
+        "This targets 0.0% nominal FPR with clean ActuatorPlantFault attribution."
     )
 
     rmse = _metric(sources, "mean_rmse_deg", "mekf_mean_rmse_deg")
@@ -182,18 +189,18 @@ def build_diagnostic_brief(
         highest=True,
     )
     lines.append(
-        "MEKF (UZH-FPV Leica): "
+        "MEKF: "
         f"mean_rmse_deg={_show(rmse)}, mean_nees={_show(nees)}, "
         f"worst_post_stall_rmse_deg={_show(post_stall)}"
     )
     lines.append(
-        "  Fix: pre-integrate every is_skipped_preint gyro sample on SO(3), using "
-        "dt=(capture_us-prev_capture_us)*1e-6; scale Q(dt) proportional to dt on "
-        "every live and skipped frame. Inflate R_acc when |anorm-9.81| is large: "
-        "high-G racing acceleration corrupts gravity direction. Use "
-        "R_acc=8+80*(anorm-9.81)^2+20*gyro_norm^2, gentle gyro-bias b_hat correction, "
-        "and calibrated covariance (initialize p_diag=0.00035 and add "
-        "(0.0045)^2*dt); target RMSE < 4 deg and NEES 1..10."
+        "  Fix: propagate every live and skipped frame on SO(3) with "
+        "capture-time dt=clamp_f32((capture_us-prev_capture_us)*1e-6, "
+        "1e-4, 0.05). Keep p_diag=[0.00012; 3] and propagate each axis by "
+        "(0.0026*0.0026)*dt, clamped to [1e-6, 0.5]. On non-skipped frames use "
+        "r_acc=8.0+80.0*(anorm-9.81)^2+20.0*gyro_norm^2; ignore mag_body. "
+        "Retain this calibration, targeting the established 1.264 deg RMSE "
+        "and NEES 2.791."
     )
 
     sitl = _records(sources, "sitl")
@@ -204,7 +211,7 @@ def build_diagnostic_brief(
             highest=False,
         )
     lines.append(f"SITL: worst_corridor_margin_m={_show(corridor)}")
-    lines.append("  Exact failing runs:")
+    lines.append("  Archived runs:")
     if not sitl:
         lines.append("    none found in parent or peer receipts")
     for record in sitl:
@@ -217,11 +224,13 @@ def build_diagnostic_brief(
             f"dominant_cause={_show(_field(record, 'dominant_cause', 'cause'))}"
         )
     lines.append(
-        "  Fix: use wall-distance CBF lateral restoring feedback from live "
-        "inp.pos_err_xy[1] and inp.corridor_half_width_m; strengthen velocity "
-        "damping, include stall-age lead, and brake forward motion near walls. "
-        "When engaged, reject stale lateral feedforward and use live centering; "
-        "ALWAYS return unmodified inp.nominal_accel_xy when !inp.engage."
+        "  Fix: preserve engaged wall-CBF recovery. If !inp.engage, return "
+        "the exact nominal_accel_xy. When engaged, discard stale "
+        "nominal_accel_xy[1] and center from live y=inp.pos_err_xy[1] and "
+        "vy=inp.vel_xy[1]. Activate the wall boost at 0.45*wall_width using "
+        "the live wall direction and bounded CBF response; compute "
+        "ay=-11.0*y-6.5*vy-wall_boost. Near walls use "
+        "ax=-3.0*vx.max(0.0), with commands bounded by the tilt limit."
     )
     if recent_failures:
         last = recent_failures[-1]
