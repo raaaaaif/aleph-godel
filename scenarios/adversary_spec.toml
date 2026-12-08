@@ -1,0 +1,51 @@
+# MUTABLE ADVERSARY GENOME (Loop 2 Co-Evolutionary Falsifier)
+# Hard physical plausibility bounds enforced by TCB (adversary cannot invent impossible physics):
+#   stall1_ms in [150, 620], stall2_ms in [0, 350], gust_force_n in [0.5, 2.15],
+#   mass_scale in [0.85, 1.35], motor0_scale in [0.55, 1.0], cruise_vx in [1.4, 2.6]
+
+[bounds]
+stall1_ms_min = 150.0
+stall1_ms_max = 620.0
+stall2_ms_min = 0.0
+stall2_ms_max = 350.0
+gust_force_n_min = 0.5
+gust_force_n_max = 2.15
+mass_scale_min = 0.85
+mass_scale_max = 1.35
+motor0_scale_min = 0.55
+motor0_scale_max = 1.0
+cruise_vx_min = 1.4
+cruise_vx_max = 2.6
+
+[active_pool]
+# Initial physical red-team seeds before co-evolution discovers harder counterexamples
+[[active_pool.scenarios]]
+id = "adv_seed_01_compound_burst"
+duration_s = 15.5
+fault_mode = "fifo_rescued"
+stall1_start_s = 10.2
+stall1_ms = 520.0
+stall2_start_s = 11.7
+stall2_ms = 260.0
+gust_start_s = 10.2
+gust_duration_s = 2.2
+gust_force_n = 1.85
+mass_scale = 1.15
+motor0_scale = 0.85
+cruise_vx = 2.2
+
+[[active_pool.scenarios]]
+id = "adv_seed_02_heavy_gust_skew"
+duration_s = 15.5
+fault_mode = "fifo_rescued"
+stall1_start_s = 10.0
+stall1_ms = 560.0
+stall2_start_s = -1.0
+stall2_ms = 0.0
+gust_start_s = 10.0
+gust_duration_s = 2.0
+gust_force_n = 1.95
+mass_scale = 1.25
+motor0_scale = 0.90
+clock_skew_ppm = 65.0
+cruise_vx = 2.1

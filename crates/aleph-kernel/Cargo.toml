@@ -1,0 +1,19 @@
+[package]
+name = "aleph-kernel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Immutable TCB trait boundary + evolvable #![no_std] zero-unsafe flight safety, MEKF stall pre-integration, and recovery kernel for Elodin Aleph."
+
+[features]
+default = ["std"]
+std = ["serde?/std"]
+serde = ["dep:serde"]
+
+[dependencies]
+libm = "0.2"
+serde = { version = "1.0", default-features = false, features = ["derive"], optional = true }
+
+[dev-dependencies]
+proptest = "1.5"
+serde_json = "1.0"

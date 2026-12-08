@@ -1,0 +1,17 @@
+[package]
+name = "aleph-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "wcet_bench"
+path = "src/bin/wcet_bench.rs"
+
+[dependencies]
+aleph-kernel = { path = "../aleph-kernel", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

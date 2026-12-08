@@ -1,0 +1,92 @@
+{
+  "provenance": "real_blackbox_sealed_measured",
+  "split": "sealed",
+  "corpus_count": 6,
+  "synthetic_logs_included": 0,
+  "entries": [
+    {
+      "id": "bf_2026_fpvpidlab_03",
+      "filename": "fpvpidlab_2026_03.bbl",
+      "category": "nominal_freestyle",
+      "provenance": "real_blackbox_measured",
+      "url": "https://raw.githubusercontent.com/eddycek/fpvpidlab/main/test-fixtures/bbl/blackbox_2026-03-29T18-00-16-246Z.bbl",
+      "source_ref": "https://github.com/eddycek/fpvpidlab",
+      "zip_member": null,
+      "bytes": 8388608,
+      "sha256": "32c3b9a632ae3d085b81fecca376444e16f66099a5651097ad455a6ef612fd09",
+      "description": "Betaflight 4.5.2 real physical quadcopter aggressive freestyle flight 3 (up to 1223 deg/s).",
+      "expected_kind": "nominal",
+      "split": "sealed"
+    },
+    {
+      "id": "bf_2026_fpvpidlab_04",
+      "filename": "fpvpidlab_2026_04.bbl",
+      "category": "nominal_freestyle",
+      "provenance": "real_blackbox_measured",
+      "url": "https://raw.githubusercontent.com/eddycek/fpvpidlab/main/test-fixtures/bbl/blackbox_2026-03-29T18-23-46-100Z.bbl",
+      "source_ref": "https://github.com/eddycek/fpvpidlab",
+      "zip_member": null,
+      "bytes": 5507072,
+      "sha256": "3dea870f46796c1c486472e05aa870cd33794be8c0673b12df3c410eb9aa29bd",
+      "description": "Betaflight 4.5.2 real physical quadcopter high-rate freestyle flight 4 (up to 1831 deg/s).",
+      "expected_kind": "nominal",
+      "split": "sealed"
+    },
+    {
+      "id": "bf_issue15742_bmi423_freestyle",
+      "filename": "issue15742_bmi423_freestyle.bfl",
+      "category": "nominal_freestyle",
+      "provenance": "real_blackbox_measured",
+      "url": "https://github.com/user-attachments/files/32576305/Freestyle.BFL.zip",
+      "source_ref": "https://github.com/betaflight/betaflight/issues/15742",
+      "zip_member": "Freestyle.BFL",
+      "bytes": 5740064,
+      "sha256": "44d18f3d9d7d3f182d659035c14871334ae5591c5eb594d125087a43eee2c9c5",
+      "description": "Real 2026 Betaflight Bosch BMI423 IMU freestyle flight (betaflight/betaflight#15742).",
+      "expected_kind": "nominal",
+      "split": "sealed"
+    },
+    {
+      "id": "bf_martian2_sd_gap",
+      "filename": "nicks_martian2.bbl",
+      "category": "timing_or_frame_anomaly",
+      "provenance": "real_blackbox_measured",
+      "url": "https://raw.githubusercontent.com/coelacant1/Betaflight-Blackbox-Viewer/master/BTFL_BLACKBOX_LOG_Nicks_Martian2_20190505_183050.BBL",
+      "source_ref": "https://github.com/coelacant1/Betaflight-Blackbox-Viewer",
+      "zip_member": null,
+      "bytes": 6357504,
+      "sha256": "1d6acd28034c53c4ff1e6d00e7aba3d27021b380bd1978914d3491f8280610ba",
+      "description": "Real Martian II 5-inch FPV quadcopter log containing a verified 2.0 s SD logging gap.",
+      "expected_kind": "timing",
+      "split": "sealed"
+    },
+    {
+      "id": "bf_issue15816_fc_freeze_01",
+      "filename": "issue15816_fc_freeze_01.bbl",
+      "category": "timing_or_frame_anomaly",
+      "provenance": "real_blackbox_measured",
+      "url": "https://github.com/user-attachments/files/33197702/drone.FIFTY5-1_BBL.zip",
+      "source_ref": "https://github.com/betaflight/betaflight/issues/15816",
+      "zip_member": "btfl_002.bbl",
+      "bytes": 7186432,
+      "sha256": "c09260ca923482ed7adfeacc4f44aeb3bfe6f2c6fb0cd8251d2d29f59fee46d6",
+      "description": "Real Betaflight 2026.6.2 TMOTORVELOXF7SE in-flight FC freeze & gyro stall flight 1 (#15816).",
+      "expected_kind": "heartbeat",
+      "split": "sealed"
+    },
+    {
+      "id": "bf_issue10792_roll_sp_jump",
+      "filename": "issue10792_roll_jump.bbl",
+      "category": "actuator_or_loc_fault",
+      "provenance": "real_blackbox_measured",
+      "url": "https://github.com/betaflight/betaflight/files/6633855/v0002-first.gyro%2B6.594.bbl.zip",
+      "source_ref": "https://github.com/betaflight/betaflight/issues/10792",
+      "zip_member": null,
+      "bytes": 13084672,
+      "sha256": "2cb4ef5f3b4d856a50388eb001cae1f7f40670edbbef926d624e0b937348c4bf",
+      "description": "Real Betaflight 4.2.5 sudden uncommanded roll setpoint/control fault (#10792).",
+      "expected_kind": "plant",
+      "split": "sealed"
+    }
+  ]
+}

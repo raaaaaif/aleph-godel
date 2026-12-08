@@ -1,0 +1,35 @@
+{
+  "provenance": "uzh_fpv_external_leica_ground_truth",
+  "citation": "Delmerico et al., Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset, ICRA 2019",
+  "source_site": "https://fpv.ifi.uzh.ch/",
+  "sequences": [
+    {
+      "id": "uzh_indoor_forward_5",
+      "split": "dev",
+      "url": "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/v3/indoor_forward_5_snapdragon_with_gt.zip",
+      "description": "UZH-FPV high-speed indoor racing flight 5 (Snapdragon 500 Hz IMU + Leica laser tracker ground truth).",
+      "imu_file": "uzh_indoor_forward_5/imu.txt",
+      "imu_bytes": 9233581,
+      "imu_sha256": "864f7296e2532c722cfe5b2dcce6024f83a74826508283e8e5017fcd9627c326",
+      "imu_samples": 75042,
+      "groundtruth_file": "uzh_indoor_forward_5/groundtruth.txt",
+      "groundtruth_bytes": 1409799,
+      "groundtruth_sha256": "4a54cd2addaea79c34f7b0582a8cd8544b3c7bf5d91e6dce2594768aee9fb018",
+      "groundtruth_samples": 9650
+    },
+    {
+      "id": "uzh_indoor_45_2",
+      "split": "sealed",
+      "url": "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/v3/indoor_45_2_snapdragon_with_gt.zip",
+      "description": "UZH-FPV unseen 45-degree-pitch indoor racing flight 2 (Snapdragon 500 Hz IMU + Leica laser tracker ground truth).",
+      "imu_file": "uzh_indoor_45_2/imu.txt",
+      "imu_bytes": 4371862,
+      "imu_sha256": "2f21c9dbfffc44a6d0366a7a75624efb16774aed4b53007e027f8dbbd469e1df",
+      "imu_samples": 37339,
+      "groundtruth_file": "uzh_indoor_45_2/groundtruth.txt",
+      "groundtruth_bytes": 3561890,
+      "groundtruth_sha256": "ecab8a2a6de523164bdfcd56a2518d393334125256929b64a714fb6a35eaa97e",
+      "groundtruth_samples": 24700
+    }
+  ]
+}
