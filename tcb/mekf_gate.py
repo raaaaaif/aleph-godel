@@ -144,6 +144,8 @@ def eval_uzh_fpv_sequence(
                         mag=None,
                         is_skipped=True,
                     )
+                    if m_sk.aoi_ms > max_aoi_ms:
+                        max_aoi_ms = float(m_sk.aoi_ms)
                     total_preint = max(total_preint, int(m_sk.preint_count))
                 buffered.clear()
 
@@ -300,14 +302,27 @@ def evaluate_mekf_split(split: str = "dev", *, record_trace: bool = False) -> di
     """Evaluate compiled Rust MEKF across UZH-FPV stall regimes + live elodin-db roundtrip."""
     if split == "dev":
         cases = [
+            ("uzh_fwd5_stall_200ms_early", "uzh_indoor_forward_5", [(2.2, 200.0), (7.5, 220.0)]),
             ("uzh_fwd5_stall_250ms", "uzh_indoor_forward_5", [(4.0, 250.0), (9.0, 250.0)]),
+            ("uzh_fwd5_stall_350ms_turn", "uzh_indoor_forward_5", [(5.2, 350.0), (11.2, 300.0)]),
             ("uzh_fwd5_stall_450ms", "uzh_indoor_forward_5", [(3.5, 450.0), (8.5, 400.0)]),
+            ("uzh_fwd5_stall_520ms_peak", "uzh_indoor_forward_5", [(6.0, 520.0), (12.0, 320.0)]),
             ("uzh_fwd5_triple_burst", "uzh_indoor_forward_5", [(3.0, 300.0), (6.0, 300.0), (10.0, 350.0)]),
+            ("uzh_fwd5_quad_jitter", "uzh_indoor_forward_5", [(2.5, 180.0), (5.5, 220.0), (8.8, 240.0), (12.5, 260.0)]),
+            ("uzh_fwd5_back_to_back", "uzh_indoor_forward_5", [(4.2, 380.0), (5.4, 340.0), (10.5, 280.0)]),
+            ("uzh_fwd5_late_heavy", "uzh_indoor_forward_5", [(7.8, 480.0), (13.0, 420.0)]),
+            ("uzh_fwd5_high_g_sweep", "uzh_indoor_forward_5", [(3.2, 280.0), (7.0, 380.0), (11.8, 300.0)]),
+            ("uzh_fwd5_double_500ms", "uzh_indoor_forward_5", [(3.8, 500.0), (9.8, 460.0)]),
+            ("uzh_fwd5_dense_micro", "uzh_indoor_forward_5", [(2.0, 150.0), (4.5, 180.0), (7.2, 200.0), (9.6, 220.0), (12.8, 250.0)]),
         ]
     elif split == "sealed":
         cases = [
+            ("uzh_45_2_stall_250ms", "uzh_indoor_45_2", [(3.0, 250.0), (9.0, 250.0)]),
             ("uzh_45_2_stall_300ms", "uzh_indoor_45_2", [(5.0, 300.0), (11.0, 300.0)]),
-            ("uzh_45_2_stall_500ms", "uzh_indoor_45_2", [(4.0, 500.0), (10.0, 450.0)]),
+            ("uzh_45_2_stall_450ms", "uzh_indoor_45_2", [(4.0, 450.0), (10.0, 400.0)]),
+            ("uzh_45_2_stall_520ms", "uzh_indoor_45_2", [(6.0, 520.0), (12.2, 380.0)]),
+            ("uzh_45_2_triple_burst", "uzh_indoor_45_2", [(2.8, 280.0), (6.5, 320.0), (11.5, 340.0)]),
+            ("uzh_45_2_back_to_back", "uzh_indoor_45_2", [(4.5, 360.0), (5.8, 320.0), (10.8, 300.0)]),
         ]
     else:
         raise ValueError(f"Unknown split {split!r}")

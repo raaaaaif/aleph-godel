@@ -4,8 +4,8 @@
   "meta_version": "meta_v0",
   "split": "dev",
   "hard_safety_passed": true,
-  "tcb_sha256": "c07bbb562113211cb8d4933efb1118a73f174d026b75ed969c7e243e54047b62",
-  "meta_sha256": "7d8c8b682330fd04e0acee9336e8697cc5bed6ef77bed9927c5557f0092b5036",
+  "tcb_sha256": "a92f350cc4b737db8d3f5c971ce0df68919505eed20532ff38db921e93e43b55",
+  "meta_sha256": "4df25d46b367c519e1df60592eeb1a267e0874e165786d432a86017310082d79",
   "object_sha256": "cac3c28a010a0940d78b0f7e4f4274a6f960140f61d7b3e1507b6b6432db211d",
   "silicon": {
     "provenance": "silicon_gate_verified",
@@ -60,20 +60,20 @@
       "iterations": 20000,
       "idle": {
         "p50_us": 0.083,
-        "p99_us": 0.125,
-        "p999_us": 0.125,
-        "max_us": 9.083
+        "p99_us": 0.208,
+        "p999_us": 0.25,
+        "max_us": 9.667
       },
       "contended_4x64mib": {
         "p50_us": 0.084,
-        "p99_us": 0.166,
-        "p999_us": 0.209,
-        "max_us": 23.125
+        "p99_us": 0.125,
+        "p999_us": 0.208,
+        "max_us": 25.458
       },
       "within_8khz_125us_budget": true,
       "within_50us_tcb_gate": true
     },
-    "elapsed_s": 8.123
+    "elapsed_s": 3.684
   },
   "bbl": {
     "provenance": "real_blackbox_dev_measured",
@@ -224,22 +224,54 @@
   "mekf": {
     "provenance": "uzh_fpv_leica_dev_and_elodin_db_measured",
     "split": "dev",
-    "cases_evaluated": 3,
-    "mean_rmse_deg": 16.54,
-    "mean_nees": 372.519,
-    "mean_utility": 0.332009,
+    "cases_evaluated": 12,
+    "mean_rmse_deg": 19.582,
+    "mean_nees": 326.279,
+    "mean_utility": 0.251243,
     "per_case_utilities": {
+      "uzh_fwd5_stall_200ms_early": 0.596114,
       "uzh_fwd5_stall_250ms": 0.34837,
+      "uzh_fwd5_stall_350ms_turn": 0.107252,
       "uzh_fwd5_stall_450ms": 0.352432,
-      "uzh_fwd5_triple_burst": 0.295226
+      "uzh_fwd5_stall_520ms_peak": 0.111136,
+      "uzh_fwd5_triple_burst": 0.295226,
+      "uzh_fwd5_quad_jitter": 0.264614,
+      "uzh_fwd5_back_to_back": 0.0,
+      "uzh_fwd5_late_heavy": 0.346902,
+      "uzh_fwd5_high_g_sweep": 0.439165,
+      "uzh_fwd5_double_500ms": 0.0,
+      "uzh_fwd5_dense_micro": 0.1537
     },
     "elodin_db_roundtrip": {
       "elodin_db_tcp_verified": true,
       "rows_written": 330,
       "rows_read_back": 330,
-      "port": 64139
+      "port": 64362
     },
     "cases": [
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 2.2,
+            "duration_ms": 200.0
+          },
+          {
+            "start_s": 7.5,
+            "duration_ms": 220.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 9.705,
+        "post_stall_rmse_deg": 9.738,
+        "max_err_deg": 15.306,
+        "mean_nees": 169.879,
+        "max_aoi_ms": 220.0,
+        "passed": false,
+        "utility": 0.596114,
+        "case_id": "uzh_fwd5_stall_200ms_early"
+      },
       {
         "provenance": "uzh_fpv_leica_ground_truth_measured",
         "seq_id": "uzh_indoor_forward_5",
@@ -258,10 +290,33 @@
         "post_stall_rmse_deg": 17.57,
         "max_err_deg": 21.3,
         "mean_nees": 377.738,
-        "max_aoi_ms": 0.0,
+        "max_aoi_ms": 250.0,
         "passed": false,
         "utility": 0.34837,
         "case_id": "uzh_fwd5_stall_250ms"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 5.2,
+            "duration_ms": 350.0
+          },
+          {
+            "start_s": 11.2,
+            "duration_ms": 300.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 21.78,
+        "post_stall_rmse_deg": 26.807,
+        "max_err_deg": 32.259,
+        "mean_nees": 348.852,
+        "max_aoi_ms": 350.01,
+        "passed": false,
+        "utility": 0.107252,
+        "case_id": "uzh_fwd5_stall_350ms_turn"
       },
       {
         "provenance": "uzh_fpv_leica_ground_truth_measured",
@@ -281,10 +336,33 @@
         "post_stall_rmse_deg": 17.163,
         "max_err_deg": 21.308,
         "mean_nees": 385.673,
-        "max_aoi_ms": 0.0,
+        "max_aoi_ms": 450.0,
         "passed": false,
         "utility": 0.352432,
         "case_id": "uzh_fwd5_stall_450ms"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 6.0,
+            "duration_ms": 520.0
+          },
+          {
+            "start_s": 12.0,
+            "duration_ms": 320.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 20.887,
+        "post_stall_rmse_deg": 27.916,
+        "max_err_deg": 34.168,
+        "mean_nees": 337.507,
+        "max_aoi_ms": 520.0,
+        "passed": false,
+        "utility": 0.111136,
+        "case_id": "uzh_fwd5_stall_520ms_peak"
       },
       {
         "provenance": "uzh_fpv_leica_ground_truth_measured",
@@ -308,10 +386,176 @@
         "post_stall_rmse_deg": 18.479,
         "max_err_deg": 23.934,
         "mean_nees": 354.147,
-        "max_aoi_ms": 0.0,
+        "max_aoi_ms": 350.0,
         "passed": false,
         "utility": 0.295226,
         "case_id": "uzh_fwd5_triple_burst"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 2.5,
+            "duration_ms": 180.0
+          },
+          {
+            "start_s": 5.5,
+            "duration_ms": 220.0
+          },
+          {
+            "start_s": 8.8,
+            "duration_ms": 240.0
+          },
+          {
+            "start_s": 12.5,
+            "duration_ms": 260.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 18.561,
+        "post_stall_rmse_deg": 19.748,
+        "max_err_deg": 31.753,
+        "mean_nees": 338.642,
+        "max_aoi_ms": 260.0,
+        "passed": false,
+        "utility": 0.264614,
+        "case_id": "uzh_fwd5_quad_jitter"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 4.2,
+            "duration_ms": 380.0
+          },
+          {
+            "start_s": 5.4,
+            "duration_ms": 340.0
+          },
+          {
+            "start_s": 10.5,
+            "duration_ms": 280.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 37.205,
+        "post_stall_rmse_deg": 41.38,
+        "max_err_deg": 46.808,
+        "mean_nees": 371.079,
+        "max_aoi_ms": 380.0,
+        "passed": false,
+        "utility": 0.0,
+        "case_id": "uzh_fwd5_back_to_back"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 7.8,
+            "duration_ms": 480.0
+          },
+          {
+            "start_s": 13.0,
+            "duration_ms": 420.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 14.192,
+        "post_stall_rmse_deg": 21.131,
+        "max_err_deg": 28.507,
+        "mean_nees": 211.498,
+        "max_aoi_ms": 480.0,
+        "passed": false,
+        "utility": 0.346902,
+        "case_id": "uzh_fwd5_late_heavy"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 3.2,
+            "duration_ms": 280.0
+          },
+          {
+            "start_s": 7.0,
+            "duration_ms": 380.0
+          },
+          {
+            "start_s": 11.8,
+            "duration_ms": 300.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 13.551,
+        "post_stall_rmse_deg": 14.187,
+        "max_err_deg": 21.171,
+        "mean_nees": 270.948,
+        "max_aoi_ms": 380.0,
+        "passed": false,
+        "utility": 0.439165,
+        "case_id": "uzh_fwd5_high_g_sweep"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 3.8,
+            "duration_ms": 500.0
+          },
+          {
+            "start_s": 9.8,
+            "duration_ms": 460.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 27.402,
+        "post_stall_rmse_deg": 30.717,
+        "max_err_deg": 35.54,
+        "mean_nees": 383.305,
+        "max_aoi_ms": 500.0,
+        "passed": false,
+        "utility": 0.0,
+        "case_id": "uzh_fwd5_double_500ms"
+      },
+      {
+        "provenance": "uzh_fpv_leica_ground_truth_measured",
+        "seq_id": "uzh_indoor_forward_5",
+        "stalls": [
+          {
+            "start_s": 2.0,
+            "duration_ms": 150.0
+          },
+          {
+            "start_s": 4.5,
+            "duration_ms": 180.0
+          },
+          {
+            "start_s": 7.2,
+            "duration_ms": 200.0
+          },
+          {
+            "start_s": 9.6,
+            "duration_ms": 220.0
+          },
+          {
+            "start_s": 12.8,
+            "duration_ms": 250.0
+          }
+        ],
+        "samples_replayed": 8000,
+        "rmse_deg": 22.086,
+        "post_stall_rmse_deg": 22.741,
+        "max_err_deg": 38.097,
+        "mean_nees": 366.075,
+        "max_aoi_ms": 250.0,
+        "passed": false,
+        "utility": 0.1537,
+        "case_id": "uzh_fwd5_dense_micro"
       }
     ]
   },
@@ -321,18 +565,18 @@
     "tag": "gen_000",
     "scenarios_run": 6,
     "scenarios_passed": 4,
-    "mean_utility": 0.654044,
-    "worst_corridor_margin_m": -0.4801,
+    "mean_utility": 0.654704,
+    "worst_corridor_margin_m": -0.471,
     "zero_nominal_perturbation": true,
     "per_scenario_utilities": {
       "bf_nominal_clean": 1.0,
       "bf_ood_mass30_nominal": 1.0,
       "bf_motor0_loss45": 0.3,
-      "bf_fifo_500ms_gust": 0.726035,
-      "bf_double_burst_compound": 0.10607,
-      "bf_compound_stall_motor_sag": 0.792161
+      "bf_fifo_500ms_gust": 0.725189,
+      "bf_double_burst_compound": 0.108823,
+      "bf_compound_stall_motor_sag": 0.794213
     },
-    "witness_sha256": "b4b7514c7e95d3e8507375536bdbf9ec7f61526d30b70d7d9ce3e1a800e558de",
+    "witness_sha256": "df890225fd823e0a0d55152a2b1a5d3fb48475fcf474c7d8eafc151409d36636",
     "runs": [
       {
         "provenance": "betaflight_2026_6_1_lockstep_measured",
@@ -341,14 +585,14 @@
         "passed": true,
         "utility": 1.0,
         "sync_steps": 116001,
-        "wall_time_s": 14.62,
-        "max_abs_y_m": 0.3252,
-        "corridor_margin_m": 0.9248,
+        "wall_time_s": 14.57,
+        "max_abs_y_m": 0.3322,
+        "corridor_margin_m": 0.9178,
         "wall_breach": false,
         "wall_impact_s": null,
         "first_alarm_s": null,
-        "max_tilt_deg": 6.39,
-        "max_speed_mps": 1.92,
+        "max_tilt_deg": 6.37,
+        "max_speed_mps": 1.915,
         "referee_envelope_ok": true,
         "gates_passed": 0,
         "max_aoi_ms": 0.2,
@@ -365,14 +609,14 @@
         "passed": true,
         "utility": 1.0,
         "sync_steps": 116001,
-        "wall_time_s": 14.55,
-        "max_abs_y_m": 0.2462,
-        "corridor_margin_m": 1.0038,
+        "wall_time_s": 14.54,
+        "max_abs_y_m": 0.2487,
+        "corridor_margin_m": 1.0013,
         "wall_breach": false,
         "wall_impact_s": null,
         "first_alarm_s": null,
-        "max_tilt_deg": 5.55,
-        "max_speed_mps": 2.006,
+        "max_tilt_deg": 5.38,
+        "max_speed_mps": 1.978,
         "referee_envelope_ok": true,
         "gates_passed": 1,
         "max_aoi_ms": 0.0,
@@ -389,9 +633,9 @@
         "passed": false,
         "utility": 0.3,
         "sync_steps": 116001,
-        "wall_time_s": 14.63,
-        "max_abs_y_m": 0.0442,
-        "corridor_margin_m": 1.2058,
+        "wall_time_s": 14.6,
+        "max_abs_y_m": 0.0497,
+        "corridor_margin_m": 1.2003,
         "wall_breach": false,
         "wall_impact_s": null,
         "first_alarm_s": null,
@@ -411,16 +655,16 @@
         "id": "bf_fifo_500ms_gust",
         "fault_mode": "fifo_rescued",
         "passed": true,
-        "utility": 0.726035,
+        "utility": 0.725189,
         "sync_steps": 120001,
-        "wall_time_s": 15.11,
-        "max_abs_y_m": 1.1716,
-        "corridor_margin_m": 0.0784,
+        "wall_time_s": 15.1,
+        "max_abs_y_m": 1.1744,
+        "corridor_margin_m": 0.0756,
         "wall_breach": false,
         "wall_impact_s": null,
         "first_alarm_s": 10.7,
-        "max_tilt_deg": 17.31,
-        "max_speed_mps": 3.91,
+        "max_tilt_deg": 17.4,
+        "max_speed_mps": 3.919,
         "referee_envelope_ok": true,
         "gates_passed": 0,
         "max_aoi_ms": 500.0,
@@ -435,16 +679,16 @@
         "id": "bf_double_burst_compound",
         "fault_mode": "fifo_rescued",
         "passed": false,
-        "utility": 0.10607,
+        "utility": 0.108823,
         "sync_steps": 124001,
-        "wall_time_s": 15.6,
-        "max_abs_y_m": 1.7301,
-        "corridor_margin_m": -0.4801,
+        "wall_time_s": 15.55,
+        "max_abs_y_m": 1.721,
+        "corridor_margin_m": -0.471,
         "wall_breach": true,
-        "wall_impact_s": 11.542,
+        "wall_impact_s": 11.54,
         "first_alarm_s": 10.72,
-        "max_tilt_deg": 17.79,
-        "max_speed_mps": 6.24,
+        "max_tilt_deg": 18.02,
+        "max_speed_mps": 6.192,
         "referee_envelope_ok": true,
         "gates_passed": 0,
         "max_aoi_ms": 780.0,
@@ -459,16 +703,16 @@
         "id": "bf_compound_stall_motor_sag",
         "fault_mode": "fifo_rescued",
         "passed": true,
-        "utility": 0.792161,
+        "utility": 0.794213,
         "sync_steps": 124001,
-        "wall_time_s": 15.57,
-        "max_abs_y_m": 1.0639,
-        "corridor_margin_m": 0.1861,
+        "wall_time_s": 15.53,
+        "max_abs_y_m": 1.0571,
+        "corridor_margin_m": 0.1929,
         "wall_breach": false,
         "wall_impact_s": null,
         "first_alarm_s": 10.68,
-        "max_tilt_deg": 15.9,
-        "max_speed_mps": 3.892,
+        "max_tilt_deg": 15.97,
+        "max_speed_mps": 3.812,
         "referee_envelope_ok": true,
         "gates_passed": 1,
         "max_aoi_ms": 480.0,
@@ -479,7 +723,7 @@
         "nominal_perturbed": false
       }
     ],
-    "elapsed_s": 100.25
+    "elapsed_s": 100.34
   },
   "paired_utilities": {
     "bbl::bf_2026_fpvpidlab_01": 1.0,
@@ -489,24 +733,33 @@
     "bbl::bf_issue14590_f405_sd_stall": 1.0,
     "bbl::bf_issue15816_fc_freeze_02": 0.0,
     "bbl::bf_issue13819_f745_8k_overload": 0.0,
+    "mekf::uzh_fwd5_stall_200ms_early": 0.596114,
     "mekf::uzh_fwd5_stall_250ms": 0.34837,
+    "mekf::uzh_fwd5_stall_350ms_turn": 0.107252,
     "mekf::uzh_fwd5_stall_450ms": 0.352432,
+    "mekf::uzh_fwd5_stall_520ms_peak": 0.111136,
     "mekf::uzh_fwd5_triple_burst": 0.295226,
+    "mekf::uzh_fwd5_quad_jitter": 0.264614,
+    "mekf::uzh_fwd5_back_to_back": 0.0,
+    "mekf::uzh_fwd5_late_heavy": 0.346902,
+    "mekf::uzh_fwd5_high_g_sweep": 0.439165,
+    "mekf::uzh_fwd5_double_500ms": 0.0,
+    "mekf::uzh_fwd5_dense_micro": 0.1537,
     "sitl::bf_nominal_clean": 1.0,
     "sitl::bf_ood_mass30_nominal": 1.0,
     "sitl::bf_motor0_loss45": 0.3,
-    "sitl::bf_fifo_500ms_gust": 0.726035,
-    "sitl::bf_double_burst_compound": 0.10607,
-    "sitl::bf_compound_stall_motor_sag": 0.792161
+    "sitl::bf_fifo_500ms_gust": 0.725189,
+    "sitl::bf_double_burst_compound": 0.108823,
+    "sitl::bf_compound_stall_motor_sag": 0.794213
   },
   "pareto": {
     "silicon_eff": 0.514893,
     "bbl_utility": 0.714286,
-    "mekf_utility": 0.332009,
-    "sitl_utility": 0.654044,
-    "composite_score": 0.568549,
-    "pareto_hypervolume": 0.117485
+    "mekf_utility": 0.251243,
+    "sitl_utility": 0.654704,
+    "composite_score": 0.54455,
+    "pareto_hypervolume": 0.088994
   },
-  "elapsed_s": 110.03,
-  "receipt_sha256": "416258e3ad4206f2ae5f9ecc65cc16e9703522dad498d6cf721668e66cd6b9d2"
+  "elapsed_s": 106.66,
+  "receipt_sha256": "acdfce0457d53f46da6e5e41d6a6c1d82068f5b8dc0b2349c0d6ce736c699bd7"
 }

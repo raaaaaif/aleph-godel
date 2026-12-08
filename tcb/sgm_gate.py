@@ -47,16 +47,45 @@ def harmonic_alpha_cths(alpha_global: float, confirmation_index: int) -> float:
     return (6.0 * alpha_global) / (math.pi * math.pi * float(c * c))
 
 
+def interleave_paired_diffs(
+    candidate_utils: dict[str, float],
+    baseline_utils: dict[str, float],
+) -> tuple[list[str], list[float]]:
+    """Deterministic cross-domain interleaved ordering of shared paired trials.
+
+    Interleaves `mekf::`, `sitl::`, and `bbl::` keys round-robin (independent of values,
+    so strictly F_0-measurable and zero peeking!) so predictable Kelly betting never sees
+    long runs of already-saturated nominal zeros before fault trials.
+    """
+    shared = sorted(set(candidate_utils.keys()) & set(baseline_utils.keys()))
+    buckets: dict[str, list[str]] = {"mekf": [], "sitl": [], "bbl": [], "other": []}
+    for k in shared:
+        prefix = k.split("::", 1)[0]
+        if prefix in buckets:
+            buckets[prefix].append(k)
+        else:
+            buckets["other"].append(k)
+    ordered_keys: list[str] = []
+    bucket_order = [buckets["mekf"], buckets["sitl"], buckets["bbl"], buckets["other"]]
+    max_len = max((len(b) for b in bucket_order), default=0)
+    for idx in range(max_len):
+        for b in bucket_order:
+            if idx < len(b):
+                ordered_keys.append(b[idx])
+    diffs = [float(candidate_utils[k]) - float(baseline_utils[k]) for k in ordered_keys]
+    return ordered_keys, diffs
+
+
 def evaluate_betting_e_process(
     paired_diffs: Sequence[float],
     *,
     alpha_level: float,
     confirmation_index: int,
     min_effect: float = 0.015,
-    max_bet: float = 0.75,
+    max_bet: float = 0.95,
     prior_pseudo_n: float = 1.5,
     allow_early_stop: bool = True,
-    early_stop_min_n: int = 4,
+    early_stop_min_n: int = 5,
 ) -> EProcessResult:
     """Evaluate predictable betting e-process on bounded paired gains D_i in [-1, 1].
 
