@@ -23,7 +23,7 @@
     "elodin_db_tcp_verified": true,
     "rows_written": 330,
     "rows_read_back": 330,
-    "port": 61351
+    "port": 50652
   },
   "cases": [
     {

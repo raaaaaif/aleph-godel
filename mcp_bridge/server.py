@@ -35,6 +35,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
         "name": "inspect_lineage",
         "description": "Inspect aleph-godel evolutionary archive, SGM CTHS alpha-spending ledger, L3/L4/L5 scores, and Cortex-M7/Unicorn/Z3 verification receipts.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },
     {
         "name": "read_genome_code",
@@ -50,6 +51,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
             "required": ["target"],
             "additionalProperties": False,
         },
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },
     {
         "name": "run_meta_diagnostics",
@@ -63,6 +65,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
             "required": ["meta_profile"],
             "additionalProperties": False,
         },
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },
     {
         "name": "run_adversary_probe",
@@ -79,11 +82,13 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
             },
             "additionalProperties": False,
         },
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },
     {
         "name": "audit_sgm_decision",
         "description": "Inspect full Statistical Godel Machine paired utility differences, betting e-process wealth trajectory, CTHS threshold 1/alpha_c, and HARNESS-SHIFT preservation.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },
     {
         "name": "capture_elodin_3d_view",
@@ -99,6 +104,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
             },
             "additionalProperties": False,
         },
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },
 ]
 
@@ -238,6 +244,14 @@ def create_app(session_token: str, event_log_path: Path) -> FastAPI:
     async def health() -> JSONResponse:
         return JSONResponse({"status": "ok", "server": "aleph-godel-mcp", "tools": len(TOOLS_SCHEMA)})
 
+    @app.get(f"/mcp/{session_token}")
+    async def mcp_get() -> Response:
+        return Response(status_code=405, headers={"Allow": "POST, DELETE"})
+
+    @app.delete(f"/mcp/{session_token}")
+    async def mcp_delete() -> Response:
+        return Response(status_code=204)
+
     @app.post(f"/mcp/{session_token}")
     async def mcp_endpoint(request: Request) -> Response:
         t_start = time.monotonic()
@@ -247,19 +261,23 @@ def create_app(session_token: str, event_log_path: Path) -> FastAPI:
         params = body.get("params") or {}
 
         if method == "initialize":
+            proto = str(params.get("protocolVersion") or "2025-03-26")
             resp_body = {
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "result": {
-                    "protocolVersion": "2025-03-26",
-                    "capabilities": {"tools": {}},
+                    "protocolVersion": proto,
+                    "capabilities": {"tools": {"listChanged": False}},
                     "serverInfo": {"name": "aleph-godel-mcp", "version": "1.0.0"},
                 },
             }
-            _log({"method": method, "id": req_id, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": "protocol 2025-03-26"})
-        elif method == "notifications/initialized":
-            _log({"method": method, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": "client initialized"})
+            _log({"method": method, "id": req_id, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": f"protocol {proto}"})
+            return JSONResponse(resp_body, headers={"Mcp-Session-Id": f"ag-{secrets.token_hex(8)}"})
+        elif method.startswith("notifications/"):
+            _log({"method": method, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": "client notification"})
             return Response(status_code=202)
+        elif method == "ping":
+            resp_body = {"jsonrpc": "2.0", "id": req_id, "result": {}}
         elif method == "tools/list":
             resp_body = {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS_SCHEMA}}
             _log({"method": method, "id": req_id, "elapsed_ms": round((time.monotonic() - t_start) * 1000, 1), "summary": f"{len(TOOLS_SCHEMA)} tools advertised"})

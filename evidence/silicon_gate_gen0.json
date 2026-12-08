@@ -51,19 +51,19 @@
     "selftest_hash_hex": "0x356b22ea45b7fda8",
     "iterations": 20000,
     "idle": {
-      "p50_us": 0.083,
-      "p99_us": 0.125,
-      "p999_us": 0.125,
-      "max_us": 0.5
+      "p50_us": 0.084,
+      "p99_us": 0.334,
+      "p999_us": 0.417,
+      "max_us": 31.166
     },
     "contended_4x64mib": {
       "p50_us": 0.125,
-      "p99_us": 0.166,
-      "p999_us": 0.167,
-      "max_us": 2.0
+      "p99_us": 0.167,
+      "p999_us": 12.958,
+      "max_us": 304.292
     },
-    "within_8khz_125us_budget": true,
+    "within_8khz_125us_budget": false,
     "within_50us_tcb_gate": true
   },
-  "elapsed_s": 10.486
+  "elapsed_s": 4.116
 }

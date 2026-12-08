@@ -1,10 +1,10 @@
 {
   "provenance": "aleph_godel_release_manifest",
-  "generated_epoch": 1796745606,
+  "generated_epoch": 1796762046,
   "files": {
     "README.md": {
-      "bytes": 14149,
-      "sha256": "fc48071566bf717c1e2ab89725a0462a1b563d2166d38fc485a228d1ba5892a4"
+      "bytes": 18650,
+      "sha256": "86e20fd69dc9010fb2c4decc950ab1162d0dbe1762c3b7a8a6df0d86782222c9"
     },
     "DESIGN.md": {
       "bytes": 12538,
@@ -47,8 +47,8 @@
       "sha256": "cc52b808967333b9f561333ff7a28091d18ddf9cbaab68b887c7829f9045a642"
     },
     "evidence/repro_silicon_gate.json": {
-      "bytes": 1895,
-      "sha256": "71f1777ed966059ffae576be0169550db6318e3d3248511360c1755b3b6f8a61"
+      "bytes": 1903,
+      "sha256": "1e25de8d9f453a570a789274690441ac440d6e06055f8f87d5b65f072d9b4f64"
     },
     "evidence/foundry_live_session.json": {
       "bytes": 1666,
@@ -71,5 +71,5 @@
       "sha256": "f72d0d0bea61d1ddf345cf008efe34965f4b7fdf2b3ee4c194b4dbdd772f5c44"
     }
   },
-  "manifest_sha256": "9bcda666c7b7b8fc6927aaa708ce9fc2ab2adc7e4d2e8a38ba5043b28a76ef6e"
+  "manifest_sha256": "dc4de9232ddeadc9d43beff32d923670125a5d2b07247dc2d1e4aa25117025d9"
 }
